@@ -2,23 +2,35 @@
 
 @layer base {
   :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --canvas: #f4f4f5;
+    --surface: #ffffff;
+    --ink: #111111;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #fafafa;
-    color: #18181b;
+    background-color: var(--canvas);
+    color: var(--ink);
     overflow-x: hidden;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.014em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
   }
 
-  h1, h2, h3, h4 {
-    letter-spacing: -0.022em;
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.032em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
   }
 
   #root {
@@ -30,6 +42,12 @@
     font-size: 16px;
   }
 
+  @media (min-width: 640px) {
+    input, textarea, select {
+      font-size: 13px;
+    }
+  }
+
   button, a, [role="button"] {
     touch-action: manipulation;
     user-select: none;
@@ -37,17 +55,41 @@
   }
 
   button:active, a[role="button"]:active {
-    transform: scale(0.975);
-    transition: transform 100ms cubic-bezier(0.2, 0, 0, 1);
+    transform: scale(0.97);
+    transition: transform 120ms var(--ease-out);
   }
 }
 
-.glass-surface {
-  background: rgba(255, 255, 255, 0.85);
+/* Premotio-inspired floating frosted glass pill & card surfaces */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  box-shadow: 0 8px 30px -6px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.studio-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.07);
+  box-shadow: 0 2px 16px -4px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.studio-card-hover:hover {
+  border-color: rgba(17, 17, 17, 0.16);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Precision ruler tick marks along right rail (Premotio signature detail) */
+.ruler-rail {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(17, 17, 17, 0.18) 0px,
+    rgba(17, 17, 17, 0.18) 1px,
+    transparent 1px,
+    transparent 10px
+  );
 }
 
 .tabular-nums {
@@ -60,12 +102,12 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #fafafa;
+  background: #f4f4f5;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #d4d4d8;
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
