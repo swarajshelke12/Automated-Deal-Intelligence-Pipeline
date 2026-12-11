@@ -209,26 +209,26 @@ const SimpleField: React.FC<SimpleFieldProps> = ({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label className="text-xs font-medium text-zinc-300 flex items-center gap-1.5 flex-wrap">
+        <label className="text-xs font-medium text-zinc-700 flex items-center gap-1.5 flex-wrap">
           <span>{label}</span>
-          {required && <span className="text-amber-400 text-xs" title="Required field">*</span>}
-          {isValid && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
-          {error && <AlertCircle className="w-3.5 h-3.5 text-red-400" />}
+          {required && <span className="text-amber-600 text-xs" title="Required field">*</span>}
+          {isValid && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
+          {error && <AlertCircle className="w-3.5 h-3.5 text-red-500" />}
         </label>
-        <div className="flex items-center gap-2 text-[11px]">
+        <div className="flex items-center gap-2 text-[11px] shrink-0">
           {externalLink && (
             <a
               href={externalLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald-400 hover:text-emerald-300 font-medium inline-flex items-center gap-1 transition-colors hover:underline"
+              className="text-emerald-700 hover:text-emerald-900 font-medium inline-flex items-center gap-1 transition-colors hover:underline"
               title={`Open ${label} portal directly`}
             >
               <span>{externalLinkLabel}</span>
               <ExternalLink className="w-3 h-3" />
             </a>
           )}
-          {hint && <span className="text-zinc-500 hidden xs:inline">{hint}</span>}
+          {hint && <span className="text-zinc-400 hidden xs:inline">{hint}</span>}
         </div>
       </div>
 
@@ -239,19 +239,19 @@ const SimpleField: React.FC<SimpleFieldProps> = ({
           onChange={(e) => onChange(e.target.value)}
           onBlur={onBlur}
           placeholder={placeholder}
-          className={`w-full bg-zinc-950 border rounded-lg px-3.5 py-2 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none transition-all pr-10 font-mono ${
+          className={`w-full bg-zinc-50 border rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder-zinc-400 focus:outline-none focus:bg-white transition-all pr-10 font-mono ${
             error
-              ? 'border-red-500/80 focus:border-red-500 ring-1 ring-red-900/40 bg-red-950/15'
+              ? 'border-red-300 focus:border-red-500 ring-2 ring-red-500/10 bg-red-50/40'
               : isValid
-              ? 'border-emerald-800/60 focus:border-emerald-500 ring-1 ring-emerald-900/30'
-              : 'border-zinc-800 focus:border-zinc-600'
+              ? 'border-emerald-300 focus:border-emerald-600 ring-2 ring-emerald-500/10'
+              : 'border-black/[0.09] focus:border-[#111111]'
           }`}
         />
         {isPassword && isFilled && (
           <button
             type="button"
             onClick={() => setShow(!show)}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 p-1 transition-colors"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-[#111111] p-1 transition-colors"
             title={show ? 'Hide value' : 'Show value'}
           >
             {show ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -260,8 +260,8 @@ const SimpleField: React.FC<SimpleFieldProps> = ({
       </div>
 
       {error && (
-        <p className="text-[11px] text-red-400 flex items-center gap-1.5 mt-1 leading-tight animate-in fade-in duration-150">
-          <AlertCircle className="w-3 h-3 text-red-400 flex-shrink-0" />
+        <p className="text-[11px] text-red-600 flex items-center gap-1.5 mt-1 leading-tight">
+          <AlertCircle className="w-3 h-3 text-red-500 flex-shrink-0" />
           <span>{error}</span>
         </p>
       )}
@@ -442,30 +442,30 @@ export const ConnectionsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 max-w-3xl mx-auto">
+    <div className="space-y-5 max-w-4xl mx-auto">
       {/* ── Top Header ──────────────────────────────────────────────────────── */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+      <div className="studio-card rounded-3xl p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-semibold text-zinc-100">Setup &amp; Connections</h1>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="font-display text-lg font-bold text-[#111111]">Setup &amp; Connections</h1>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
                   isConfigured
-                    ? 'bg-emerald-950/70 border border-emerald-800/70 text-emerald-400'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
                     : readyCardsCount === 4
-                    ? 'bg-emerald-950/70 border border-emerald-800/70 text-emerald-400'
-                    : 'bg-amber-950/70 border border-amber-800/70 text-amber-400'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    : 'bg-amber-50 border-amber-200 text-amber-700'
                 }`}
               >
                 {isConfigured
-                  ? '🟢 Production Active'
+                  ? 'Production Active'
                   : readyCardsCount === 4
                   ? '4 of 4 Ready to Lock'
-                  : `⚠️ ${readyCardsCount} of 4 Ready (Action Required)`}
+                  : `${readyCardsCount} of 4 Ready (Action Required)`}
               </span>
             </div>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-zinc-500">
               Enter your integration keys. All fields are strictly verified before locking into the 12-hour ephemeral vault.
             </p>
           </div>
@@ -474,7 +474,7 @@ export const ConnectionsView: React.FC = () => {
             <button
               type="button"
               onClick={openGuide}
-              className="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700 transition-colors"
+              className="px-4 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors"
             >
               Help Guide
             </button>
@@ -482,15 +482,15 @@ export const ConnectionsView: React.FC = () => {
         </div>
 
         {/* 12-Hour Ephemeral Privacy Assurance Banner */}
-        <div className="mt-4 pt-3.5 border-t border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px] text-zinc-400">
+        <div className="mt-4 pt-4 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px] text-zinc-500">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>
-              <strong className="text-zinc-200">12-Hour Ephemeral Vault:</strong> Keys are held in temporary browser memory and auto-purged every 12 hours. Zero permanent database storage.
+              <strong className="text-[#111111]">12-Hour Ephemeral Vault:</strong> Keys are held in temporary browser memory and auto-purged every 12 hours. Zero permanent database storage.
             </span>
           </div>
           {isConfigured && credentials.expiresAtTimestamp && (
-            <div className="flex items-center gap-1.5 text-amber-400 font-mono text-[11px] bg-amber-950/40 px-2.5 py-1 rounded border border-amber-900/50 flex-shrink-0">
+            <div className="flex items-center gap-1.5 text-amber-700 font-mono text-[11px] bg-amber-50 px-3 py-1 rounded-full border border-amber-200 flex-shrink-0">
               <Clock className="w-3 h-3" />
               <span>Auto-purges in: {formatRemainingTime(remainingMs)}</span>
             </div>
@@ -501,25 +501,25 @@ export const ConnectionsView: React.FC = () => {
       {/* ── 4 Connection Cards ──────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Card 1: Google Calendar & Gmail */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3">
+        <div className="studio-card rounded-3xl p-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-950/50 border border-blue-900/50 flex items-center justify-center text-blue-400">
+              <div className="w-8 h-8 rounded-full bg-zinc-100 border border-black/[0.06] flex items-center justify-center text-[#111111]">
                 <Mail className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-xs font-semibold text-zinc-100">Google Calendar &amp; Gmail</h3>
+                <h3 className="font-display text-xs font-bold text-[#111111]">Google Calendar &amp; Gmail</h3>
                 <p className="text-[11px] text-zinc-500">Reads upcoming invites &amp; email threads</p>
               </div>
             </div>
             {isGoogleValid ? (
-              <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Ready
+              <span className="flex items-center gap-1 text-[10px] text-emerald-700 font-semibold px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Ready
               </span>
             ) : errors.googleClientId || errors.googleClientSecret ? (
-              <span className="text-[10px] text-red-400 font-medium">Error</span>
+              <span className="text-[10px] text-red-600 font-semibold px-2 py-0.5 rounded-full bg-red-50 border border-red-200">Error</span>
             ) : (
-              <span className="text-[10px] text-amber-400 font-medium">Pending</span>
+              <span className="text-[10px] text-amber-700 font-semibold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200">Pending</span>
             )}
           </div>
 
@@ -565,34 +565,34 @@ export const ConnectionsView: React.FC = () => {
               type="button"
               onClick={syncCalendar}
               disabled={isSyncing}
-              className="w-full py-2 px-3 rounded-lg bg-blue-950/40 hover:bg-blue-900/50 text-blue-300 text-xs font-medium border border-blue-800/40 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full py-2.5 px-3 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-blue-400 ${isSyncing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-zinc-600 ${isSyncing ? 'animate-spin text-emerald-600' : ''}`} />
               <span>{isSyncing ? 'Scanning Google Calendar...' : 'Direct Sync Google Calendar'}</span>
             </button>
           </div>
         </div>
 
         {/* Card 2: AI Intelligence (Groq / OpenAI) */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3">
+        <div className="studio-card rounded-3xl p-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-purple-950/50 border border-purple-900/50 flex items-center justify-center text-purple-400">
+              <div className="w-8 h-8 rounded-full bg-zinc-100 border border-black/[0.06] flex items-center justify-center text-[#111111]">
                 <Bot className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-xs font-semibold text-zinc-100">AI Intelligence (Groq &amp; OpenAI)</h3>
+                <h3 className="font-display text-xs font-bold text-[#111111]">AI Intelligence (Groq &amp; OpenAI)</h3>
                 <p className="text-[11px] text-zinc-500">Powers Attendee Research, Gmail Recap &amp; LinkedIn Summarizer</p>
               </div>
             </div>
             {isOpenAiValid ? (
-              <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Ready
+              <span className="flex items-center gap-1 text-[10px] text-emerald-700 font-semibold px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Ready
               </span>
             ) : errors.openAiApiKey ? (
-              <span className="text-[10px] text-red-400 font-medium">Error</span>
+              <span className="text-[10px] text-red-600 font-semibold px-2 py-0.5 rounded-full bg-red-50 border border-red-200">Error</span>
             ) : (
-              <span className="text-[10px] text-amber-400 font-medium">Pending</span>
+              <span className="text-[10px] text-amber-700 font-semibold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200">Pending</span>
             )}
           </div>
 
@@ -608,13 +608,13 @@ export const ConnectionsView: React.FC = () => {
             externalLink="https://console.groq.com/keys"
             externalLinkLabel="Get Groq Key ↗"
           />
-          <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-950/60 border border-zinc-800/80 text-[11px] text-zinc-400">
+          <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-zinc-50 border border-black/[0.06] text-[11px] text-zinc-500">
             <span>Or using OpenAI directly?</span>
             <a
               href="https://platform.openai.com/api-keys"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-purple-400 hover:text-purple-300 font-medium inline-flex items-center gap-1 hover:underline"
+              className="text-[#111111] font-medium inline-flex items-center gap-1 hover:underline"
             >
               <span>Get OpenAI Key ↗</span>
               <ExternalLink className="w-3 h-3" />
@@ -623,25 +623,25 @@ export const ConnectionsView: React.FC = () => {
         </div>
 
         {/* Card 3: Executive Research (Apify & LinkedIn) */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3">
+        <div className="studio-card rounded-3xl p-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-950/50 border border-emerald-900/50 flex items-center justify-center text-emerald-400">
+              <div className="w-8 h-8 rounded-full bg-zinc-100 border border-black/[0.06] flex items-center justify-center text-[#111111]">
                 <Key className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-xs font-semibold text-zinc-100">Attendee Research (Apify)</h3>
+                <h3 className="font-display text-xs font-bold text-[#111111]">Attendee Research (Apify)</h3>
                 <p className="text-[11px] text-zinc-500">Pulls attendee career &amp; company background</p>
               </div>
             </div>
             {isApifyValid ? (
-              <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Ready
+              <span className="flex items-center gap-1 text-[10px] text-emerald-700 font-semibold px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Ready
               </span>
             ) : errors.apifyApiKey || errors.linkedInCookie ? (
-              <span className="text-[10px] text-red-400 font-medium">Error</span>
+              <span className="text-[10px] text-red-600 font-semibold px-2 py-0.5 rounded-full bg-red-50 border border-red-200">Error</span>
             ) : (
-              <span className="text-[10px] text-amber-400 font-medium">Pending</span>
+              <span className="text-[10px] text-amber-700 font-semibold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200">Pending</span>
             )}
           </div>
 
@@ -673,25 +673,25 @@ export const ConnectionsView: React.FC = () => {
         </div>
 
         {/* Card 4: WhatsApp Alerts (Meta Cloud) */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3">
+        <div className="studio-card rounded-3xl p-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-green-950/50 border border-green-900/50 flex items-center justify-center text-green-400">
+              <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
                 <MessageSquare className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-xs font-semibold text-zinc-100">WhatsApp Cloud API</h3>
+                <h3 className="font-display text-xs font-bold text-[#111111]">WhatsApp Cloud API</h3>
                 <p className="text-[11px] text-zinc-500">Delivers briefings 60m before every call</p>
               </div>
             </div>
             {isWhatsAppValid ? (
-              <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Ready
+              <span className="flex items-center gap-1 text-[10px] text-emerald-700 font-semibold px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Ready
               </span>
             ) : errors.whatsAppBusinessId || errors.whatsAppAccessToken ? (
-              <span className="text-[10px] text-red-400 font-medium">Error</span>
+              <span className="text-[10px] text-red-600 font-semibold px-2 py-0.5 rounded-full bg-red-50 border border-red-200">Error</span>
             ) : (
-              <span className="text-[10px] text-amber-400 font-medium">Pending</span>
+              <span className="text-[10px] text-amber-700 font-semibold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200">Pending</span>
             )}
           </div>
 
@@ -738,83 +738,81 @@ export const ConnectionsView: React.FC = () => {
               type="button"
               onClick={() => handleTestWhatsApp()}
               disabled={isTestingWhatsApp}
-              className="py-1.5 px-2.5 rounded-lg bg-green-950/40 hover:bg-green-900/40 text-green-300 text-xs font-medium border border-green-800/40 transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+              className="py-2 px-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium border border-emerald-200 transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
               title="Test Meta Cloud API briefing text delivery"
             >
-              <Send className="w-3 h-3 text-green-400" />
-              <span>{isTestingWhatsApp ? 'Dispatching...' : 'Test AI Briefing'}</span>
+              <Send className="w-3 h-3" />
+              <span>{isTestingWhatsApp ? 'Dispatching...' : 'Test Brief'}</span>
             </button>
             <button
               type="button"
               onClick={() => handleTestWhatsApp(true)}
               disabled={isTestingWhatsApp}
-              className="py-1.5 px-2.5 rounded-lg bg-emerald-950/40 hover:bg-emerald-900/40 text-emerald-300 text-xs font-medium border border-emerald-800/40 transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
+              className="py-2 px-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
               title="Send Meta pre-approved hello_world template (bypasses 24h window)"
             >
-              <MessageSquare className="w-3 h-3 text-emerald-400" />
-              <span>Test Template</span>
+              <MessageSquare className="w-3 h-3 text-emerald-600" />
+              <span>Template</span>
             </button>
             <button
               type="button"
               onClick={handleDirectWhatsAppTest}
-              className="py-1.5 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium border border-zinc-700 transition-colors flex items-center justify-center gap-1"
+              className="py-2 px-2.5 rounded-full bg-white hover:bg-zinc-50 text-[#111111] text-xs font-medium border border-black/[0.08] transition-colors flex items-center justify-center gap-1"
               title="Open test message directly in WhatsApp Web / App"
             >
-              <ExternalLink className="w-3 h-3 text-zinc-400" />
-              <span>WhatsApp Web</span>
+              <ExternalLink className="w-3 h-3 text-zinc-500" />
+              <span>Web App</span>
             </button>
           </div>
 
-          <div className="p-2.5 rounded-lg bg-zinc-950/60 border border-zinc-800/80 text-[11px] text-zinc-400 leading-snug space-y-1">
-            <div className="font-semibold text-zinc-300">💡 Why a message might not appear on your phone:</div>
-            <div>• <strong>24-Hour Rule:</strong> Send a quick message (e.g. <em>&quot;Hi&quot;</em>) from your phone to the test business number to open Meta&apos;s 24h customer window for AI text.</div>
-            <div>• <strong>Template Test:</strong> Click <strong>&quot;Test Template&quot;</strong> above to send Meta&apos;s pre-approved <em>hello_world</em> template instantly.</div>
+          <div className="p-3 rounded-2xl bg-zinc-50 border border-black/[0.05] text-[11px] text-zinc-500 leading-snug space-y-1">
+            <div className="font-semibold text-[#111111]">Why a message might not appear on your phone:</div>
+            <div>• <strong>24-Hour Rule:</strong> Send a quick message (e.g. <em>&quot;Hi&quot;</em>) from your phone to the test business number to open Meta&apos;s 24h customer window.</div>
+            <div>• <strong>Template Test:</strong> Click <strong>&quot;Template&quot;</strong> above to send Meta&apos;s pre-approved <em>hello_world</em> template instantly.</div>
           </div>
         </div>
       </div>
 
       {/* ── Expandable Step-by-Step Helper ──────────────────────────────────── */}
-      <div className="border border-zinc-800/80 rounded-xl bg-zinc-950/40 overflow-hidden">
+      <div className="studio-card rounded-2xl overflow-hidden">
         <button
           type="button"
           onClick={() => setShowAdvancedHelp(!showAdvancedHelp)}
-          className="w-full px-4 py-3 flex items-center justify-between text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
+          className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-medium text-zinc-600 hover:text-[#111111] transition-colors"
         >
-          <span className="flex items-center gap-2">
-            <span>Where do I find these credentials in Meta &amp; Google?</span>
-          </span>
+          <span>Where do I find these credentials in Meta &amp; Google?</span>
           {showAdvancedHelp ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
 
         {showAdvancedHelp && (
-          <div className="p-4 pt-1 border-t border-zinc-800 text-xs text-zinc-400 space-y-2.5 leading-relaxed bg-zinc-950/80">
-            <p>• <strong>Google OAuth:</strong> Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID (Enable Calendar &amp; Gmail scopes).</p>
-            <p>• <strong>OpenAI:</strong> From your OpenAI Dashboard (<span className="text-zinc-300 font-mono">platform.openai.com</span>) under API Keys (starts with <span className="font-mono text-zinc-300">sk-</span>).</p>
-            <p>• <strong>Apify:</strong> From Apify Console (<span className="text-zinc-300 font-mono">console.apify.com</span>) → Settings → Integrations (starts with <span className="font-mono text-zinc-300">apify_api_</span>).</p>
-            <p>• <strong>Meta WhatsApp Cloud API:</strong> Go to <span className="text-zinc-300 font-mono">developers.facebook.com</span> → Your App → <strong>WhatsApp → API Setup</strong>:
-              <br /><span className="text-zinc-300">1.</span> Copy the 15-digit <strong>Phone number ID</strong> (e.g. <span className="font-mono text-zinc-300">100609349424982</span>).
-              <br /><span className="text-zinc-300">2.</span> Copy the <strong>Temporary access token</strong> (or permanent System User token).
-              <br /><span className="text-zinc-300">3.</span> Under Step 2 ("To"), add your personal WhatsApp number to Meta's authorized test list if using developer sandbox mode.
+          <div className="p-5 pt-2 border-t border-black/[0.06] text-xs text-zinc-600 space-y-2.5 leading-relaxed bg-zinc-50/70">
+            <p>• <strong className="text-[#111111]">Google OAuth:</strong> Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID (Enable Calendar &amp; Gmail scopes).</p>
+            <p>• <strong className="text-[#111111]">OpenAI:</strong> From your OpenAI Dashboard (<span className="text-[#111111] font-mono">platform.openai.com</span>) under API Keys (starts with <span className="font-mono text-[#111111]">sk-</span>).</p>
+            <p>• <strong className="text-[#111111]">Apify:</strong> From Apify Console (<span className="text-[#111111] font-mono">console.apify.com</span>) → Settings → Integrations (starts with <span className="font-mono text-[#111111]">apify_api_</span>).</p>
+            <p>• <strong className="text-[#111111]">Meta WhatsApp Cloud API:</strong> Go to <span className="text-[#111111] font-mono">developers.facebook.com</span> → Your App → <strong className="text-[#111111]">WhatsApp → API Setup</strong>:
+              <br /><span className="text-[#111111]">1.</span> Copy the 15-digit <strong>Phone number ID</strong>.
+              <br /><span className="text-[#111111]">2.</span> Copy the <strong>Temporary access token</strong> (or permanent System User token).
+              <br /><span className="text-[#111111]">3.</span> Under Step 2 (&quot;To&quot;), add your personal WhatsApp number to Meta&apos;s authorized test list.
             </p>
           </div>
         )}
       </div>
 
       {/* ── Client Developer Hand-Off & Automation Status Card ────────────── */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-4">
+      <div className="studio-card rounded-3xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-950/60 border border-emerald-800/60 flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-xs font-semibold text-zinc-100 flex items-center gap-2">
+              <h3 className="font-display text-xs font-bold text-[#111111] flex items-center gap-2 flex-wrap">
                 <span>AI Meeting Preparation CRM</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800/60">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Managed by Swaraj Shelke
                 </span>
               </h3>
-              <p className="text-[11px] text-zinc-400 mt-0.5">
+              <p className="text-[11px] text-zinc-500 mt-0.5">
                 Zero backend complexity · Only interact with your Google Calendar, WhatsApp, and this CRM
               </p>
             </div>
@@ -824,52 +822,52 @@ export const ConnectionsView: React.FC = () => {
             type="button"
             onClick={syncCalendar}
             disabled={isSyncing}
-            className="px-3.5 py-1.5 rounded-lg bg-emerald-950/50 hover:bg-emerald-900/50 text-emerald-300 text-xs font-medium border border-emerald-800/50 transition-colors flex items-center gap-1.5 disabled:opacity-50 self-start sm:self-auto cursor-pointer"
+            className="px-4 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center gap-1.5 disabled:opacity-50 self-start sm:self-auto cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-emerald-400 ${isSyncing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${isSyncing ? 'animate-spin' : ''}`} />
             <span>{isSyncing ? 'Scanning Calendar...' : 'Check Calendar Now'}</span>
           </button>
         </div>
 
-        <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-850 space-y-3">
+        <div className="p-4 rounded-2xl bg-zinc-50 border border-black/[0.06] space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div className="p-3 rounded-lg bg-zinc-900/60 border border-zinc-800/70 space-y-1">
-              <div className="font-semibold text-zinc-200 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-full bg-blue-950 text-blue-400 border border-blue-800 text-[10px] flex items-center justify-center font-bold">1</span>
+            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1">
+              <div className="font-semibold text-[#111111] flex items-center gap-2">
+                <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/[0.06]">01</span>
                 <span>Direct Calendar Sync</span>
               </div>
-              <p className="text-[11px] text-zinc-400 leading-relaxed">
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
                 Connect your Google Calendar above. Upcoming invites and attendees are automatically polled 24/7.
               </p>
             </div>
 
-            <div className="p-3 rounded-lg bg-zinc-900/60 border border-zinc-800/70 space-y-1">
-              <div className="font-semibold text-zinc-200 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-full bg-purple-950 text-purple-400 border border-purple-800 text-[10px] flex items-center justify-center font-bold">2</span>
+            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1">
+              <div className="font-semibold text-[#111111] flex items-center gap-2">
+                <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/[0.06]">02</span>
                 <span>Developer Hand-off</span>
               </div>
-              <p className="text-[11px] text-zinc-400 leading-relaxed">
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
                 Swaraj Shelke securely links your keys to your private automation pipeline.
               </p>
             </div>
 
-            <div className="p-3 rounded-lg bg-zinc-900/60 border border-zinc-800/70 space-y-1">
-              <div className="font-semibold text-zinc-200 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] flex items-center justify-center font-bold">3</span>
+            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1">
+              <div className="font-semibold text-[#111111] flex items-center gap-2">
+                <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/[0.06]">03</span>
                 <span>WhatsApp Briefings</span>
               </div>
-              <p className="text-[11px] text-zinc-400 leading-relaxed">
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
                 Receive synthesized attendee profiles, email recaps, and strategic talking points on WhatsApp 1 hour before calls.
               </p>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-zinc-850/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-zinc-400">
+          <div className="pt-2 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-zinc-500">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
               <span>Full client isolation: Zero backend servers or raw workflow nodes visible</span>
             </span>
-            <span className="text-emerald-400 font-mono text-[10px]">
+            <span className="text-emerald-700 font-mono text-[10px]">
               {workflowStatus.isActive ? '● Live & Ready to Track' : '● Awaiting Activation'}
             </span>
           </div>
@@ -877,12 +875,12 @@ export const ConnectionsView: React.FC = () => {
       </div>
 
       {/* ── Optional Developer Webhook Endpoint (Collapsed) ──────────────────── */}
-      <details className="border border-zinc-800/60 rounded-xl bg-zinc-950/30 overflow-hidden text-xs">
-        <summary className="px-4 py-2.5 text-zinc-500 hover:text-zinc-300 cursor-pointer select-none flex items-center justify-between">
+      <details className="studio-card rounded-2xl overflow-hidden text-xs">
+        <summary className="px-5 py-3 text-zinc-500 hover:text-[#111111] cursor-pointer select-none flex items-center justify-between">
           <span>Developer Settings (Optional Webhook Forwarding)</span>
-          <span className="text-[10px] font-mono text-zinc-600">Advanced</span>
+          <span className="text-[10px] font-mono text-zinc-400">Advanced</span>
         </summary>
-        <div className="p-4 pt-2 border-t border-zinc-800/60 space-y-2">
+        <div className="p-5 pt-2 border-t border-black/[0.06] space-y-2 bg-zinc-50/60">
           <SimpleField
             label="Dedicated n8n Automation Webhook URL"
             value={webhookUrl}
@@ -896,10 +894,10 @@ export const ConnectionsView: React.FC = () => {
       </details>
 
       {/* ── Primary Action Bar ──────────────────────────────────────────────── */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs text-zinc-400">
-          <Clock className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-          <span>Timeline: <strong>12-Hour Production Ephemeral Vault</strong></span>
+      <div className="studio-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-xs text-zinc-500">
+          <Clock className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+          <span>Timeline: <strong className="text-[#111111]">12-Hour Production Ephemeral Vault</strong></span>
         </div>
 
         <div className="flex items-center gap-2.5 justify-end">
@@ -907,7 +905,7 @@ export const ConnectionsView: React.FC = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="px-3 py-2 rounded-lg bg-red-950/40 hover:bg-red-900/40 text-red-300 text-xs font-medium border border-red-800/40 transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium border border-red-200 transition-colors flex items-center gap-1.5"
               title="Purge all credentials immediately from temporary memory"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -919,10 +917,10 @@ export const ConnectionsView: React.FC = () => {
             type="button"
             onClick={handleSaveAndContinue}
             disabled={isSaving}
-            className={`px-5 py-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 ${
+            className={`px-5 py-2.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 ${
               readyCardsCount === 4
-                ? 'bg-zinc-100 hover:bg-white text-zinc-950'
-                : 'bg-zinc-800 hover:bg-zinc-750 text-zinc-300 border border-zinc-700'
+                ? 'bg-[#111111] hover:bg-zinc-800 text-white'
+                : 'bg-zinc-200 hover:bg-zinc-300 text-[#111111]'
             }`}
           >
             <span>{isSaving ? 'Securing & Activating...' : 'Save & Continue to Dashboard'}</span>
