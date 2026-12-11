@@ -42,8 +42,8 @@ const MainLayout: React.FC = () => {
   // If client is not authenticated with developer-assigned credentials, lock access
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-indigo-500/20 selection:text-indigo-200">
-        <Toaster theme="dark" position="bottom-right" />
+      <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col font-sans selection:bg-indigo-500/15 selection:text-indigo-900">
+        <Toaster theme="light" position="bottom-right" />
         <LoginGateView />
       </div>
     );
@@ -64,12 +64,12 @@ const MainLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-indigo-500/20 selection:text-indigo-200">
+    <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col font-sans selection:bg-indigo-500/15 selection:text-indigo-900">
       {/* How It Works User Guide Modal */}
       <HowItWorksModal />
 
       {/* Sonner Toast Notifications */}
-      <Toaster theme="dark" position="bottom-right" />
+      <Toaster theme="light" position="bottom-right" />
       <BreakUiToggle mode={breakMode} onChange={handleBreakModeChange} />
 
       {/* Fixed Sidebar */}
@@ -96,14 +96,14 @@ const MainLayout: React.FC = () => {
         </main>
 
         {/* Minimal Client Portal Footer */}
-        <footer className="border-t border-zinc-800/80 px-4 sm:px-6 py-3.5 bg-zinc-950 text-xs text-zinc-500">
+        <footer className="border-t border-zinc-200 px-4 sm:px-6 py-3.5 bg-white text-xs text-zinc-500">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-zinc-300">AI Meeting Preparation CRM</span>
+              <span className="font-semibold text-zinc-900">AI Meeting Preparation CRM</span>
               <span>·</span>
-              <span className="text-zinc-400">Autonomous Intelligence</span>
+              <span className="text-zinc-500">Autonomous Intelligence</span>
               <span>·</span>
-              <span className="text-zinc-300">Swaraj Shelke</span>
+              <span className="text-zinc-700">Swaraj Shelke</span>
             </div>
 
             <div className="flex items-center gap-3 text-[11px]">
