@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import {
   Calendar,
@@ -13,6 +14,9 @@ import {
   RefreshCw,
   X
 } from 'lucide-react';
+
+const isImageUrl = (val?: string) =>
+  Boolean(val && (val.startsWith('http') || val.startsWith('data:') || val.startsWith('/')));
 
 export const DashboardView: React.FC = () => {
   const {
@@ -35,82 +39,88 @@ export const DashboardView: React.FC = () => {
     (credentials.status === 'Configured' || credentials.status === 'Submitted') && !isLocked;
 
   return (
-    <div className="space-y-4 max-w-5xl mx-auto">
+    <div className="space-y-6 max-w-5xl mx-auto">
       {/* ── Setup Completed Success Banner ─────────────────────────────────── */}
       {justCompletedSetup && (
-        <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-800/80 text-emerald-200 text-xs flex items-center justify-between gap-3 shadow-lg animate-in fade-in duration-300">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-900/50 border border-emerald-700/60 flex items-center justify-center text-emerald-300 flex-shrink-0">
+        <motion.div
+          initial={{ opacity: 0, transform: 'translateY(-6px)' }}
+          animate={{ opacity: 1, transform: 'translateY(0px)' }}
+          transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+          className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center justify-between gap-3 shadow-xs"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-4 h-4" />
             </div>
-            <div>
-              <p className="font-semibold text-emerald-100">Setup Active — 12-Hour Production Vault Armed</p>
-              <p className="text-[11px] text-emerald-300/80 mt-0.5">
+            <div className="min-w-0">
+              <p className="font-semibold text-emerald-950 truncate">Setup Active — 12-Hour Production Vault Armed</p>
+              <p className="text-[11px] text-emerald-700 mt-0.5">
                 Your calendar is linked, briefings are ready, and your WhatsApp dispatch will trigger 60 minutes before calls.
               </p>
             </div>
           </div>
           <button
             onClick={dismissCompletedSetupNotice}
-            className="text-emerald-400 hover:text-emerald-200 p-1 transition-colors"
+            className="text-emerald-600 hover:text-emerald-900 p-1.5 rounded-full hover:bg-emerald-100 transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
-        </div>
+        </motion.div>
       )}
 
-      {/* ── Welcome Banner ────────────────────────────────────────────────── */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
+      {/* ── Editorial Hero Banner (Premotio Studio Style) ──────────────────── */}
+      <div className="studio-card rounded-3xl p-6 sm:p-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium border ${
                   isConfigured
-                    ? 'bg-emerald-950/70 border border-emerald-800/70 text-emerald-400'
-                    : 'bg-amber-950/70 border border-amber-800/70 text-amber-300'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                    : 'bg-amber-50 border-amber-200 text-amber-700'
                 }`}
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isConfigured ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                    isConfigured ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
                   }`}
                 />
                 {isConfigured ? 'Automated Intelligence Active' : 'Setup Required'}
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-zinc-800 text-zinc-300 border border-zinc-700">
+              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-zinc-100 text-zinc-600 border border-black/[0.06]">
                 12h Ephemeral Vault
               </span>
             </div>
 
-            <h1 className="text-lg font-semibold text-zinc-100 tracking-tight">
-              AI Meeting Preparation CRM
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight leading-[1.08]">
+              Start with the good part.
+              <span className="text-zinc-400 block sm:inline sm:ml-2">→ Executive briefings on autopilot.</span>
             </h1>
-            <p className="text-xs text-zinc-400 mt-1 leading-relaxed max-w-xl">
-              Engineered by Swaraj Shelke. Autonomous calendar monitoring, attendee research, and executive WhatsApp briefings delivered 60 minutes before calls.
+            <p className="text-xs sm:text-[13px] text-zinc-500 leading-relaxed max-w-2xl">
+              Engineered by <span className="text-[#111111] font-medium">Swaraj Shelke</span>. Autonomous calendar monitoring, attendee research, and executive WhatsApp briefings delivered 60 minutes before calls.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={syncCalendar}
               disabled={isSyncing}
-              className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium border border-zinc-700 transition-colors flex items-center gap-1.5 disabled:opacity-50"
+              className="px-4 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center gap-1.5 disabled:opacity-50"
               title="Manually trigger Google Calendar sync"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-zinc-400 ${isSyncing ? 'animate-spin text-emerald-400' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-zinc-600 ${isSyncing ? 'animate-spin text-emerald-600' : ''}`} />
               <span>{isSyncing ? 'Syncing...' : 'Sync Calendar'}</span>
             </button>
             <button
               onClick={openGuide}
-              className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium border border-zinc-700 transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-white hover:bg-zinc-50 text-[#111111] text-xs font-medium border border-black/[0.09] transition-colors flex items-center gap-1.5 shadow-2xs"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Sparkles className="w-3.5 h-3.5 text-zinc-600" />
               <span>How It Works</span>
             </button>
             <button
               onClick={() => setCurrentScreen('connections')}
-              className="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium transition-colors flex items-center gap-1.5 shadow-sm"
             >
               <Settings className="w-3.5 h-3.5" />
               <span>Connections</span>
@@ -119,95 +129,108 @@ export const DashboardView: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Key Executive Metrics ─────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {/* ── Key Executive Metrics (Numbered Studio Bento) ──────────────────── */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         {[
           {
+            num: '01',
             label: 'Upcoming Meetings',
             value: meetings.length,
             sub: 'Synced from calendar',
             icon: <Calendar className="w-3.5 h-3.5" />,
-            color: 'text-blue-400',
-            bg: 'bg-blue-950/40 border-blue-900/40'
           },
           {
+            num: '02',
             label: 'Briefs Prepared',
             value: preparedCount,
             sub: inProgressCount > 0 ? `${inProgressCount} in progress` : 'All caught up',
             icon: <CheckCircle2 className="w-3.5 h-3.5" />,
-            color: 'text-emerald-400',
-            bg: 'bg-emerald-950/40 border-emerald-900/40'
           },
           {
+            num: '03',
             label: 'WhatsApp Dispatch',
             value: isConfigured ? 'Active' : 'Pending',
             sub: 'Sent 60m before call',
             icon: <MessageSquare className="w-3.5 h-3.5" />,
-            color: isConfigured ? 'text-green-400' : 'text-zinc-500',
-            bg: isConfigured ? 'bg-green-950/40 border-green-900/40' : 'bg-zinc-800 border-zinc-700'
           },
           {
+            num: '04',
             label: 'Security Vault',
             value: '12h Cycle',
             sub: 'Zero-knowledge auto purge',
             icon: <ShieldCheck className="w-3.5 h-3.5" />,
-            color: 'text-amber-400',
-            bg: 'bg-amber-950/40 border-amber-900/40'
           }
-        ].map((stat) => (
-          <div key={stat.label} className="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-zinc-400">{stat.label}</span>
-              <div className={`w-7 h-7 rounded-lg border flex items-center justify-center ${stat.bg} ${stat.color}`}>
+        ].map((stat, idx) => (
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, transform: 'translateY(8px)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            transition={{ duration: 0.24, delay: idx * 0.04, ease: [0.23, 1, 0.32, 1] }}
+            className="studio-card studio-card-hover rounded-2xl p-4 sm:p-5 flex flex-col justify-between"
+          >
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-500 border border-black/[0.06]">
+                {stat.num}
+              </span>
+              <div className="w-7 h-7 rounded-full bg-zinc-100 text-[#111111] flex items-center justify-center shrink-0">
                 {stat.icon}
               </div>
             </div>
-            <div className="text-xl font-bold tracking-tight text-zinc-100">{stat.value}</div>
-            <p className="text-[11px] text-zinc-500 mt-0.5">{stat.sub}</p>
-          </div>
+            <div>
+              <div className="font-display text-2xl font-bold tracking-tight text-[#111111] tabular-nums">
+                {stat.value}
+              </div>
+              <div className="text-xs font-medium text-zinc-700 mt-0.5">{stat.label}</div>
+              <p className="text-[11px] text-zinc-400 mt-0.5">{stat.sub}</p>
+            </div>
+          </motion.div>
         ))}
       </div>
 
       {/* ── Main Content Grid ─────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Left: Upcoming Meetings (3 Cols) */}
-        <div className="lg:col-span-3 bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden flex flex-col">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-800">
-            <div>
-              <h2 className="text-sm font-semibold text-zinc-100">Upcoming Meetings &amp; Briefings</h2>
-              <p className="text-[11px] text-zinc-500 mt-0.5">Click any meeting to review its AI executive dossier</p>
+        <div className="lg:col-span-3 studio-card rounded-3xl overflow-hidden flex flex-col">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.06]">
+            <div className="min-w-0">
+              <h2 className="font-display text-sm font-bold text-[#111111]">
+                Upcoming Meetings &amp; Briefings
+              </h2>
+              <p className="text-[11px] text-zinc-500 mt-0.5">
+                Click any session to open its AI executive dossier
+              </p>
             </div>
             <button
               onClick={() => setCurrentScreen('meetings')}
-              className="text-xs text-zinc-400 hover:text-zinc-200 flex items-center gap-1 transition-colors"
+              className="px-3 py-1.5 rounded-full text-xs font-medium text-zinc-600 hover:text-[#111111] hover:bg-zinc-100 flex items-center gap-1 transition-colors shrink-0"
             >
               <span>View all</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="divide-y divide-zinc-800/60 flex-1">
+          <div className="divide-y divide-black/[0.05] flex-1">
             {meetings.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12 px-6 text-center">
-                <div className="w-10 h-10 rounded-full bg-zinc-800/60 border border-zinc-700/60 flex items-center justify-center mb-3 text-zinc-500">
+              <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
+                <div className="w-11 h-11 rounded-full bg-zinc-100 border border-black/[0.06] flex items-center justify-center mb-3 text-zinc-400">
                   <Calendar className="w-5 h-5" />
                 </div>
-                <p className="text-xs font-medium text-zinc-300">No scheduled meetings yet</p>
+                <p className="text-xs font-semibold text-[#111111]">No scheduled meetings yet</p>
                 <p className="text-[11px] text-zinc-500 mt-1 max-w-xs leading-relaxed">
                   Connect your Google Calendar or click &quot;Sync Calendar&quot; to scan upcoming sessions and auto-generate briefings.
                 </p>
-                <div className="mt-4 flex items-center gap-2">
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                   <button
                     onClick={syncCalendar}
                     disabled={isSyncing}
-                    className="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-750 text-zinc-200 text-xs font-medium border border-zinc-700 transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 text-emerald-400 ${isSyncing ? 'animate-spin' : ''}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${isSyncing ? 'animate-spin' : ''}`} />
                     <span>Sync Google Calendar</span>
                   </button>
                   <button
                     onClick={() => setCurrentScreen('connections')}
-                    className="px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Configure Setup</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -219,24 +242,34 @@ export const DashboardView: React.FC = () => {
                 <div
                   key={meeting.id}
                   onClick={() => viewMeetingPrep(meeting.id)}
-                  className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-zinc-800/40 transition-colors cursor-pointer group"
+                  className="px-6 py-4 flex items-center justify-between gap-3 hover:bg-zinc-50/90 transition-colors cursor-pointer group"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <img
-                      src={meeting.attendeeAvatar}
-                      alt={meeting.attendeeName}
-                      className="w-9 h-9 rounded-full object-cover border border-zinc-700 flex-shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <p className="text-xs font-semibold text-zinc-200 truncate group-hover:text-white transition-colors">
+                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                    {isImageUrl(meeting.attendeeAvatar) ? (
+                      <img
+                        src={meeting.attendeeAvatar}
+                        alt={meeting.attendeeName}
+                        className="w-10 h-10 rounded-full object-cover border border-black/[0.08] shrink-0"
+                      />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center text-xs font-semibold shrink-0">
+                        {(meeting.attendeeAvatar || meeting.attendeeName || '?').slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <p className="text-xs font-semibold text-[#111111] truncate">
                           {meeting.attendeeName}
                         </p>
-                        <span className="text-[10px] text-zinc-500">•</span>
-                        <span className="text-[11px] text-zinc-400 truncate">{meeting.attendeeCompany}</span>
+                        {meeting.attendeeCompany && (
+                          <>
+                            <span className="text-[10px] text-zinc-300 shrink-0">•</span>
+                            <span className="text-[11px] text-zinc-500 truncate">{meeting.attendeeCompany}</span>
+                          </>
+                        )}
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-zinc-500 mt-0.5">
-                        <span>{meeting.date} at {meeting.time.split(' - ')[0]}</span>
+                      <div className="flex items-center gap-2 text-[11px] text-zinc-400 mt-0.5 flex-wrap">
+                        <span className="tabular-nums">{meeting.date} at {meeting.time.split(' - ')[0]}</span>
                         <span>•</span>
                         <span className="flex items-center gap-1">
                           <Video className="w-3 h-3" />
@@ -246,12 +279,12 @@ export const DashboardView: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2.5 flex-shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <span
-                      className={`px-2 py-0.5 text-[10px] font-medium rounded-full border ${
+                      className={`px-2.5 py-0.5 text-[10px] font-medium rounded-full border ${
                         meeting.status === 'Prepared'
-                          ? 'bg-emerald-950/60 border-emerald-800/60 text-emerald-400'
-                          : 'bg-amber-950/60 border-amber-800/60 text-amber-400'
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                          : 'bg-amber-50 border-amber-200 text-amber-700'
                       }`}
                     >
                       {meeting.status === 'Prepared' ? 'Brief Ready' : 'Researching'}
@@ -262,7 +295,7 @@ export const DashboardView: React.FC = () => {
                         e.stopPropagation();
                         viewMeetingPrep(meeting.id);
                       }}
-                      className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white border border-zinc-700 transition-colors"
+                      className="p-1.5 rounded-full bg-zinc-100 group-hover:bg-[#111111] text-zinc-600 group-hover:text-white transition-colors"
                       title="Open brief"
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -277,59 +310,59 @@ export const DashboardView: React.FC = () => {
         {/* Right: Compact Dispatch & Status (2 Cols) */}
         <div className="lg:col-span-2 space-y-4">
           {/* Dispatch Status */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3">
-            <div className="flex items-center gap-2.5 pb-2.5 border-b border-zinc-800">
-              <div className="w-7 h-7 rounded-lg bg-green-950/50 border border-green-900/50 flex items-center justify-center text-green-400">
+          <div className="studio-card rounded-3xl p-5 space-y-3.5">
+            <div className="flex items-center gap-3 pb-3 border-b border-black/[0.06]">
+              <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
                 <MessageSquare className="w-3.5 h-3.5" />
               </div>
-              <div>
-                <h3 className="text-xs font-semibold text-zinc-100">WhatsApp Dispatch</h3>
+              <div className="min-w-0">
+                <h3 className="font-display text-xs font-bold text-[#111111]">WhatsApp Dispatch</h3>
                 <p className="text-[11px] text-zinc-500">Autonomous delivery</p>
               </div>
             </div>
 
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-zinc-500">Delivery Status</span>
-                <span className={`font-medium ${isConfigured ? 'text-emerald-400' : 'text-zinc-500'}`}>
+                <span className={`font-semibold ${isConfigured ? 'text-emerald-600' : 'text-zinc-500'}`}>
                   {isConfigured ? 'Ready & Active' : 'Setup Pending'}
                 </span>
               </div>
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-zinc-500">Timing</span>
-                <span className="text-zinc-300">60 mins before each call</span>
+                <span className="text-[#111111] font-medium">60 mins before each call</span>
               </div>
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-zinc-500">Next Scheduled Brief</span>
-                <span className="text-zinc-200 font-medium truncate ml-2 text-right">
+              <div className="flex items-center justify-between text-[11px] gap-2">
+                <span className="text-zinc-500 shrink-0">Next Brief</span>
+                <span className="text-[#111111] font-medium truncate text-right">
                   {meetings.length > 0
-                    ? `${meetings[0].date} at ${meetings[0].time.split(' - ')[0]} (${meetings[0].attendeeName})`
-                    : 'No upcoming calls scheduled'}
+                    ? `${meetings[0].date} · ${meetings[0].attendeeName}`
+                    : 'No upcoming calls'}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px] pt-1 border-t border-zinc-850">
+              <div className="flex items-center justify-between text-[11px] pt-2 border-t border-black/[0.05]">
                 <span className="text-zinc-500">Sync Engine</span>
-                <span className="text-zinc-400 font-mono text-[10px]">{workflowStatus.nextRunAt}</span>
+                <span className="text-zinc-600 font-mono text-[10px]">{workflowStatus.nextRunAt}</span>
               </div>
             </div>
 
-            <div className="p-2.5 rounded-lg bg-zinc-950/60 border border-zinc-800/80 text-[11px] text-zinc-400 leading-relaxed">
-              Briefings include attendees' recent email topics, career milestones, and 4 bulletproof talking points.
+            <div className="p-3 rounded-2xl bg-zinc-50 border border-black/[0.05] text-[11px] text-zinc-500 leading-relaxed">
+              Briefings include attendees&apos; recent email topics, career milestones, and 4 bulletproof talking points.
             </div>
           </div>
 
           {/* Security & 12h Timeline Badge */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-2.5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <div className="studio-card rounded-3xl p-5 space-y-2.5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#111111]">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>12-Hour Security Guarantee</span>
             </div>
-            <p className="text-[11px] text-zinc-400 leading-relaxed">
-              Your credentials are saved exclusively in your browser memory for 12 hours before being completely purged. Zero persistent database tracking.
+            <p className="text-[11px] text-zinc-500 leading-relaxed">
+              Your credentials are saved exclusively in browser memory for 12 hours before being completely purged. Zero persistent database tracking.
             </p>
             <div className="flex items-center justify-between text-[11px] pt-1">
               <span className="text-zinc-500">Storage Type</span>
-              <span className="font-mono text-zinc-300 text-[10px] bg-zinc-950 px-2 py-0.5 rounded border border-zinc-800">
+              <span className="font-mono text-[#111111] text-[10px] bg-zinc-100 px-2.5 py-0.5 rounded-full border border-black/[0.06]">
                 Ephemeral 12h
               </span>
             </div>
