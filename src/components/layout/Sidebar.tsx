@@ -45,46 +45,46 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-black border-r border-neutral-800 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-zinc-950/95 backdrop-blur-xl border-r border-zinc-800/80 flex flex-col transition-transform duration-200 ease-in-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="p-4 border-b border-neutral-800 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-[#ccff00] text-black flex items-center justify-center font-display font-black text-lg tracking-tighter">
-              M
+        <div className="p-4 border-b border-zinc-800/80 flex items-center justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-zinc-950 flex items-center justify-center font-bold text-sm tracking-tight shadow-md shadow-emerald-950/40 shrink-0">
+              S
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-display font-extrabold text-white text-base tracking-wider uppercase">MEETPREP</span>
-                <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-neutral-900 border border-neutral-700 text-[#ccff00]">
-                  PRO
+                <span className="font-semibold text-zinc-100 text-sm tracking-tight truncate">AI Meeting Prep</span>
+                <span className="px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-zinc-800 text-zinc-300 shrink-0">
+                  Client
                 </span>
               </div>
-              <p className="text-[10px] text-neutral-500 uppercase tracking-widest font-semibold">Swaraj Shelke</p>
+              <p className="text-[11px] text-zinc-400 font-medium truncate">Swaraj Shelke</p>
             </div>
           </div>
 
           <button
             onClick={() => setMobileOpen(false)}
-            className="text-neutral-400 hover:text-white lg:hidden p-1"
+            className="text-zinc-400 hover:text-zinc-100 lg:hidden p-1 rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Creator Backing Sub-banner */}
-        <div className="px-3 py-2 mx-3 mt-3 bg-neutral-950 border border-neutral-800 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="w-2 h-2 bg-[#ccff00] animate-pulse shrink-0" />
-            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-300 truncate">AI Deal Intel</span>
+        <div className="px-3.5 py-2 mx-3 mt-3 rounded-xl bg-zinc-900/80 border border-zinc-800/80 flex items-center justify-between text-xs">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+            <span className="text-[11px] text-zinc-300 truncate">AI Deal Intelligence</span>
           </div>
           <a
             href="https://github.com/swarajshelke12"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 hover:text-[#ccff00] flex items-center gap-0.5 transition-colors shrink-0 ml-1.5"
+            className="text-[11px] text-zinc-400 hover:text-zinc-200 flex items-center gap-0.5 transition-colors shrink-0 ml-1.5"
           >
             <span>swaraj</span>
             <ExternalLink className="w-3 h-3" />

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Toaster, toast as sonnerToast } from 'sonner';
+import { AnimatePresence, motion } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader } from './components/layout/TopHeader';
@@ -41,8 +42,8 @@ const MainLayout: React.FC = () => {
   // If client is not authenticated with developer-assigned credentials, lock access
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-[#ccff00] selection:text-black">
-        <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { borderRadius: 0, border: '1px solid #262626', background: '#0a0a0a', color: '#ffffff' } }} />
+      <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-indigo-500/20 selection:text-indigo-200">
+        <Toaster theme="dark" position="bottom-right" />
         <LoginGateView />
       </div>
     );
@@ -63,12 +64,12 @@ const MainLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-[#ccff00] selection:text-black">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-indigo-500/20 selection:text-indigo-200">
       {/* How It Works User Guide Modal */}
       <HowItWorksModal />
 
       {/* Sonner Toast Notifications */}
-      <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { borderRadius: 0, border: '1px solid #262626', background: '#0a0a0a', color: '#ffffff' } }} />
+      <Toaster theme="dark" position="bottom-right" />
       <BreakUiToggle mode={breakMode} onChange={handleBreakModeChange} />
 
       {/* Fixed Sidebar */}
@@ -79,20 +80,30 @@ const MainLayout: React.FC = () => {
         {/* Top Header */}
         <TopHeader onOpenMobile={() => setMobileOpen(true)} />
 
-        {/* Active Screen Viewport */}
+        {/* Active Screen Viewport with Apple-style fluid transition */}
         <main className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
-          {renderActiveScreen()}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentScreen}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+            >
+              {renderActiveScreen()}
+            </motion.div>
+          </AnimatePresence>
         </main>
 
-        {/* Minimal Athletic Portal Footer */}
-        <footer className="border-t border-neutral-800 px-4 sm:px-6 py-4 bg-black text-xs text-neutral-500">
+        {/* Minimal Client Portal Footer */}
+        <footer className="border-t border-zinc-800/80 px-4 sm:px-6 py-3.5 bg-zinc-950 text-xs text-zinc-500">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex items-center gap-2 uppercase tracking-wider font-medium">
-              <span className="font-display font-bold text-white tracking-widest">MEETPREP // CRM</span>
+            <div className="flex items-center gap-2">
+              <span className="font-semibold text-zinc-300">AI Meeting Preparation CRM</span>
               <span>·</span>
-              <span className="text-[#ccff00]">AUTONOMOUS INTELLIGENCE</span>
+              <span className="text-zinc-400">Autonomous Intelligence</span>
               <span>·</span>
-              <span className="text-neutral-300">Swaraj Shelke</span>
+              <span className="text-zinc-300">Swaraj Shelke</span>
             </div>
 
             <div className="flex items-center gap-3 text-[11px]">
