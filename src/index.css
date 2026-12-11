@@ -2,23 +2,27 @@
 
 @layer base {
   :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    --font-display: "Barlow Condensed", "Impact", "Arial Narrow", sans-serif;
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --volt: #ccff00;
+    --crimson: #ff2d20;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #09090b;
-    color: #f4f4f5;
+    background-color: #000000;
+    color: #ffffff;
     overflow-x: hidden;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
   }
 
-  h1, h2, h3, h4 {
-    letter-spacing: -0.022em;
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
   }
 
   #root {
@@ -38,39 +42,51 @@
     -webkit-user-select: none;
   }
 
-  /* Apple-inspired fluid tactile response on press */
+  /* Snappy athletic press response */
   button:active, a[role="button"]:active {
-    transform: scale(0.975);
-    transition: transform 100ms cubic-bezier(0.2, 0, 0, 1);
+    transform: scale(0.97);
+    transition: transform 80ms cubic-bezier(0.2, 0, 0, 1);
   }
 }
 
-/* Translucent frosted glass layer per Apple Design system */
-.glass-surface {
-  background: rgba(18, 18, 24, 0.78);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+/* Sharp Adidas/Nike athletic surface */
+.glass-surface,
+.athletic-surface {
+  background: #0a0a0a;
+  border: 1px solid #262626;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.8);
+}
+
+.athletic-card {
+  background: #0a0a0a;
+  border: 1px solid #222222;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.athletic-card:hover {
+  border-color: #ffffff;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Precision dark scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
+  background: #333333;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #ccff00;
 }
 
 /* Reduced motion accessibility */
