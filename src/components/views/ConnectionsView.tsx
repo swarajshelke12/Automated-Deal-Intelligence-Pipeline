@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { getWebhookUrl } from '../../services/webhookService';
 import type { WorkflowCredentials } from '../../types';
 import {
   Mail,
@@ -238,18 +237,6 @@ export const ConnectionsView: React.FC = () => {
 
   const [remainingMs, setRemainingMs] = useState<number>(0);
   const [isSaving, setIsSaving] = useState(false);
-  const [webhookUrl, setWebhookUrlState] = useState<string>(getWebhookUrl);
-
-  const handleUpdateWebhookUrl = (url: string) => {
-    setWebhookUrlState(url);
-    try {
-      if (url.trim()) {
-        localStorage.setItem('meetprep_webhook_url', url.trim());
-      } else {
-        localStorage.removeItem('meetprep_webhook_url');
-      }
-    } catch {}
-  };
 
   useEffect(() => {
     setForm(credentials);
@@ -556,16 +543,7 @@ export const ConnectionsView: React.FC = () => {
           <span className="text-[10px] font-mono text-zinc-400">Optional</span>
         </summary>
         <div className="p-5 pt-3 border-t border-black/[0.06] space-y-4 bg-zinc-50/60">
-          <SimpleField
-            label="n8n Automation Webhook URL"
-            value={webhookUrl}
-            onChange={handleUpdateWebhookUrl}
-            placeholder="/webhook/automated_call_report"
-            hint="Use /webhook/automated_call_report locally (proxied to localhost:5678)"
-            isPassword={false}
-            required={false}
-          />
-          <div className="space-y-1.5 text-xs text-zinc-600 leading-relaxed pt-2 border-t border-black/[0.06]">
+          <div className="space-y-1.5 text-xs text-zinc-600 leading-relaxed">
             <p>• <strong className="text-[#111111]">Google OAuth:</strong> Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID.</p>
             <p>• <strong className="text-[#111111]">Groq / OpenAI:</strong> <span className="font-mono text-[#111111]">console.groq.com</span> (<span className="font-mono">gsk_</span>) or <span className="font-mono text-[#111111]">platform.openai.com</span> (<span className="font-mono">sk-</span>).</p>
             <p>• <strong className="text-[#111111]">Apify:</strong> <span className="font-mono text-[#111111]">console.apify.com</span> → Settings → Integrations (<span className="font-mono">apify_api_</span>).</p>

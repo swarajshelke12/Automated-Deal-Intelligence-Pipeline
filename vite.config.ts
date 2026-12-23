@@ -8,10 +8,4 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  server: {
-    proxy: {
-      '/webhook': 'http://localhost:5678',
-      '/webhook-test': 'http://localhost:5678',
-    },
-  },
 })
