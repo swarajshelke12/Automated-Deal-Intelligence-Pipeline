@@ -101,7 +101,8 @@
           "id": "h0BZVb9Osb1PoGY8",
           "name": "Apify API"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -396,7 +397,8 @@
           "id": "UYZ1Un9d3AMyMGb1",
           "name": "Swaraj Gmail"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -725,9 +727,10 @@
   "pinData": {
     "Execute Workflow Trigger": [
       {
-        "route": "email",
-        "name": "swarajshelke392",
-        "email": "swarajshelke392@gmail.com"
+        "name": "Swaraj Shelke",
+        "email": "swarajshelke392@gmail.com",
+        "linkedin_url": "https://www.linkedin.com/in/swaraj-shelke-0a3a752b8/",
+        "route": "linkedin"
       }
     ]
   },

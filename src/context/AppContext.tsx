@@ -1,8 +1,25 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast as sonnerToast } from 'sonner';
 import type { Screen, Meeting, WorkflowCredentials, WorkflowStatus } from '../types';
-import { initialMeetings, initialCredentials, mockWorkflowStatus } from '../data/mockData';
 import { fetchMeetingsFromDb, isSupabaseConfigured } from '../services/meetingService';
+
+const initialMeetings: Meeting[] = [];
+const initialCredentials: WorkflowCredentials = {
+  googleClientId: '',
+  googleClientSecret: '',
+  googleAccountEmail: '',
+  openAiApiKey: '',
+  aiProvider: 'groq',
+  apifyApiKey: '',
+  status: 'Not Configured',
+};
+const mockWorkflowStatus: WorkflowStatus = {
+  name: 'AI Meeting Preparation automation',
+  isActive: false,
+  triggerSchedule: 'Every 1 hour',
+  lastRunAt: 'Awaiting first sync',
+  nextRunAt: 'Scheduled upon activation',
+};
 
 export const LOCK_DURATION_MS = 8 * 60 * 60 * 1000; // 8 hours in milliseconds (Production setting)
 
