@@ -3,9 +3,7 @@ import type { Screen, Meeting, WorkflowCredentials, WorkflowStatus } from '../ty
 import { initialMeetings, initialCredentials, mockWorkflowStatus } from '../data/mockData';
 import {
   sendCredentialsToWebhook,
-  sendTestWhatsAppDispatch,
-  triggerMeetingSync,
-  type WebhookResponse
+  triggerMeetingSync
 } from '../services/webhookService';
 
 export const LOCK_DURATION_MS = 12 * 60 * 60 * 1000; // 12 hours in milliseconds (Production setting)
@@ -15,9 +13,7 @@ export function isCredentialComplete(creds: Partial<WorkflowCredentials>): boole
     creds.googleClientId?.trim() &&
     creds.googleClientSecret?.trim() &&
     creds.openAiApiKey?.trim() &&
-    creds.apifyApiKey?.trim() &&
-    creds.whatsAppBusinessId?.trim() &&
-    creds.whatsAppAccessToken?.trim()
+    creds.apifyApiKey?.trim()
   );
 }
 
@@ -28,9 +24,6 @@ function sanitizeCredentialsIfExpired(creds: WorkflowCredentials): WorkflowCrede
       googleClientSecret: '',
       openAiApiKey: '',
       apifyApiKey: '',
-      linkedInCookie: '',
-      whatsAppBusinessId: '',
-      whatsAppAccessToken: '',
       status: 'Locked & Expired',
       lastSubmitted: creds.lastSubmitted,
       submittedAtTimestamp: creds.submittedAtTimestamp,
@@ -70,13 +63,6 @@ interface AppContextType {
   dismissCompletedSetupNotice: () => void;
   isSyncing: boolean;
   syncCalendar: () => Promise<void>;
-  testWhatsAppAlert: (
-    recipientPhoneOverride?: string,
-    messageOverride?: string,
-    phoneIdOverride?: string,
-    tokenOverride?: string,
-    sendTemplateOverride?: boolean
-  ) => Promise<WebhookResponse>;
   toast: ToastNotification | null;
   showToast: (message: string, type?: 'success' | 'info' | 'error') => void;
   dismissToast: () => void;
@@ -264,38 +250,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast(result.message, result.success ? 'success' : 'info');
   };
 
-  const testWhatsAppAlert = async (
-    recipientPhoneOverride?: string,
-    messageOverride?: string,
-    phoneIdOverride?: string,
-    tokenOverride?: string,
-    sendTemplateOverride?: boolean
-  ): Promise<WebhookResponse> => {
-    const phone = recipientPhoneOverride || credentials.whatsAppRecipientPhone;
-    const phoneId = phoneIdOverride || credentials.whatsAppBusinessId;
-    const token = tokenOverride || credentials.whatsAppAccessToken;
-
-    const res = await sendTestWhatsAppDispatch(
-      phoneId,
-      token,
-      phone,
-      messageOverride,
-      sendTemplateOverride
-    );
-    showToast(res.message, res.success ? 'success' : 'error');
-    return res;
-  };
-
   const resetForNewCredentials = () => {
     const blankCreds: WorkflowCredentials = {
       googleClientId: '',
       googleClientSecret: '',
       openAiApiKey: '',
       apifyApiKey: '',
-      linkedInCookie: '',
-      whatsAppBusinessId: '',
-      whatsAppAccessToken: '',
-      whatsAppRecipientPhone: '',
       status: 'Not Configured',
     };
     setCredentials(blankCreds);
@@ -381,7 +341,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         dismissCompletedSetupNotice,
         isSyncing,
         syncCalendar,
-        testWhatsAppAlert,
         toast,
         showToast,
         dismissToast,

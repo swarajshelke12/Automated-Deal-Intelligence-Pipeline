@@ -100,10 +100,10 @@ export const HowItWorksModal: React.FC = () => {
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-                      <p className="font-semibold text-[#111111]">Direct WhatsApp Dispatch</p>
+                      <p className="font-semibold text-[#111111]">In-CRM Executive Briefings</p>
                     </div>
                     <p className="text-[11px] text-zinc-500 leading-relaxed">
-                      An executive cheat-sheet with 4 strategic talking points arrives directly on your WhatsApp phone and in this portal before you jump on the call.
+                      An executive cheat-sheet with 4 strategic talking points is prepared and displayed directly in this CRM portal before you jump on the call.
                     </p>
                   </div>
                 </div>

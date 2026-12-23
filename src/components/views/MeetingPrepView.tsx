@@ -11,7 +11,6 @@ import {
   Copy,
   Check,
   ExternalLink,
-  MessageSquare
 } from 'lucide-react';
 import { LinkedInIcon } from '../common/Icons';
 
@@ -19,43 +18,11 @@ const isImageUrl = (val?: string) =>
   Boolean(val && (val.startsWith('http') || val.startsWith('data:') || val.startsWith('/')));
 
 export const MeetingPrepView: React.FC = () => {
-  const { meetings, selectedMeetingId, setSelectedMeetingId, setCurrentScreen, showToast, credentials, testWhatsAppAlert } = useApp();
+  const { meetings, selectedMeetingId, setSelectedMeetingId, setCurrentScreen } = useApp();
   const [copied, setCopied] = useState(false);
-  const [isSendingWhatsApp, setIsSendingWhatsApp] = useState(false);
 
   const currentMeeting = meetings.find(m => m.id === selectedMeetingId) ?? meetings[0];
   const brief = currentMeeting?.brief;
-
-  const formatBriefForWhatsApp = () => {
-    if (!brief || !currentMeeting) return '';
-    return `🎯 *Executive Meeting Brief: ${currentMeeting.attendeeName}*\n🏢 *Company:* ${currentMeeting.attendeeCompany} (${currentMeeting.attendeeRole})\n⏰ *Time:* ${currentMeeting.date} at ${currentMeeting.time}\n\n📌 *Objective & Overview:*\n${brief.summary}\n\n📧 *Email Context:*\n${brief.emailSummary}\n\n💼 *LinkedIn Insights:*\n${brief.linkedinInsights}\n\n💡 *Talking Points:*\n${brief.talkingPoints.map((tp, i) => `${i + 1}. ${tp}`).join('\n')}\n\n— _AI Executive Briefing Pipeline engineered by Swaraj Shelke_`;
-  };
-
-  const handleSendToWhatsApp = async () => {
-    if (!brief || !currentMeeting) return;
-    const formattedText = formatBriefForWhatsApp();
-
-    if (!credentials.whatsAppBusinessId || !credentials.whatsAppAccessToken) {
-      const url = `https://wa.me/?text=${encodeURIComponent(formattedText)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      showToast('Opened briefing in WhatsApp Web / App', 'info');
-      return;
-    }
-
-    setIsSendingWhatsApp(true);
-    await testWhatsAppAlert(credentials.whatsAppRecipientPhone, formattedText);
-    setIsSendingWhatsApp(false);
-  };
-
-  const handleOpenDirectWhatsApp = () => {
-    if (!brief || !currentMeeting) return;
-    const formattedText = formatBriefForWhatsApp();
-    const recipient = credentials.whatsAppRecipientPhone ? credentials.whatsAppRecipientPhone.replace(/\D/g, '') : '';
-    const url = recipient
-      ? `https://wa.me/${recipient}?text=${encodeURIComponent(formattedText)}`
-      : `https://wa.me/?text=${encodeURIComponent(formattedText)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
 
   const handleCopy = () => {
     if (!brief || !currentMeeting) return;
@@ -219,21 +186,6 @@ export const MeetingPrepView: React.FC = () => {
               {brief && (
                 <div className="flex items-center gap-1.5 flex-wrap justify-end">
                   <button
-                    onClick={handleSendToWhatsApp}
-                    disabled={isSendingWhatsApp}
-                    className="px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium border border-emerald-200 transition-colors flex items-center gap-1.5 disabled:opacity-50"
-                  >
-                    <MessageSquare className="w-3 h-3" />
-                    <span>{isSendingWhatsApp ? 'Dispatching...' : 'Send to WhatsApp'}</span>
-                  </button>
-                  <button
-                    onClick={handleOpenDirectWhatsApp}
-                    className="px-3 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#111111] text-xs font-medium transition-colors flex items-center gap-1"
-                  >
-                    <ExternalLink className="w-3 h-3 text-zinc-500" />
-                    <span>Open in Web</span>
-                  </button>
-                  <button
                     onClick={handleCopy}
                     className="px-3 py-1 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium transition-colors flex items-center gap-1"
                   >
@@ -334,7 +286,7 @@ export const MeetingPrepView: React.FC = () => {
               </ul>
             </div>
             <div className="mt-5 pt-3 border-t border-black/[0.05] flex items-center justify-between text-[11px] text-zinc-400">
-              <span>Included in WhatsApp dispatch</span>
+              <span>Included in CRM brief</span>
               <span className="text-emerald-600 font-medium">4 Key Drivers</span>
             </div>
           </div>
@@ -348,7 +300,7 @@ export const MeetingPrepView: React.FC = () => {
             {currentMeeting.status === 'In Progress' ? 'Preparation In Progress' : 'Preparation Scheduled'}
           </h3>
           <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
-            The automated pipeline will scan {currentMeeting.attendeeName}&apos;s LinkedIn profile and previous correspondence 60 minutes before the meeting ({currentMeeting.time}) and send your briefing card to WhatsApp.
+            The automated pipeline will scan {currentMeeting.attendeeName}&apos;s LinkedIn profile and previous correspondence 60 minutes before the meeting ({currentMeeting.time}) and display your briefing card here in the CRM.
           </p>
         </div>
       )}

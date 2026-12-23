@@ -23,10 +23,6 @@ export const initialCredentials: WorkflowCredentials = {
   openAiApiKey: '',
   aiProvider: 'groq',
   apifyApiKey: '',
-  linkedInCookie: '',
-  whatsAppBusinessId: '',
-  whatsAppAccessToken: '',
-  whatsAppRecipientPhone: '',
   status: 'Not Configured',
 };
 

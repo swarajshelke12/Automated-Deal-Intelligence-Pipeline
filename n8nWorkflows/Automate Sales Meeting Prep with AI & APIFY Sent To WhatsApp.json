@@ -1,30 +1,5 @@
 {
-  "name": "Automate Sales Meeting Prep with AI & APIFY Sent To WhatsApp",
   "nodes": [
-    {
-      "parameters": {
-        "operation": "send",
-        "phoneNumberId": "1225558513972542",
-        "recipientPhoneNumber": "=+918668820392",
-        "textBody": "={{ $json.text || $json.output || $json.response.text }}",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.whatsApp",
-      "typeVersion": 1.1,
-      "position": [
-        10448,
-        3504
-      ],
-      "id": "408ecdf0-52ed-4f5c-bedf-20c1b2833ee0",
-      "name": "Send message1",
-      "webhookId": "23060b58-0b59-483e-9013-bd0768698480",
-      "credentials": {
-        "whatsAppApi": {
-          "id": "1y7htNMvi6yyLabA",
-          "name": "app: swarajshelke12autoupload"
-        }
-      }
-    },
     {
       "parameters": {
         "operation": "getAll",
@@ -46,8 +21,8 @@
       "name": "Check For Upcoming Meetings",
       "type": "n8n-nodes-base.googleCalendar",
       "position": [
-        8176,
-        3504
+        7968,
+        2976
       ],
       "typeVersion": 1.2,
       "credentials": {
@@ -70,8 +45,8 @@
       "name": "Extract Attendee Information",
       "type": "@n8n/n8n-nodes-langchain.informationExtractor",
       "position": [
-        8400,
-        3504
+        8192,
+        2976
       ],
       "typeVersion": 1
     },
@@ -85,8 +60,8 @@
       "name": "Set Route Email",
       "type": "n8n-nodes-base.set",
       "position": [
-        8976,
-        3408
+        8768,
+        2880
       ],
       "typeVersion": 3.4
     },
@@ -100,8 +75,8 @@
       "name": "Set Route Linkedin",
       "type": "n8n-nodes-base.set",
       "position": [
-        8976,
-        3600
+        8768,
+        3072
       ],
       "typeVersion": 3.4
     },
@@ -114,8 +89,8 @@
       "name": "Attendees to List",
       "type": "n8n-nodes-base.splitOut",
       "position": [
-        8752,
-        3504
+        8544,
+        2976
       ],
       "typeVersion": 1
     },
@@ -129,8 +104,8 @@
       "name": "Merge Attendee with Summaries",
       "type": "n8n-nodes-base.set",
       "position": [
-        9648,
-        3504
+        9440,
+        2976
       ],
       "typeVersion": 3.4
     },
@@ -152,11 +127,11 @@
       "name": "Get Correspondance",
       "type": "n8n-nodes-base.executeWorkflow",
       "position": [
-        9200,
-        3408
+        8992,
+        2880
       ],
       "typeVersion": 1.1,
-      "onError": "continueRegularOutput"
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -168,8 +143,8 @@
       "name": "Merge",
       "type": "n8n-nodes-base.merge",
       "position": [
-        9424,
-        3504
+        9216,
+        2976
       ],
       "typeVersion": 3
     },
@@ -182,8 +157,8 @@
       "name": "Aggregate Attendees",
       "type": "n8n-nodes-base.aggregate",
       "position": [
-        9872,
-        3504
+        9664,
+        2976
       ],
       "typeVersion": 1
     },
@@ -205,11 +180,11 @@
       "name": "Get LinkedIn Profile & Activity",
       "type": "n8n-nodes-base.executeWorkflow",
       "position": [
-        9200,
-        3600
+        8992,
+        3072
       ],
       "typeVersion": 1.1,
-      "onError": "continueRegularOutput"
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -227,8 +202,8 @@
       "name": "Attendee Research Agent",
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "position": [
-        10096,
-        3504
+        9888,
+        2976
       ],
       "typeVersion": 1.4
     },
@@ -240,31 +215,11 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        8472,
-        3736
+        8272,
+        3200
       ],
       "id": "302266f8-4684-4845-bb41-63bb1c339745",
       "name": "Groq Chat Model",
-      "credentials": {
-        "groqApi": {
-          "id": "zIEhPVGfK1pbN5F3",
-          "name": "Groq api"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "model": "openai/gpt-oss-120b",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
-      "typeVersion": 1,
-      "position": [
-        10168,
-        3736
-      ],
-      "id": "eaa48aba-d94c-49a4-a137-f9d971be4346",
-      "name": "Groq Chat Model1",
       "credentials": {
         "groqApi": {
           "id": "zIEhPVGfK1pbN5F3",
@@ -285,14 +240,86 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
       "position": [
-        7952,
-        3504
+        7744,
+        3072
       ],
       "id": "f972adc9-7f5a-4da0-a84f-13f6b8794225",
       "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1501756853024334",
+        "recipientPhoneNumber": "=+918668820392",
+        "textBody": "={{ $json.text || $json.output || $json.response.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        10224,
+        2672
+      ],
+      "id": "408ecdf0-52ed-4f5c-bedf-20c1b2833ee0",
+      "name": "Send message",
+      "webhookId": "23060b58-0b59-483e-9013-bd0768698480",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "1y7htNMvi6yyLabA",
+          "name": "app: swarajshelke12autoupload"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "path": "automated_call_report",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        7744,
+        2880
+      ],
+      "id": "8f593086-fd7c-4e88-8976-d46ef5d427c5",
+      "name": "CRM",
+      "webhookId": "ca146cfc-0496-4d77-9f31-416ab7987086"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        9824,
+        3184
+      ],
+      "id": "329bece4-e057-4a39-8022-4d3f61359f82",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "HzdJJAfGKQCy4icw",
+          "name": "Google Gemini(PaLM) Api"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        10256,
+        2976
+      ],
+      "id": "29772931-4a6f-4760-b7e0-8d4abe169e1e",
+      "name": "Respond to Webhook"
     }
   ],
-  "pinData": {},
   "connections": {
     "Check For Upcoming Meetings": {
       "main": [
@@ -413,7 +440,7 @@
       "main": [
         [
           {
-            "node": "Send message1",
+            "node": "Respond to Webhook",
             "type": "main",
             "index": 0
           }
@@ -431,17 +458,6 @@
         ]
       ]
     },
-    "Groq Chat Model1": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Attendee Research Agent",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Schedule Trigger": {
       "main": [
         [
@@ -452,23 +468,33 @@
           }
         ]
       ]
+    },
+    "CRM": {
+      "main": [
+        [
+          {
+            "node": "Check For Upcoming Meetings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Attendee Research Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": true,
-  "settings": {
-    "executionOrder": "v1",
-    "binaryMode": "separate",
-    "availableInMCP": true,
-    "timeSavedMode": "fixed",
-    "timezone": "Asia/Kolkata",
-    "callerPolicy": "workflowsFromSameOwner"
-  },
-  "versionId": "edfc2ed8-fbbf-4e7a-a95f-5a765d8101ef",
+  "pinData": {},
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ede2a1723ff2c9a76eefabde4eb2ad1dd03725eba54d7dc23a2039bda2e2dc3e"
-  },
-  "nodeGroups": [],
-  "id": "DxPA1OGu39FxU9os",
-  "tags": []
+  }
 }

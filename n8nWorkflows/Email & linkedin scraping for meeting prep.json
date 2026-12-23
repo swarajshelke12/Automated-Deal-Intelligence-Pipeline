@@ -1,5 +1,4 @@
 {
-  "name": "Email & linkedin scraping for meeting prep",
   "nodes": [
     {
       "parameters": {},
@@ -11,384 +10,6 @@
         576
       ],
       "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "operation": "get",
-        "messageId": "={{ $json.id }}",
-        "simple": false,
-        "options": {}
-      },
-      "id": "5e1d13bc-699b-414f-84c3-9aaeb77cf2f8",
-      "name": "Get Message Contents1",
-      "type": "n8n-nodes-base.gmail",
-      "position": [
-        3184,
-        192
-      ],
-      "webhookId": "fa1d496f-17fa-4e50-bae9-84ca85ed4502",
-      "typeVersion": 2.1,
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "UYZ1Un9d3AMyMGb1",
-          "name": "Swaraj Gmail"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "2006c806-42db-4457-84c2-35f59ed39018",
-              "name": "date",
-              "type": "string",
-              "value": "={{ $json.date }}"
-            },
-            {
-              "id": "872278d2-b97c-45ba-a9d3-162f154fe7dc",
-              "name": "subject",
-              "type": "string",
-              "value": "={{ $json.subject }}"
-            },
-            {
-              "id": "282f03e9-1d0f-4a17-b9ed-75b44171d4ee",
-              "name": "text",
-              "type": "string",
-              "value": "={{ $json.text }}"
-            },
-            {
-              "id": "9421776c-ff53-4490-b0e1-1e610534ba25",
-              "name": "from",
-              "type": "string",
-              "value": "={{ $json.from.value[0].name }} ({{ $json.from.value[0].address }})"
-            },
-            {
-              "id": "3b6716e8-5582-4da3-ae9d-e8dd1afad530",
-              "name": "to",
-              "type": "string",
-              "value": "={{ $json.to.value[0].name }} ({{ $json.to.value[0].address }})"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "e9dc1d3c-a1da-476b-b474-70ca72aa6e51",
-      "name": "Simplify Emails1",
-      "type": "n8n-nodes-base.set",
-      "position": [
-        3472,
-        192
-      ],
-      "typeVersion": 3.4
-    },
-    {
-      "parameters": {
-        "operation": "getAll",
-        "limit": 1,
-        "filters": {
-          "sender": "={{ $json.email }}"
-        }
-      },
-      "id": "844902a0-7229-4a08-9566-8cdc4279565e",
-      "name": "Get Last Correspondence1",
-      "type": "n8n-nodes-base.gmail",
-      "position": [
-        2672,
-        288
-      ],
-      "webhookId": "b00c960c-3689-4fa1-9f0f-7d6c9479f0c6",
-      "typeVersion": 2.1,
-      "alwaysOutputData": true,
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "UYZ1Un9d3AMyMGb1",
-          "name": "Swaraj Gmail"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "fc4b63a7-ad4d-49ff-9d42-715760910f6a",
-              "name": "linkedin_summary",
-              "type": "string",
-              "value": "={{ $json.text }}"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "2e23110d-eb12-46ca-83c2-b8938a7766c4",
-      "name": "Return LinkedIn Success1",
-      "type": "n8n-nodes-base.set",
-      "position": [
-        3472,
-        576
-      ],
-      "typeVersion": 3.4,
-      "alwaysOutputData": true
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "9a7efc9e-26b0-48c9-83aa-ae989f20b1df",
-              "name": "email_summary",
-              "type": "string",
-              "value": "=No corrosponding response "
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "8aab4129-37ab-4935-ac6c-4b2c74ae1c03",
-      "name": "Return Email Error2",
-      "type": "n8n-nodes-base.set",
-      "position": [
-        3184,
-        384
-      ],
-      "typeVersion": 3.4
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "fc4b63a7-ad4d-49ff-9d42-715760910f6a",
-              "name": "email_summary",
-              "type": "string",
-              "value": "={{ $json.text }}"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "c3665d9b-356a-4556-8f65-e52a7106d3c9",
-      "name": "Return Email Success1",
-      "type": "n8n-nodes-base.set",
-      "position": [
-        4048,
-        192
-      ],
-      "typeVersion": 3.4,
-      "alwaysOutputData": true
-    },
-    {
-      "parameters": {
-        "rules": {
-          "values": [
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 2
-                },
-                "combinator": "and",
-                "conditions": [
-                  {
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    },
-                    "leftValue": "={{ $json.route }}",
-                    "rightValue": "email"
-                  }
-                ]
-              },
-              "renameOutput": true,
-              "outputKey": "email"
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 2
-                },
-                "combinator": "and",
-                "conditions": [
-                  {
-                    "id": "ba71a258-de67-4f61-a24a-33c86bd4c4f5",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    },
-                    "leftValue": "={{ $json.route }}",
-                    "rightValue": "linkedin"
-                  }
-                ]
-              },
-              "renameOutput": true,
-              "outputKey": "linkedin"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "44a6f8b4-c0c5-48fd-b7ac-9c87c401ef49",
-      "name": "Router1",
-      "type": "n8n-nodes-base.switch",
-      "position": [
-        2224,
-        576
-      ],
-      "typeVersion": 3.2
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "bf5a0781-3bad-4f63-a49c-273b03204747",
-              "name": "linkedin_summary",
-              "type": "string",
-              "value": "No activities found."
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "f6954446-489a-45eb-9aa0-1b6d6890d896",
-      "name": "Return LinkedIn Error2",
-      "type": "n8n-nodes-base.set",
-      "position": [
-        2672,
-        864
-      ],
-      "typeVersion": 3.4
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "ff11640a-33e4-4695-a62c-7dcab57f0ae5",
-              "operator": {
-                "type": "object",
-                "operation": "notEmpty",
-                "singleValue": true
-              },
-              "leftValue": "={{ $json }}",
-              "rightValue": ""
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "f6fecd48-cb92-42b0-83a3-b6ea13040a8c",
-      "name": "Has Emails?1",
-      "type": "n8n-nodes-base.if",
-      "position": [
-        2896,
-        288
-      ],
-      "typeVersion": 2.2
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "9a7efc9e-26b0-48c9-83aa-ae989f20b1df",
-              "name": "email_summary",
-              "type": "string",
-              "value": "No correspondance found."
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "cf14b3ef-0b60-4072-8152-5a632cefa6e7",
-      "name": "Return Email Error3",
-      "type": "n8n-nodes-base.set",
-      "position": [
-        2672,
-        480
-      ],
-      "typeVersion": 3.4
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "combinator": "and",
-          "conditions": [
-            {
-              "id": "1382e335-bfae-4665-a2ee-a05496a7b463",
-              "operator": {
-                "type": "string",
-                "operation": "exists",
-                "singleValue": true
-              },
-              "leftValue": "={{ $json.email }}",
-              "rightValue": ""
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "d2f85895-12ae-4613-aa1c-257dac66f11e",
-      "name": "Has Email Address?1",
-      "type": "n8n-nodes-base.if",
-      "position": [
-        2448,
-        384
-      ],
-      "typeVersion": 2.2
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "1382e335-bfae-4665-a2ee-a05496a7b463",
-              "operator": {
-                "type": "string",
-                "operation": "exists",
-                "singleValue": true
-              },
-              "leftValue": "={{ $json.linkedin_url || $json.linkedin || $json.linkedin_profile_url }}\n",
-              "rightValue": ""
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "33873241-a7e2-4274-a623-bc2d75f226b3",
-      "name": "Has LinkedIn URL?1",
-      "type": "n8n-nodes-base.if",
-      "position": [
-        2448,
-        768
-      ],
-      "typeVersion": 2.2
     },
     {
       "parameters": {
@@ -431,26 +52,6 @@
         576
       ],
       "typeVersion": 1.4
-    },
-    {
-      "parameters": {
-        "model": "openai/gpt-oss-120b",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
-      "typeVersion": 1,
-      "position": [
-        3776,
-        432
-      ],
-      "id": "27eb22cf-5739-4937-9e7d-44814eec6c18",
-      "name": "Groq Chat Model1",
-      "credentials": {
-        "groqApi": {
-          "id": "zIEhPVGfK1pbN5F3",
-          "name": "Groq api"
-        }
-      }
     },
     {
       "parameters": {
@@ -535,120 +136,413 @@
         672
       ],
       "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "email",
+                    "id": "7e2a9c4a-17d6-472f-bfc7-2127bbdcc6c2"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "email"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ba71a258-de67-4f61-a24a-33c86bd4c4f5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "linkedin"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "linkedin"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "44a6f8b4-c0c5-48fd-b7ac-9c87c401ef49",
+      "name": "Router",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        2224,
+        576
+      ],
+      "typeVersion": 3.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1382e335-bfae-4665-a2ee-a05496a7b463",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d2f85895-12ae-4613-aa1c-257dac66f11e",
+      "name": "Has Email Address?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2448,
+        384
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1382e335-bfae-4665-a2ee-a05496a7b463",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.linkedin_url || $json.linkedin || $json.linkedin_profile_url }}\n",
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "33873241-a7e2-4274-a623-bc2d75f226b3",
+      "name": "Has LinkedIn URL?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2448,
+        768
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ff11640a-33e4-4695-a62c-7dcab57f0ae5",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json }}",
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f6fecd48-cb92-42b0-83a3-b6ea13040a8c",
+      "name": "Has Emails?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2896,
+        288
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "filters": {
+          "sender": "={{ $json.email }}"
+        }
+      },
+      "id": "844902a0-7229-4a08-9566-8cdc4279565e",
+      "name": "Get Last Correspondence",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        2672,
+        288
+      ],
+      "webhookId": "b00c960c-3689-4fa1-9f0f-7d6c9479f0c6",
+      "typeVersion": 2.1,
+      "alwaysOutputData": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UYZ1Un9d3AMyMGb1",
+          "name": "Swaraj Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9a7efc9e-26b0-48c9-83aa-ae989f20b1df",
+              "name": "email_summary",
+              "type": "string",
+              "value": "No correspondance found."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cf14b3ef-0b60-4072-8152-5a632cefa6e7",
+      "name": "Return Email Error",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2672,
+        480
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bf5a0781-3bad-4f63-a49c-273b03204747",
+              "name": "linkedin_summary",
+              "type": "string",
+              "value": "No activities found."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f6954446-489a-45eb-9aa0-1b6d6890d896",
+      "name": "Return LinkedIn Error",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2672,
+        864
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $json.id }}",
+        "simple": false,
+        "options": {}
+      },
+      "id": "5e1d13bc-699b-414f-84c3-9aaeb77cf2f8",
+      "name": "Get Message Contents",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        3184,
+        192
+      ],
+      "webhookId": "fa1d496f-17fa-4e50-bae9-84ca85ed4502",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "UYZ1Un9d3AMyMGb1",
+          "name": "Swaraj Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9a7efc9e-26b0-48c9-83aa-ae989f20b1df",
+              "name": "email_summary",
+              "type": "string",
+              "value": "=No corrosponding response "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8aab4129-37ab-4935-ac6c-4b2c74ae1c03",
+      "name": "Return Email Error2",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3184,
+        384
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2006c806-42db-4457-84c2-35f59ed39018",
+              "name": "date",
+              "type": "string",
+              "value": "={{ $json.date }}"
+            },
+            {
+              "id": "872278d2-b97c-45ba-a9d3-162f154fe7dc",
+              "name": "subject",
+              "type": "string",
+              "value": "={{ $json.subject }}"
+            },
+            {
+              "id": "282f03e9-1d0f-4a17-b9ed-75b44171d4ee",
+              "name": "text",
+              "type": "string",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "id": "9421776c-ff53-4490-b0e1-1e610534ba25",
+              "name": "from",
+              "type": "string",
+              "value": "={{ $json.from.value[0].name }} ({{ $json.from.value[0].address }})"
+            },
+            {
+              "id": "3b6716e8-5582-4da3-ae9d-e8dd1afad530",
+              "name": "to",
+              "type": "string",
+              "value": "={{ $json.to.value[0].name }} ({{ $json.to.value[0].address }})"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e9dc1d3c-a1da-476b-b474-70ca72aa6e51",
+      "name": "Simplify Emails",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3472,
+        192
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc4b63a7-ad4d-49ff-9d42-715760910f6a",
+              "name": "linkedin_summary",
+              "type": "string",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2e23110d-eb12-46ca-83c2-b8938a7766c4",
+      "name": "Return LinkedIn Success",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3472,
+        576
+      ],
+      "typeVersion": 3.4,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc4b63a7-ad4d-49ff-9d42-715760910f6a",
+              "name": "email_summary",
+              "type": "string",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3665d9b-356a-4556-8f65-e52a7106d3c9",
+      "name": "Return Email Success",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4048,
+        192
+      ],
+      "typeVersion": 3.4,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        3768,
+        424
+      ],
+      "id": "27eb22cf-5739-4937-9e7d-44814eec6c18",
+      "name": "GROQ",
+      "credentials": {
+        "groqApi": {
+          "id": "zIEhPVGfK1pbN5F3",
+          "name": "Groq api"
+        }
+      }
     }
   ],
-  "pinData": {},
   "connections": {
     "Execute Workflow Trigger": {
       "main": [
         [
           {
-            "node": "Router1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Message Contents1": {
-      "main": [
-        [
-          {
-            "node": "Simplify Emails1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Simplify Emails1": {
-      "main": [
-        [
-          {
-            "node": "Correspondance Recap Agent1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Last Correspondence1": {
-      "main": [
-        [
-          {
-            "node": "Has Emails?1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Router1": {
-      "main": [
-        [
-          {
-            "node": "Has Email Address?1",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Has LinkedIn URL?1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Has Emails?1": {
-      "main": [
-        [
-          {
-            "node": "Get Message Contents1",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Return Email Error2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Has Email Address?1": {
-      "main": [
-        [
-          {
-            "node": "Get Last Correspondence1",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Return Email Error3",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Has LinkedIn URL?1": {
-      "main": [
-        [
-          {
-            "node": "APIFY Web Scraper",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Return LinkedIn Error2",
+            "node": "Router",
             "type": "main",
             "index": 0
           }
@@ -659,7 +553,7 @@
       "main": [
         [
           {
-            "node": "Return Email Success1",
+            "node": "Return Email Success",
             "type": "main",
             "index": 0
           }
@@ -670,24 +564,8 @@
       "main": [
         [
           {
-            "node": "Return LinkedIn Success1",
+            "node": "Return LinkedIn Success",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Groq Chat Model1": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Correspondance Recap Agent1",
-            "type": "ai_languageModel",
-            "index": 0
-          },
-          {
-            "node": "LinkedIn Summarizer Agent1",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -721,23 +599,132 @@
           }
         ]
       ]
+    },
+    "Router": {
+      "main": [
+        [
+          {
+            "node": "Has Email Address?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Has LinkedIn URL?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Email Address?": {
+      "main": [
+        [
+          {
+            "node": "Get Last Correspondence",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Email Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has LinkedIn URL?": {
+      "main": [
+        [
+          {
+            "node": "APIFY Web Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return LinkedIn Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Emails?": {
+      "main": [
+        [
+          {
+            "node": "Get Message Contents",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Email Error2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Last Correspondence": {
+      "main": [
+        [
+          {
+            "node": "Has Emails?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Message Contents": {
+      "main": [
+        [
+          {
+            "node": "Simplify Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simplify Emails": {
+      "main": [
+        [
+          {
+            "node": "Correspondance Recap Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GROQ": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Correspondance Recap Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "LinkedIn Summarizer Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": true,
-  "settings": {
-    "executionOrder": "v1",
-    "binaryMode": "separate",
-    "availableInMCP": true,
-    "timeSavedMode": "fixed",
-    "timezone": "Asia/Kolkata",
-    "callerPolicy": "workflowsFromSameOwner"
-  },
-  "versionId": "421ad7de-28e1-4190-86ce-490ee1e96012",
+  "pinData": {},
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ede2a1723ff2c9a76eefabde4eb2ad1dd03725eba54d7dc23a2039bda2e2dc3e"
-  },
-  "nodeGroups": [],
-  "id": "90nr9TEfn5wnaJBk",
-  "tags": []
+  }
 }

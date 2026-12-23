@@ -97,7 +97,7 @@ export const DashboardView: React.FC = () => {
               <span className="text-zinc-400 block sm:inline sm:ml-2">→ Executive briefings on autopilot.</span>
             </h1>
             <p className="text-xs sm:text-[13px] text-zinc-500 leading-relaxed max-w-2xl">
-              Engineered by <span className="text-[#111111] font-medium">Swaraj Shelke</span>. Autonomous calendar monitoring, attendee research, and executive WhatsApp briefings delivered 60 minutes before calls.
+              Engineered by <span className="text-[#111111] font-medium">Swaraj Shelke</span>. Autonomous calendar monitoring, attendee research, and executive CRM briefings delivered 60 minutes before calls.
             </p>
           </div>
 
@@ -148,9 +148,9 @@ export const DashboardView: React.FC = () => {
           },
           {
             num: '03',
-            label: 'WhatsApp Dispatch',
+            label: 'CRM Briefings',
             value: isConfigured ? 'Active' : 'Pending',
-            sub: 'Sent 60m before call',
+            sub: 'Ready 60m before call',
             icon: <MessageSquare className="w-3.5 h-3.5" />,
           },
           {
@@ -316,7 +316,7 @@ export const DashboardView: React.FC = () => {
                 <MessageSquare className="w-3.5 h-3.5" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-display text-xs font-bold text-[#111111]">WhatsApp Dispatch</h3>
+                <h3 className="font-display text-xs font-bold text-[#111111]">CRM Briefing</h3>
                 <p className="text-[11px] text-zinc-500">Autonomous delivery</p>
               </div>
             </div>

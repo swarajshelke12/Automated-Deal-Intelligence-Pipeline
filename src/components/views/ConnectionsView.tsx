@@ -5,7 +5,6 @@ import {
   Mail,
   Bot,
   Key,
-  MessageSquare,
   CheckCircle2,
   AlertCircle,
   Eye,
@@ -14,7 +13,6 @@ import {
   Clock,
   ArrowRight,
   RotateCcw,
-  Send,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -32,11 +30,7 @@ export type FieldKey =
   | 'googleClientSecret'
   | 'googleAccountEmail'
   | 'openAiApiKey'
-  | 'apifyApiKey'
-  | 'linkedInCookie'
-  | 'whatsAppBusinessId'
-  | 'whatsAppAccessToken'
-  | 'whatsAppRecipientPhone';
+  | 'apifyApiKey';
 
 export type FieldErrors = Partial<Record<FieldKey, string>>;
 
@@ -75,30 +69,6 @@ export function validateSingleField(field: FieldKey, rawValue: string | undefine
       }
       return undefined;
 
-    case 'whatsAppBusinessId':
-      if (!val) return 'This field is remaining: Enter your Meta Phone Number ID.';
-      if (!/^\d{10,20}$/.test(val.replace(/\D/g, ''))) {
-        return 'Invalid format: Must be the 10-20 digit numeric Phone Number ID from Meta Dev Portal.';
-      }
-      return undefined;
-
-    case 'whatsAppAccessToken':
-      if (!val) return 'This field is remaining: Enter your WhatsApp Access Token.';
-      if (!val.startsWith('EAA') || val.length < 25) {
-        return 'Invalid format: Meta Access Token must start with "EAA..." (min 25 chars).';
-      }
-      return undefined;
-
-    case 'whatsAppRecipientPhone':
-      if (val && !/^\+?\d{8,16}$/.test(val.replace(/[\s()-]/g, ''))) {
-        return 'Invalid format: Must include country code (e.g. 919876543210 or +12345678900).';
-      }
-      return undefined;
-
-    case 'linkedInCookie':
-      if (val && val.length < 8) {
-        return 'Invalid format: LinkedIn cookie must be a valid li_at string (min 8 chars).';
-      }
       return undefined;
 
     default:
@@ -121,9 +91,7 @@ export function validateAllFields(form: WorkflowCredentials): {
     'googleClientId',
     'googleClientSecret',
     'openAiApiKey',
-    'apifyApiKey',
-    'whatsAppBusinessId',
-    'whatsAppAccessToken'
+    'apifyApiKey'
   ];
 
   requiredKeys.forEach((key) => {
@@ -139,22 +107,6 @@ export function validateAllFields(form: WorkflowCredentials): {
       }
     }
   });
-
-  if (form.whatsAppRecipientPhone?.trim()) {
-    const err = validateSingleField('whatsAppRecipientPhone', form.whatsAppRecipientPhone);
-    if (err) {
-      errors.whatsAppRecipientPhone = err;
-      formatErrorCount++;
-    }
-  }
-
-  if (form.linkedInCookie?.trim()) {
-    const err = validateSingleField('linkedInCookie', form.linkedInCookie);
-    if (err) {
-      errors.linkedInCookie = err;
-      formatErrorCount++;
-    }
-  }
 
   const isValid = Object.keys(errors).length === 0;
 
@@ -276,7 +228,6 @@ export const ConnectionsView: React.FC = () => {
     resetForNewCredentials,
     setCurrentScreen,
     openGuide,
-    testWhatsAppAlert,
     showToast,
     syncCalendar,
     isSyncing,
@@ -291,7 +242,6 @@ export const ConnectionsView: React.FC = () => {
   const [remainingMs, setRemainingMs] = useState<number>(0);
   const [showAdvancedHelp, setShowAdvancedHelp] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [isTestingWhatsApp, setIsTestingWhatsApp] = useState(false);
   const [webhookUrl, setWebhookUrlState] = useState<string>(() => {
     try {
       return localStorage.getItem('meetprep_webhook_url') || (import.meta as any).env?.VITE_N8N_WEBHOOK_URL || '';
@@ -361,15 +311,9 @@ export const ConnectionsView: React.FC = () => {
 
   const isApifyValid =
     Boolean(form.apifyApiKey?.trim()) &&
-    !validateSingleField('apifyApiKey', form.apifyApiKey) &&
-    (!form.linkedInCookie?.trim() || !validateSingleField('linkedInCookie', form.linkedInCookie));
+    !validateSingleField('apifyApiKey', form.apifyApiKey);
 
-  const isWhatsAppValid =
-    Boolean(form.whatsAppBusinessId?.trim() && form.whatsAppAccessToken?.trim()) &&
-    !validateSingleField('whatsAppBusinessId', form.whatsAppBusinessId) &&
-    !validateSingleField('whatsAppAccessToken', form.whatsAppAccessToken);
-
-  const readyCardsCount = [isGoogleValid, isOpenAiValid, isApifyValid, isWhatsAppValid].filter(Boolean).length;
+  const readyCardsCount = [isGoogleValid, isOpenAiValid, isApifyValid].filter(Boolean).length;
 
   const handleSaveAndContinue = async () => {
     setHasAttemptedSubmit(true);
@@ -389,56 +333,11 @@ export const ConnectionsView: React.FC = () => {
     setCurrentScreen('dashboard');
   };
 
-  const handleTestWhatsApp = async (sendTemplate = false) => {
-    const bizErr = validateSingleField('whatsAppBusinessId', form.whatsAppBusinessId);
-    const tokenErr = validateSingleField('whatsAppAccessToken', form.whatsAppAccessToken);
-
-    if (bizErr || tokenErr) {
-      showToast('Please enter a valid WhatsApp Phone Number ID and Access Token before testing.', 'error');
-      setErrors((prev) => ({
-        ...prev,
-        whatsAppBusinessId: bizErr,
-        whatsAppAccessToken: tokenErr
-      }));
-      setTouched((prev) => ({ ...prev, whatsAppBusinessId: true, whatsAppAccessToken: true }));
-      return;
-    }
-
-    if (!form.whatsAppRecipientPhone?.trim()) {
-      showToast('Please enter your recipient WhatsApp phone number (with country code) below.', 'info');
-      setErrors((prev) => ({
-        ...prev,
-        whatsAppRecipientPhone: 'Enter recipient WhatsApp phone number (e.g. 919876543210).'
-      }));
-      setTouched((prev) => ({ ...prev, whatsAppRecipientPhone: true }));
-      return;
-    }
-
-    setIsTestingWhatsApp(true);
-    await testWhatsAppAlert(
-      form.whatsAppRecipientPhone,
-      undefined,
-      form.whatsAppBusinessId,
-      form.whatsAppAccessToken,
-      sendTemplate
-    );
-    setIsTestingWhatsApp(false);
-  };
-
   const handleReset = () => {
     resetForNewCredentials();
     setErrors({});
     setTouched({});
     setHasAttemptedSubmit(false);
-  };
-
-  const handleDirectWhatsAppTest = () => {
-    const text = `🚀 *MeetPrep CRM Direct WhatsApp Test*\n\nYour AI meeting preparation briefing portal is connected and ready.`;
-    const recipient = form.whatsAppRecipientPhone ? form.whatsAppRecipientPhone.replace(/\D/g, '') : '';
-    const url = recipient
-      ? `https://wa.me/${recipient}?text=${encodeURIComponent(text)}`
-      : `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -638,7 +537,7 @@ export const ConnectionsView: React.FC = () => {
               <span className="flex items-center gap-1 text-[10px] text-emerald-700 font-semibold px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Ready
               </span>
-            ) : errors.apifyApiKey || errors.linkedInCookie ? (
+            ) : errors.apifyApiKey ? (
               <span className="text-[10px] text-red-600 font-semibold px-2 py-0.5 rounded-full bg-red-50 border border-red-200">Error</span>
             ) : (
               <span className="text-[10px] text-amber-700 font-semibold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200">Pending</span>
@@ -657,119 +556,6 @@ export const ConnectionsView: React.FC = () => {
             externalLink="https://console.apify.com/account/integrations"
             externalLinkLabel="Get Apify Key ↗"
           />
-          <SimpleField
-            label="LinkedIn Cookie (Optional)"
-            value={form.linkedInCookie || ''}
-            onChange={(val) => setField('linkedInCookie', val)}
-            onBlur={() => handleBlur('linkedInCookie')}
-            error={errors.linkedInCookie}
-            isValid={Boolean(form.linkedInCookie?.trim()) && !errors.linkedInCookie && !validateSingleField('linkedInCookie', form.linkedInCookie)}
-            placeholder="li_at=AQEDAT..."
-            hint="For deep profile context"
-            required={false}
-            externalLink="https://www.linkedin.com/"
-            externalLinkLabel="Open LinkedIn ↗"
-          />
-        </div>
-
-        {/* Card 4: WhatsApp Alerts (Meta Cloud) */}
-        <div className="studio-card rounded-3xl p-5 space-y-3.5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
-                <MessageSquare className="w-4 h-4" />
-              </div>
-              <div>
-                <h3 className="font-display text-xs font-bold text-[#111111]">WhatsApp Cloud API</h3>
-                <p className="text-[11px] text-zinc-500">Delivers briefings 60m before every call</p>
-              </div>
-            </div>
-            {isWhatsAppValid ? (
-              <span className="flex items-center gap-1 text-[10px] text-emerald-700 font-semibold px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Ready
-              </span>
-            ) : errors.whatsAppBusinessId || errors.whatsAppAccessToken ? (
-              <span className="text-[10px] text-red-600 font-semibold px-2 py-0.5 rounded-full bg-red-50 border border-red-200">Error</span>
-            ) : (
-              <span className="text-[10px] text-amber-700 font-semibold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200">Pending</span>
-            )}
-          </div>
-
-          <SimpleField
-            label="WhatsApp Phone Number ID"
-            value={form.whatsAppBusinessId}
-            onChange={(val) => setField('whatsAppBusinessId', val)}
-            onBlur={() => handleBlur('whatsAppBusinessId')}
-            error={errors.whatsAppBusinessId}
-            isValid={isWhatsAppValid || (Boolean(form.whatsAppBusinessId.trim()) && !errors.whatsAppBusinessId && !validateSingleField('whatsAppBusinessId', form.whatsAppBusinessId))}
-            placeholder="15-digit ID (e.g. 100609349424982)"
-            hint="Meta Developers > WhatsApp > API Setup"
-            isPassword={false}
-            externalLink="https://developers.facebook.com/apps/"
-            externalLinkLabel="Get Meta Phone ID ↗"
-          />
-          <SimpleField
-            label="WhatsApp Access Token"
-            value={form.whatsAppAccessToken}
-            onChange={(val) => setField('whatsAppAccessToken', val)}
-            onBlur={() => handleBlur('whatsAppAccessToken')}
-            error={errors.whatsAppAccessToken}
-            isValid={isWhatsAppValid || (Boolean(form.whatsAppAccessToken.trim()) && !errors.whatsAppAccessToken && !validateSingleField('whatsAppAccessToken', form.whatsAppAccessToken))}
-            placeholder="EAAxxxxxxxxxxxxxxxxxxxx"
-            hint="Meta WhatsApp API Setup"
-            externalLink="https://developers.facebook.com/apps/"
-            externalLinkLabel="Get WhatsApp Token ↗"
-          />
-          <SimpleField
-            label="Recipient WhatsApp Phone Number"
-            value={form.whatsAppRecipientPhone || ''}
-            onChange={(val) => setField('whatsAppRecipientPhone', val)}
-            onBlur={() => handleBlur('whatsAppRecipientPhone')}
-            error={errors.whatsAppRecipientPhone}
-            isValid={Boolean(form.whatsAppRecipientPhone?.trim()) && !errors.whatsAppRecipientPhone && !validateSingleField('whatsAppRecipientPhone', form.whatsAppRecipientPhone)}
-            placeholder="e.g. 919876543210 (with country code)"
-            hint="Where briefings are sent"
-            isPassword={false}
-            required={false}
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => handleTestWhatsApp()}
-              disabled={isTestingWhatsApp}
-              className="py-2 px-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium border border-emerald-200 transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
-              title="Test Meta Cloud API briefing text delivery"
-            >
-              <Send className="w-3 h-3" />
-              <span>{isTestingWhatsApp ? 'Dispatching...' : 'Test Brief'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleTestWhatsApp(true)}
-              disabled={isTestingWhatsApp}
-              className="py-2 px-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50"
-              title="Send Meta pre-approved hello_world template (bypasses 24h window)"
-            >
-              <MessageSquare className="w-3 h-3 text-emerald-600" />
-              <span>Template</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleDirectWhatsAppTest}
-              className="py-2 px-2.5 rounded-full bg-white hover:bg-zinc-50 text-[#111111] text-xs font-medium border border-black/[0.08] transition-colors flex items-center justify-center gap-1"
-              title="Open test message directly in WhatsApp Web / App"
-            >
-              <ExternalLink className="w-3 h-3 text-zinc-500" />
-              <span>Web App</span>
-            </button>
-          </div>
-
-          <div className="p-3 rounded-2xl bg-zinc-50 border border-black/[0.05] text-[11px] text-zinc-500 leading-snug space-y-1">
-            <div className="font-semibold text-[#111111]">Why a message might not appear on your phone:</div>
-            <div>• <strong>24-Hour Rule:</strong> Send a quick message (e.g. <em>&quot;Hi&quot;</em>) from your phone to the test business number to open Meta&apos;s 24h customer window.</div>
-            <div>• <strong>Template Test:</strong> Click <strong>&quot;Template&quot;</strong> above to send Meta&apos;s pre-approved <em>hello_world</em> template instantly.</div>
-          </div>
         </div>
       </div>
 

@@ -31,10 +31,6 @@ export interface WorkflowCredentials {
   openAiApiKey: string;
   aiProvider?: 'groq' | 'openai';
   apifyApiKey: string;
-  linkedInCookie?: string;
-  whatsAppBusinessId: string;
-  whatsAppAccessToken: string;
-  whatsAppRecipientPhone?: string;
   telegramChatId?: string;
   status: 'Not Configured' | 'Submitted' | 'Configured' | 'Locked & Expired';
   lastSubmitted?: string;
