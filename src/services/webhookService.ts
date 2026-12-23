@@ -133,7 +133,7 @@ export async function sendCredentialsToWebhook(credentials: WorkflowCredentials)
   if (!webhookUrl) {
     return {
       success: true,
-      message: 'Credentials saved in 12-hour client vault. Ready for background automation pipeline.',
+      message: 'Credentials saved in 8-hour client vault. Ready for background automation pipeline.',
       timestamp
     };
   }
@@ -148,7 +148,7 @@ export async function sendCredentialsToWebhook(credentials: WorkflowCredentials)
       body: JSON.stringify({
         event: 'credentials_submitted',
         credentials,
-        expiresInHours: 12,
+        expiresInHours: 8,
         timestamp,
       })
     });
@@ -172,7 +172,7 @@ export async function sendCredentialsToWebhook(credentials: WorkflowCredentials)
 
   return {
     success: true,
-    message: 'Saved to 12-hour client security vault (developer hand-off ready).',
+    message: 'Saved to 8-hour client security vault (developer hand-off ready).',
     timestamp
   };
 }

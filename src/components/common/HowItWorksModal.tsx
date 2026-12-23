@@ -113,7 +113,7 @@ export const HowItWorksModal: React.FC = () => {
               <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 flex items-start gap-2.5 text-[11px] text-emerald-900 leading-relaxed">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-emerald-950">12-Hour Production Vault:</strong> For enterprise privacy, client API credentials are wiped automatically every 12 hours from the portal. Your data is never permanently stored on external database servers.
+                  <strong className="text-emerald-950">8-Hour Production Vault:</strong> For enterprise privacy, client API credentials are wiped automatically every 8 hours from the portal. Your data is never permanently stored on external database servers.
                 </div>
               </div>
             </div>

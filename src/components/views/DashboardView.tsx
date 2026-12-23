@@ -350,7 +350,7 @@ export const DashboardView: React.FC = () => {
               <span>Private &amp; Secure</span>
             </div>
             <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Integration keys stay in temporary browser memory for 12 hours and auto-purge. Open your meetings and dossiers anytime.
+              Integration keys stay in temporary browser memory for 8 hours and auto-purge. Open your meetings and dossiers anytime.
             </p>
           </div>
         </div>

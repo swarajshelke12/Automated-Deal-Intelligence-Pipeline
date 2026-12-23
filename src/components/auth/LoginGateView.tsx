@@ -122,7 +122,7 @@ export const LoginGateView: React.FC = () => {
                 type="text"
                 value={clientId}
                 onChange={(e) => setClientId(e.target.value)}
-                placeholder="client"
+                placeholder="Enter your Client ID"
                 autoComplete="username"
                 className="w-full bg-zinc-50 border border-black/[0.09] focus:border-[#111111] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#111111]/10 transition-all font-mono"
               />

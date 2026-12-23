@@ -7,7 +7,7 @@ import {
   triggerMeetingSync
 } from '../services/webhookService';
 
-export const LOCK_DURATION_MS = 12 * 60 * 60 * 1000; // 12 hours in milliseconds (Production setting)
+export const LOCK_DURATION_MS = 8 * 60 * 60 * 1000; // 8 hours in milliseconds (Production setting)
 
 export function isCredentialComplete(creds: Partial<WorkflowCredentials>): boolean {
   return Boolean(
@@ -194,7 +194,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       status: isComplete ? 'Submitted' : 'Not Configured',
       submittedAtTimestamp: isComplete ? now : undefined,
       expiresAtTimestamp: isComplete ? expiresAt : undefined,
-      lastSubmitted: isComplete ? `${formattedTime} (Auto-locks in 12h)` : undefined,
+      lastSubmitted: isComplete ? `${formattedTime} (Auto-locks in 8h)` : undefined,
     };
 
     setCredentials(newCreds);

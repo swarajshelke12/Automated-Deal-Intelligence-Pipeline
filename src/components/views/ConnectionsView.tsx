@@ -375,7 +375,7 @@ export const ConnectionsView: React.FC = () => {
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>
-              <strong className="text-[#111111]">Simple &amp; Secure:</strong> Keys stay in browser memory for 12 hours and auto-purge.
+              <strong className="text-[#111111]">Simple &amp; Secure:</strong> Keys stay in browser memory for 8 hours and auto-purge.
             </span>
           </div>
           {isConfigured && credentials.expiresAtTimestamp && (
@@ -583,7 +583,7 @@ export const ConnectionsView: React.FC = () => {
       <div className="studio-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-zinc-500">
           <Clock className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-          <span>12-hour ephemeral browser storage</span>
+          <span>8-hour ephemeral browser storage</span>
         </div>
 
         <div className="flex items-center gap-2.5 justify-end">
