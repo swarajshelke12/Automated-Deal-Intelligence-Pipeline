@@ -560,8 +560,8 @@ export const ConnectionsView: React.FC = () => {
             label="n8n Automation Webhook URL"
             value={webhookUrl}
             onChange={handleUpdateWebhookUrl}
-            placeholder="http://localhost:5678/webhook/meetprep"
-            hint="Connects this CRM to your local or cloud n8n workflow"
+            placeholder="/webhook/automated_call_report"
+            hint="Use /webhook/automated_call_report locally (proxied to localhost:5678)"
             isPassword={false}
             required={false}
           />

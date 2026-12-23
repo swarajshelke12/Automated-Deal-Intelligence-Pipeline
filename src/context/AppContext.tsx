@@ -231,11 +231,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setMeetings(result.meetings);
       setSelectedMeetingId((prev) => prev || result.meetings![0].id);
     }
-    setWorkflowStatus((prev) => ({
-      ...prev,
-      lastRunAt: 'Just now',
-    }));
-    showToast(result.message, result.success ? 'success' : 'info');
+    if (result.success) {
+      setWorkflowStatus((prev) => ({
+        ...prev,
+        lastRunAt: 'Just now',
+      }));
+    }
+    showToast(result.message, result.success ? 'success' : 'error');
   };
 
   const resetForNewCredentials = () => {
