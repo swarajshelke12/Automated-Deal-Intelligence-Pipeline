@@ -20,6 +20,7 @@ export interface Meeting {
   date: string;
   time: string;
   platform: 'Google Meet' | 'Zoom' | 'Microsoft Teams';
+  meetingUrl?: string;
   status: PreparationStatus;
   brief?: MeetingBrief;
 }

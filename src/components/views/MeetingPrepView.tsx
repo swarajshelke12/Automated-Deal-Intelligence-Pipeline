@@ -174,15 +174,32 @@ export const MeetingPrepView: React.FC = () => {
             <div className="flex items-center gap-2 tabular-nums">
               <Calendar className="w-3.5 h-3.5 text-zinc-400" />
               <span className="text-[#111111] font-medium">{currentMeeting.date}</span>
-              <span>•</span>
-              <Clock className="w-3.5 h-3.5 text-zinc-400" />
-              <span>{currentMeeting.time}</span>
+              {currentMeeting.time && (
+                <>
+                  <span>•</span>
+                  <Clock className="w-3.5 h-3.5 text-zinc-400" />
+                  <span>{currentMeeting.time}</span>
+                </>
+              )}
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="flex items-center gap-1 text-zinc-600">
-                <Video className="w-3.5 h-3.5 text-zinc-400" />
-                {currentMeeting.platform}
-              </span>
+              {currentMeeting.meetingUrl ? (
+                <a
+                  href={currentMeeting.meetingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition-colors flex items-center gap-1"
+                >
+                  <Video className="w-3 h-3" />
+                  <span>Join {currentMeeting.platform}</span>
+                  <ExternalLink className="w-2.5 h-2.5" />
+                </a>
+              ) : (
+                <span className="flex items-center gap-1 text-zinc-600">
+                  <Video className="w-3.5 h-3.5 text-zinc-400" />
+                  {currentMeeting.platform}
+                </span>
+              )}
               {brief && (
                 <div className="flex items-center gap-1.5 flex-wrap justify-end">
                   <button
@@ -287,7 +304,7 @@ export const MeetingPrepView: React.FC = () => {
             </div>
             <div className="mt-5 pt-3 border-t border-black/[0.05] flex items-center justify-between text-[11px] text-zinc-400">
               <span>Included in CRM brief</span>
-              <span className="text-emerald-600 font-medium">4 Key Drivers</span>
+              <span className="text-emerald-600 font-medium">{brief.talkingPoints.length} Key Drivers</span>
             </div>
           </div>
         </div>

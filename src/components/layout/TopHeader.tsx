@@ -23,8 +23,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ onOpenMobile }) => {
         };
       case 'preparation':
         return {
-          title: 'Dossiers',
-          subtitle: 'Executive brief, email history, LinkedIn insights & talking points'
+          title: 'Briefs',
+          subtitle: 'Meeting summary, email history, LinkedIn insights & talking points'
         };
       case 'connections':
         return {
@@ -34,7 +34,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ onOpenMobile }) => {
       default:
         return {
           title: 'meetprep',
-          subtitle: 'Engineered by Swaraj Shelke'
+          subtitle: 'AI Meeting Preparation CRM'
         };
     }
   };

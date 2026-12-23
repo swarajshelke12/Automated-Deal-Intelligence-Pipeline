@@ -31,6 +31,7 @@ function parseBriefingText(text: string): Partial<Meeting> | null {
 
   const title = pick('Meeting');
   const schedule = pick('Schedule');
+  const link = pick('Link');
   const attendeeRaw = pick('Attendee');
   const linkedin = pick('LinkedIn');
   const priorEmail = pick('Prior Correspondence');
@@ -53,7 +54,8 @@ function parseBriefingText(text: string): Partial<Meeting> | null {
     attendeeEmail,
     attendeeLinkedIn: /^https?:\/\//i.test(linkedin) ? linkedin : '',
     date: schedule || '',
-    time: schedule || '',
+    time: '',
+    meetingUrl: /^https?:\/\//i.test(link) ? link : '',
     brief: {
       summary: title ? `Pre-meeting briefing for ${title}` : text.trim(),
       emailSummary: priorEmail,
@@ -100,6 +102,7 @@ function normalizeMeeting(item: any, index: number): Meeting {
     date: src.date || (startDt ? startDt.toLocaleDateString() : ''),
     time: src.time || (startDt ? startDt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''),
     platform: src.platform === 'Zoom' || src.platform === 'Microsoft Teams' ? src.platform : 'Google Meet',
+    meetingUrl: src.meetingUrl || src.hangoutLink || '',
     status: src.status === 'Prepared' || brief ? 'Prepared' : src.status === 'In Progress' ? 'In Progress' : 'Scheduled',
     brief,
   };

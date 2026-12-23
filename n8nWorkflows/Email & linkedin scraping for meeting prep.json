@@ -14,7 +14,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=from: {{ $json.from }}\nto: {{ $json.to }}\ndate: {{ $json.date }}\nsubject: {{ $json.subject }}\ntext:\n{{ $json.text }}",
+        "text": "=from: {{ $json.from }}\nto: {{ $json.to }}\ndate: {{ $json.date }}\nsubject: {{ $json.subject }}\ntext:{{ $json.text }}",
         "messages": {
           "messageValues": [
             {
@@ -253,7 +253,7 @@
                 "operation": "exists",
                 "singleValue": true
               },
-              "leftValue": "={{ $json.linkedin_url || $json.linkedin || $json.linkedin_profile_url }}\n",
+              "leftValue": "={{ $json.linkedin_url || $json.linkedin_profile_url }}",
               "rightValue": ""
             }
           ],
@@ -287,7 +287,7 @@
                 "operation": "notEmpty",
                 "singleValue": true
               },
-              "leftValue": "={{ $json }}",
+              "leftValue": "={{ $json}}",
               "rightValue": ""
             }
           ],
@@ -307,9 +307,9 @@
     {
       "parameters": {
         "operation": "getAll",
-        "limit": 1,
+        "limit": 5,
         "filters": {
-          "sender": "={{ $json.email }}"
+          "q": "=from:{{ $json.email }} OR to:{{ $json.email }}"
         }
       },
       "id": "844902a0-7229-4a08-9566-8cdc4279565e",
@@ -722,7 +722,15 @@
       ]
     }
   },
-  "pinData": {},
+  "pinData": {
+    "Execute Workflow Trigger": [
+      {
+        "route": "email",
+        "name": "swarajshelke392",
+        "email": "swarajshelke392@gmail.com"
+      }
+    ]
+  },
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ede2a1723ff2c9a76eefabde4eb2ad1dd03725eba54d7dc23a2039bda2e2dc3e"

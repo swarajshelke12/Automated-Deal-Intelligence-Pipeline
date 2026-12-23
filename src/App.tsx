@@ -136,8 +136,7 @@ const MainLayout: React.FC = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-zinc-500">
-              <span>© 2026 meetprep · Autonomous AI Meeting Preparation</span>
-              <span>Engineered by Swaraj Shelke</span>
+              <span>© 2026 meetprep · Meeting Preparation CRM</span>
             </div>
           </div>
         </footer>

@@ -16,7 +16,7 @@ const isImageUrl = (val?: string) =>
   Boolean(val && (val.startsWith('http') || val.startsWith('data:') || val.startsWith('/')));
 
 export const MeetingsView: React.FC = () => {
-  const { meetings, viewMeetingPrep, setCurrentScreen, isSyncing, syncCalendar } = useApp();
+  const { meetings, clearMeetings, viewMeetingPrep, setCurrentScreen, isSyncing, syncCalendar } = useApp();
   const [filter, setFilter] = useState<'All' | PreparationStatus>('All');
   const [search, setSearch] = useState('');
 
@@ -91,6 +91,16 @@ export const MeetingsView: React.FC = () => {
                 <RefreshCw className={`w-3.5 h-3.5 text-zinc-500 ${isSyncing ? 'animate-spin text-emerald-600' : ''}`} />
                 <span className="hidden sm:inline">{isSyncing ? 'Syncing...' : 'Sync'}</span>
               </button>
+
+              {meetings.length > 0 && (
+                <button
+                  onClick={clearMeetings}
+                  className="px-3.5 py-2 rounded-full bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium border border-red-200 transition-colors"
+                  title="Clear all synced meetings from the CRM"
+                >
+                  Clear
+                </button>
+              )}
             </div>
           </div>
         </div>

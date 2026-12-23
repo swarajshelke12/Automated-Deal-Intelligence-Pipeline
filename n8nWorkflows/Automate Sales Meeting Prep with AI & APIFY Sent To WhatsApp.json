@@ -22,7 +22,7 @@
       "type": "n8n-nodes-base.googleCalendar",
       "position": [
         7968,
-        2976
+        3232
       ],
       "typeVersion": 1.2,
       "credentials": {
@@ -46,7 +46,7 @@
       "type": "@n8n/n8n-nodes-langchain.informationExtractor",
       "position": [
         8192,
-        2976
+        3232
       ],
       "typeVersion": 1
     },
@@ -61,7 +61,7 @@
       "type": "n8n-nodes-base.set",
       "position": [
         8768,
-        2880
+        3136
       ],
       "typeVersion": 3.4
     },
@@ -76,7 +76,7 @@
       "type": "n8n-nodes-base.set",
       "position": [
         8768,
-        3072
+        3328
       ],
       "typeVersion": 3.4
     },
@@ -90,7 +90,7 @@
       "type": "n8n-nodes-base.splitOut",
       "position": [
         8544,
-        2976
+        3232
       ],
       "typeVersion": 1
     },
@@ -105,7 +105,7 @@
       "type": "n8n-nodes-base.set",
       "position": [
         9440,
-        2976
+        3232
       ],
       "typeVersion": 3.4
     },
@@ -128,7 +128,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "position": [
         8992,
-        2880
+        3136
       ],
       "typeVersion": 1.1,
       "onError": "continueErrorOutput"
@@ -144,7 +144,7 @@
       "type": "n8n-nodes-base.merge",
       "position": [
         9216,
-        2976
+        3232
       ],
       "typeVersion": 3
     },
@@ -158,7 +158,7 @@
       "type": "n8n-nodes-base.aggregate",
       "position": [
         9664,
-        2976
+        3232
       ],
       "typeVersion": 1
     },
@@ -181,7 +181,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "position": [
         8992,
-        3072
+        3328
       ],
       "typeVersion": 1.1,
       "onError": "continueErrorOutput"
@@ -189,11 +189,11 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=meeting date: {{ $('Check For Upcoming Meetings').item.json.start.dateTime }}\nmeeting url: {{ $('Check For Upcoming Meetings').item.json.hangoutLink }}\nmeeting summary: {{ $('Check For Upcoming Meetings').first().json.summary }}\nmeeting description: {{ $('Check For Upcoming Meetings').item.json.description || 'No description provided' }}\nmeeting with: {{ ($json.data || $json.attendees || []).map(item => item.name || item.email).join(', ') }}\n---\n{{\n($json.data || $json.attendees || []).map(item => {\n  const attendee = item.name || item.email || 'Attendee';\n  const emailIntel = (item.email_summary || '').replaceAll('\\n', ' ') || 'No previous correspondence found';\n  const linkedInIntel = (item.linkedin_summary || '').replaceAll('\\n', ' ') || 'No public LinkedIn profile activities found';\n\n  return `attendee: ${attendee}\nlast correspondence: ${emailIntel}\nlinkedin insights: ${linkedInIntel}`;\n}).join('\\n---\\n')\n}}\n",
+        "text": "=meeting date: {{ $('Check For Upcoming Meetings').item.json.start.dateTime || $('Check For Upcoming Meetings').item.json.start.date || 'No date provided' }}\nmeeting url: {{ $('Check For Upcoming Meetings').item.json.hangoutLink || 'No video link provided' }}\nmeeting summary: {{ $('Check For Upcoming Meetings').item.json.summary || 'Untitled Meeting' }}\nmeeting description: {{ $('Check For Upcoming Meetings').item.json.description || 'No description provided' }}\nmeeting with: {{ ($json.data || $json.attendees || []).map(item => item.name || item.email).join(', ') }}\n---\n{{\n($json.data || $json.attendees || []).map(item => {\n  const attendee = item.name || item.email || 'Attendee';\n  const emailIntel = (item.email_summary || '').replaceAll('\\n', ' ') || 'No previous correspondence found';\n  const linkedInIntel = (item.linkedin_summary || '').replaceAll('\\n', ' ') || 'No public LinkedIn profile activities found';\n\n  return `attendee: ${attendee}\nlast correspondence: ${emailIntel}\nlinkedin insights: ${linkedInIntel}`;\n}).join('\\n---\\n')\n}}",
         "messages": {
           "messageValues": [
             {
-              "message": "=You are a senior executive meeting intelligence briefing system.\nYour objective: Generate a sharp, high-density, professional pre-meeting briefing for a busy executive.\n\nSTRICT FORMAT RULES:\n1. NO conversational filler, greetings (never say \"Hey\", \"Hello\", \"Quick reminder\"), pleasantries, or sign-offs (never say \"See you on the call\", \"That's it\", \"Good luck\").\n2. ABSOLUTELY ZERO EMOJIS (No calendar, person, link, rocket, or hand emojis). Use standard professional WhatsApp markdown (*bold*, bullet points) only.\n3. Keep it dense, crisp, and direct. Every bullet point must provide actionable context.\n\nSTRUCTURE YOUR OUTPUT EXACTLY AS FOLLOWS:\n\n*PRE-MEETING BRIEFING*\n*Meeting:* [Meeting Title/Summary]\n*Schedule:* [Clean formatted Date and Time]\n*Link:* [Direct Google Meet / Video link]\n\n*ATTENDEE INTELLIGENCE*\n• *Attendee:* [Name] ([Email])\n• *LinkedIn:* [URL or Profile Summary if provided]\n• *Prior Correspondence:* [Crisp 1-2 sentence summary of last email/status, or 'No prior email history on record']\n• *Relevance & Action Items:* [Concrete items to address, questions to ask, or 'Standard introductory agenda']\n• *Key Talking Points:* [High-value discussion topics based on attendee background/activity]"
+              "message": "=You are a senior executive meeting intelligence briefing system.\nYour objective: Generate a sharp, high-density, professional pre-meeting briefing for a busy executive.\n\nSTRICT FORMAT RULES:\n1. NO conversational filler, greetings (never say \"Hey\", \"Hello\", \"Quick reminder\"), pleasantries, or sign-offs (never say \"See you on the call\", \"That's it\", \"Good luck\").\n2. ABSOLUTELY ZERO EMOJIS (No calendar, person, link, rocket, or hand emojis). Use standard professional WhatsApp markdown (*bold*, bullet points) only.\n3. Keep it dense, crisp, and direct. Every bullet point must provide actionable context.\n4. 4 specific, actionable talking points separated by \";\"\n\nSTRUCTURE YOUR OUTPUT EXACTLY AS FOLLOWS:\n\n*PRE-MEETING BRIEFING*\n*Meeting:* [Meeting Title/Summary]\n*Schedule:* [Clean formatted Date and Time]\n*Link:* [Direct Google Meet / Video link]\n\n*ATTENDEE INTELLIGENCE*\n• *Attendee:* [Name] ([Email])\n• *LinkedIn:* [URL or Profile Summary if provided]\n• *Prior Correspondence:* [Crisp 1-2 sentence summary of last email/status, or 'No prior email history on record']\n• *Relevance & Action Items:* [Concrete items to address, questions to ask, or 'Standard introductory agenda']\n• *Key Talking Points:* [High-value discussion topics based on attendee background/activity]"
             }
           ]
         }
@@ -203,7 +203,7 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "position": [
         9888,
-        2976
+        3232
       ],
       "typeVersion": 1.4
     },
@@ -215,8 +215,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        8272,
-        3200
+        8264,
+        3464
       ],
       "id": "302266f8-4684-4845-bb41-63bb1c339745",
       "name": "Groq Chat Model",
@@ -241,7 +241,7 @@
       "typeVersion": 1.4,
       "position": [
         7744,
-        3072
+        3232
       ],
       "id": "f972adc9-7f5a-4da0-a84f-13f6b8794225",
       "name": "Schedule Trigger"
@@ -257,8 +257,8 @@
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1.1,
       "position": [
-        10224,
-        2672
+        10240,
+        3232
       ],
       "id": "408ecdf0-52ed-4f5c-bedf-20c1b2833ee0",
       "name": "Send message",
@@ -268,23 +268,7 @@
           "id": "1y7htNMvi6yyLabA",
           "name": "app: swarajshelke12autoupload"
         }
-      },
-      "disabled": true
-    },
-    {
-      "parameters": {
-        "path": "automated_call_report",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.2,
-      "position": [
-        7744,
-        2880
-      ],
-      "id": "8f593086-fd7c-4e88-8976-d46ef5d427c5",
-      "name": "CRM",
-      "webhookId": "ca146cfc-0496-4d77-9f31-416ab7987086"
+      }
     },
     {
       "parameters": {
@@ -294,8 +278,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        9824,
-        3184
+        9960,
+        3464
       ],
       "id": "329bece4-e057-4a39-8022-4d3f61359f82",
       "name": "Google Gemini Chat Model",
@@ -305,19 +289,6 @@
           "name": "Google Gemini(PaLM) Api"
         }
       }
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        10256,
-        2976
-      ],
-      "id": "29772931-4a6f-4760-b7e0-8d4abe169e1e",
-      "name": "Respond to Webhook"
     }
   ],
   "connections": {
@@ -440,7 +411,7 @@
       "main": [
         [
           {
-            "node": "Respond to Webhook",
+            "node": "Send message",
             "type": "main",
             "index": 0
           }
@@ -459,17 +430,6 @@
       ]
     },
     "Schedule Trigger": {
-      "main": [
-        [
-          {
-            "node": "Check For Upcoming Meetings",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "CRM": {
       "main": [
         [
           {

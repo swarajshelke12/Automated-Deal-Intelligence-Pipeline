@@ -6,6 +6,7 @@ import {
   sendCredentialsToWebhook,
   triggerMeetingSync
 } from '../services/webhookService';
+import { fetchMeetingsFromDb, isSupabaseConfigured } from '../services/meetingService';
 
 export const LOCK_DURATION_MS = 8 * 60 * 60 * 1000; // 8 hours in milliseconds (Production setting)
 
@@ -46,6 +47,7 @@ interface AppContextType {
   selectedMeetingId: string;
   setSelectedMeetingId: (id: string) => void;
   meetings: Meeting[];
+  clearMeetings: () => void;
   credentials: WorkflowCredentials;
   updateCredentials: (updates: Partial<WorkflowCredentials>) => Promise<void>;
   resetForNewCredentials: () => void;
@@ -223,14 +225,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  // Load saved briefings from Supabase on mount when configured
+  useEffect(() => {
+    if (!isAuthenticated || !isSupabaseConfigured()) return;
+    fetchMeetingsFromDb()
+      .then((rows) => {
+        if (rows) {
+          setMeetings(rows);
+          if (rows.length > 0) setSelectedMeetingId((prev) => prev || rows[0].id);
+        }
+      })
+      .catch((err) => showToast(`Database load failed: ${err?.message || 'Check Supabase keys'}`, 'error'));
+  }, [isAuthenticated]);
+
   const syncCalendar = async () => {
     setIsSyncing(true);
     const result = await triggerMeetingSync();
-    setIsSyncing(false);
-    if (result.meetings && result.meetings.length > 0) {
+    if (isSupabaseConfigured()) {
+      try {
+        const rows = await fetchMeetingsFromDb();
+        if (rows) {
+          setMeetings(rows);
+          if (rows.length > 0) setSelectedMeetingId((prev) => prev || rows[0].id);
+        }
+      } catch (err: any) {
+        showToast(`Database refresh failed: ${err?.message || 'Check Supabase keys'}`, 'error');
+      }
+    } else if (result.meetings && result.meetings.length > 0) {
       setMeetings(result.meetings);
       setSelectedMeetingId((prev) => prev || result.meetings![0].id);
     }
+    setIsSyncing(false);
     if (result.success) {
       setWorkflowStatus((prev) => ({
         ...prev,
@@ -238,6 +263,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }));
     }
     showToast(result.message, result.success ? 'success' : 'error');
+  };
+
+  const clearMeetings = () => {
+    setMeetings([]);
+    setSelectedMeetingId('');
+    try {
+      localStorage.removeItem('meetprep_meetings');
+    } catch {}
+    showToast('Cleared all meetings from CRM.', 'info');
   };
 
   const resetForNewCredentials = () => {
@@ -316,6 +350,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         selectedMeetingId,
         setSelectedMeetingId,
         meetings,
+        clearMeetings,
         credentials,
         updateCredentials,
         resetForNewCredentials,

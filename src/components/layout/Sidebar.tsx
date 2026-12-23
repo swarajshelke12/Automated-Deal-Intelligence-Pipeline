@@ -7,7 +7,6 @@ import {
   Calendar,
   FileText,
   Settings,
-  ExternalLink,
   X,
   LogOut
 } from 'lucide-react';
@@ -25,7 +24,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
   const navItems: { id: Screen; num: string; label: string; icon: React.ComponentType<{ className?: string }>; badge?: string }[] = [
     { id: 'dashboard', num: '01', label: 'Overview', icon: LayoutDashboard },
     { id: 'meetings', num: '02', label: 'Meetings', icon: Calendar, badge: meetingsBadge },
-    { id: 'preparation', num: '03', label: 'Dossiers', icon: FileText },
+    { id: 'preparation', num: '03', label: 'Briefs', icon: FileText },
     { id: 'connections', num: '04', label: 'Settings', icon: Settings }
   ];
 
@@ -65,7 +64,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
                   CRM
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-500 font-medium truncate">Swaraj Shelke</p>
+              <p className="text-[11px] text-zinc-500 font-medium truncate">Meeting Preparation</p>
             </div>
           </div>
 
@@ -78,21 +77,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
           </button>
         </div>
 
-        {/* Live Intelligence Pill */}
-        <div className="px-3.5 py-2 mx-3.5 mt-4 rounded-full bg-zinc-100/80 border border-black/[0.06] flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-            <span className="text-[11px] font-medium text-zinc-700 truncate">Deal Intelligence</span>
-          </div>
-          <a
-            href="https://github.com/swarajshelke12"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[11px] text-zinc-500 hover:text-[#111111] flex items-center gap-0.5 transition-colors shrink-0 ml-1.5"
-          >
-            <span>swaraj</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
+        {/* Live Status Pill */}
+        <div className="px-3.5 py-2 mx-3.5 mt-4 rounded-full bg-zinc-100/80 border border-black/[0.06] flex items-center gap-2 text-xs">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <span className="text-[11px] font-medium text-zinc-700 truncate">Automation Ready</span>
         </div>
 
         {/* Navigation */}

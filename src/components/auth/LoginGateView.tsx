@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
-import { ShieldCheck, Lock, User, Eye, EyeOff, ArrowRight, AlertCircle, Sparkles, ExternalLink } from 'lucide-react';
+import { ShieldCheck, Lock, User, Eye, EyeOff, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
 
 export const LoginGateView: React.FC = () => {
   const { login } = useApp();
@@ -82,10 +82,8 @@ export const LoginGateView: React.FC = () => {
             <br />
             <span className="text-zinc-500">→ Every single call.</span>
           </h1>
-          <p className="text-xs text-zinc-500 flex items-center justify-center gap-1.5 pt-0.5">
-            <span>Executive Intelligence CRM</span>
-            <span>·</span>
-            <span className="text-[#111111] font-medium">Swaraj Shelke</span>
+          <p className="text-xs text-zinc-500 pt-0.5">
+            AI Meeting Preparation CRM
           </p>
         </div>
 
@@ -187,36 +185,15 @@ export const LoginGateView: React.FC = () => {
               <span>Need your client credentials?</span>
             </div>
             <p>
-              This CRM is private to authorized executives. Your Client ID and Access Key are provisioned directly by{' '}
-              <span className="text-[#111111] font-medium">Swaraj Shelke</span>.
+              This CRM is private to authorized users. Contact your administrator if you need access credentials.
             </p>
           </div>
         </div>
       </motion.div>
 
       {/* Footer info */}
-      <div className="text-center text-[11px] text-zinc-500 flex items-center justify-center gap-3">
-        <span>Engineered by Swaraj Shelke</span>
-        <span>·</span>
-        <a
-          href="https://github.com/swarajshelke12"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-[#111111] flex items-center gap-0.5 transition-colors"
-        >
-          <span>GitHub</span>
-          <ExternalLink className="w-2.5 h-2.5" />
-        </a>
-        <span>·</span>
-        <a
-          href="https://linkedin.com/in/swaraj-shelke-0a3a752b8"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-[#111111] flex items-center gap-0.5 transition-colors"
-        >
-          <span>LinkedIn</span>
-          <ExternalLink className="w-2.5 h-2.5" />
-        </a>
+      <div className="text-center text-[11px] text-zinc-500">
+        <span>© 2026 meetprep · Meeting Preparation CRM</span>
       </div>
     </div>
   );

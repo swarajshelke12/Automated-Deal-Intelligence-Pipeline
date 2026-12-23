@@ -93,7 +93,7 @@ export const DashboardView: React.FC = () => {
               <span className="text-zinc-400 block sm:inline sm:ml-2">→ Executive briefings on autopilot.</span>
             </h1>
             <p className="text-xs sm:text-[13px] text-zinc-500 leading-relaxed max-w-2xl">
-              Engineered by <span className="text-[#111111] font-medium">Swaraj Shelke</span>. Autonomous calendar monitoring, attendee research, and executive CRM briefings delivered 60 minutes before calls.
+              Automated calendar monitoring, attendee research, and meeting briefs prepared 60 minutes before calls.
             </p>
           </div>
 

@@ -44,7 +44,7 @@ export const HowItWorksModal: React.FC = () => {
                     How meetprep Works
                   </h2>
                   <p className="text-[11px] text-zinc-500">
-                    Powered by Swaraj Shelke · 100% automated for you
+                    Automated meeting preparation workflow
                   </p>
                 </div>
               </div>

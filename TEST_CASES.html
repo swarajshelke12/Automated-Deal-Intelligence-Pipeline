@@ -287,17 +287,42 @@
         ]
       },
       {
-        title: '3. Live n8n Sync & Accuracy', items: [
-          ['T-09', '1 meeting syncs and appears in Overview & Meetings'],
-          ['T-10', '2+ meetings each keep their own title, time & attendee'],
-          ['T-11', 'Email Context matches real Gmail history'],
-          ['T-12', 'LinkedIn Insights shows real info (no fake text)'],
-          ['T-13', 'Missing email/LinkedIn finishes without crashing'],
-          ['T-14', '0 upcoming meetings shows clean message'],
+        title: '3. Google Calendar & Event Parsing (What to put in each test meeting)', items: [
+          ['C-01', 'Standard meeting: Title "Q1 Discovery Call", 1 external attendee email, short description, Google Meet link → parses title, time, email & Meet link accurately'],
+          ['C-02', 'Multiple attendees: Add 2–3 attendee emails in 1 event → all attendees are extracted & researched (not just the first)'],
+          ['C-03', 'No description: Leave event description blank → runs cleanly without error or undefined text'],
+          ['C-04', 'No video link: Turn off Google Meet (phone/in-person) → runs cleanly without crashing'],
+          ['C-05', 'All-day event: Create an all-day event (no start.dateTime) → handled safely without crashing'],
+          ['C-06', '2+ back-to-back meetings: Different titles & attendees → each meeting keeps its OWN title & attendee (verifies .item.json.summary)'],
+          ['C-07', '0 upcoming meetings: Empty window → returns clean "0 meetings" toast, no error'],
         ]
       },
       {
-        title: '4. CRM Pages & Actions', items: [
+        title: '4. Gmail & Prior Correspondence Sub-Workflow', items: [
+          ['E-01', 'Attendee WITH recent email thread → Email Context accurately summarizes the latest thread'],
+          ['E-02', 'Attendee WITH long/multiple email threads → concise, accurate recap (no timeout/cut-off)'],
+          ['E-03', 'Attendee with NO email history → says "No prior email history" cleanly (no hallucination, no crash)'],
+          ['E-04', 'Invalid / missing email address → handled by Return Email Error without failing the run'],
+        ]
+      },
+      {
+        title: '5. LinkedIn & Apify Sub-Workflow', items: [
+          ['L-01', 'Include 1 valid public LinkedIn URL in event description → real profile/activity insights appear'],
+          ['L-02', 'Multi-attendee event where ONLY 1 has a LinkedIn URL → that attendee gets LinkedIn insights, others stay clean'],
+          ['L-03', 'No LinkedIn URL in event → skips Apify cleanly without crashing or faking bio'],
+          ['L-04', 'Broken / invalid / private LinkedIn URL → Return LinkedIn Error catches failure, rest of briefing still finishes'],
+        ]
+      },
+      {
+        title: '6. AI Research Agent (Groq / Gemini) Accuracy', items: [
+          ['A-01', 'No hallucinations: Verify every fact (company, role, emails, LinkedIn) matches real source data'],
+          ['A-02', 'Exact output labels: Contains *Meeting:*, *Schedule:*, *Attendee:*, *LinkedIn:*, *Prior Correspondence:*, *Relevance & Action Items:*, *Key Talking Points:*'],
+          ['A-03', 'No filler/emojis: No greetings ("Hey/Hello"), no sign-offs, no emojis'],
+          ['A-04', 'Talking points quality: Specific & actionable based on the meeting description + attendee data'],
+        ]
+      },
+      {
+        title: '7. CRM Display & Actions', items: [
           ['T-15', 'Overview counts match synced meetings'],
           ['T-16', 'Meetings search & filter pills work'],
           ['T-17', 'Dossier displays full meeting brief accurately'],
@@ -305,7 +330,9 @@
         ]
       },
       {
-        title: '5. Error Handling', items: [
+        title: '8. Webhook, Schedule & Error Handling', items: [
+          ['W-01', 'Manual Sync button triggers POST /webhook/automated_call_report and returns full briefing'],
+          ['W-02', 'Hourly Schedule Trigger runs cleanly in n8n execution log'],
           ['T-19', 'Respond: Immediately shows helpful red toast'],
           ['T-20', 'Bad URL (/webhook/wrong) shows HTTP 404 error toast'],
           ['T-21', 'n8n stopped shows red error (does not fake success)'],
@@ -317,6 +344,7 @@
     let state = JSON.parse(localStorage.getItem(KEY) || '{}');
     if (!state.tests) state.tests = {};
     if (!state.bugs) state.bugs = [{ bug: '', fix: '', status: 'Open' }];
+    if (!state.openSections) state.openSections = { 0: true };
 
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); renderStats(); }
 
@@ -341,9 +369,10 @@
     }
 
     function render() {
+      const scrollY = window.scrollY;
       const root = document.getElementById('sections');
       root.innerHTML = SECTIONS.map((s, si) => `
-    <details ${s.open ? 'open' : ''}>
+    <details ${state.openSections[si] ? 'open' : ''} ontoggle="state.openSections[${si}]=this.open;save()">
       <summary><span>${s.title}</span><span class="sec-count" id="sc-${si}"></span></summary>
       <table>
         <thead><tr><th style="width:40px"></th><th style="width:60px">ID</th><th>Test Case</th><th style="width:120px">Status</th><th style="width:200px">Notes</th></tr></thead>
@@ -378,6 +407,7 @@
     </tr>
   `).join('');
       renderStats();
+      window.scrollTo(0, scrollY);
     }
 
     function setTest(id, status) {
