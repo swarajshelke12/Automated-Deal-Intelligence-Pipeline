@@ -105,7 +105,7 @@ export const DashboardView: React.FC = () => {
               title="Manually trigger Google Calendar sync"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-zinc-600 ${isSyncing ? 'animate-spin text-emerald-600' : ''}`} />
-              <span>{isSyncing ? 'Syncing...' : 'Sync Calendar'}</span>
+              <span>{isSyncing ? 'Getting Meetings...' : 'Get Meetings'}</span>
             </button>
             <button
               onClick={openGuide}
@@ -213,7 +213,7 @@ export const DashboardView: React.FC = () => {
                 </div>
                 <p className="text-xs font-semibold text-[#111111]">No scheduled meetings yet</p>
                 <p className="text-[11px] text-zinc-500 mt-1 max-w-xs leading-relaxed">
-                  Connect your Google Calendar or click &quot;Sync Calendar&quot; to scan upcoming sessions and auto-generate briefings.
+                  Connect your Google Calendar or click &quot;Get Meetings&quot; to fetch upcoming sessions and generate briefings.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                   <button
@@ -222,7 +222,7 @@ export const DashboardView: React.FC = () => {
                     className="px-4 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${isSyncing ? 'animate-spin' : ''}`} />
-                    <span>Sync Google Calendar</span>
+                    <span>Get Meetings</span>
                   </button>
                   <button
                     onClick={() => setCurrentScreen('connections')}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetPrep CRM — Test Tracker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f4f5;
+      color: #111;
+      padding: 32px 16px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #e4e4e7;
+    }
+
+    .pill.pass {
+      color: #047857;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .pill.fail {
+      color: #b91c1c;
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .bar {
+      height: 6px;
+      background: #e4e4e7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #10b981;
+      transition: width 0.2s;
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid #e4e4e7;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+      user-select: none;
+    }
+
+    summary:hover {
+      background: #fafafa;
+    }
+
+    .sec-count {
+      font-size: 12px;
+      color: #71717a;
+      font-weight: 500;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      border-top: 1px solid #f4f4f5;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #71717a;
+      padding: 10px 14px;
+      background: #fafafa;
+      border-bottom: 1px solid #e4e4e7;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f4f4f5;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    select,
+    input[type="text"] {
+      font: inherit;
+      font-size: 12px;
+      padding: 5px 8px;
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      background: #fff;
+      width: 100%;
+    }
+
+    select.pass {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    select.fail {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+      font-weight: 600;
+    }
+
+    select.pending {
+      background: #f4f4f5;
+      color: #52525b;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #111;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #111;
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.ghost {
+      background: #fff;
+      color: #111;
+      border-color: #e4e4e7;
+    }
+
+    .btn.del {
+      padding: 4px 9px;
+      background: #fff;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .footer-row {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+      border-top: 1px solid #f4f4f5;
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      color: #a1a1aa;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>MeetPrep CRM — Test Tracker</h1>
+        <div class="sub">Auto-saves in your browser. Click any section to expand/collapse.</div>
+      </div>
+      <div class="stats">
+        <span class="pill pass" id="s-pass">0 Pass</span>
+        <span class="pill fail" id="s-fail">0 Fail</span>
+        <span class="pill" id="s-pend">0 Pending</span>
+        <button class="btn ghost" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="bar-fill" id="bar" style="width:0%"></div>
+    </div>
+    <div id="sections"></div>
+
+    <details open>
+      <summary><span>Bugs &amp; Fixes</span><span class="sec-count" id="bug-count">0 bugs</span></summary>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32%">Bug</th>
+            <th style="width:34%">Fix</th>
+            <th style="width:18%">Status</th>
+            <th style="width:10%"></th>
+          </tr>
+        </thead>
+        <tbody id="bugs-body"></tbody>
+      </table>
+      <div class="footer-row">
+        <span class="sub">Log any failed test here</span>
+        <button class="btn" onclick="addBug()">+ Add Bug</button>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      {
+        title: '0. Before You Start (Setup)', open: true, items: [
+          ['S-1', 'n8n running at https://overtensely-polygynous-emilee.ngrok-free.dev'],
+          ['S-2', 'Workflow toggled Active in n8n'],
+          ['S-3', 'CRM Webhook node: POST, Respond = Using Respond to Webhook Node'],
+          ['S-4', 'CRM dev server running (npm run dev → localhost:5173)'],
+          ['S-5', 'CRM Settings Webhook URL = /webhook/automated_call_report'],
+        ]
+      },
+      {
+        title: '1. Login & Session', items: [
+          ['T-01', 'Wrong password shows red error, stays on login'],
+          ['T-02', 'Correct login (client / client1234) opens Overview'],
+          ['T-03', 'Refresh (F5) keeps you logged in'],
+          ['T-04', 'Sign out returns to login page'],
+        ]
+      },
+      {
+        title: '2. Settings', items: [
+          ['T-05', 'Only 3 cards shown: Google, AI, Apify (no WhatsApp/LinkedIn cookie)'],
+          ['T-06', 'Empty/short fields show inline validation errors'],
+          ['T-07', 'Saving valid keys redirects to Overview'],
+          ['T-08', 'Webhook URL persists after page refresh'],
+        ]
+      },
+      {
+        title: '3. Live n8n Sync & Accuracy', items: [
+          ['T-09', '1 meeting syncs and appears in Overview & Meetings'],
+          ['T-10', '2+ meetings each keep their own title, time & attendee'],
+          ['T-11', 'Email Context matches real Gmail history'],
+          ['T-12', 'LinkedIn Insights shows real info (no fake text)'],
+          ['T-13', 'Missing email/LinkedIn finishes without crashing'],
+          ['T-14', '0 upcoming meetings shows clean message'],
+        ]
+      },
+      {
+        title: '4. CRM Pages & Actions', items: [
+          ['T-15', 'Overview counts match synced meetings'],
+          ['T-16', 'Meetings search & filter pills work'],
+          ['T-17', 'Dossier displays full meeting brief accurately'],
+          ['T-18', 'Copy Brief copies to clipboard'],
+        ]
+      },
+      {
+        title: '5. Error Handling', items: [
+          ['T-19', 'Respond: Immediately shows helpful red toast'],
+          ['T-20', 'Bad URL (/webhook/wrong) shows HTTP 404 error toast'],
+          ['T-21', 'n8n stopped shows red error (does not fake success)'],
+        ]
+      },
+    ];
+
+    const KEY = 'meetprep_test_tracker_v1';
+    let state = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (!state.tests) state.tests = {};
+    if (!state.bugs) state.bugs = [{ bug: '', fix: '', status: 'Open' }];
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(state)); renderStats(); }
+
+    function renderStats() {
+      let pass = 0, fail = 0, total = 0;
+      SECTIONS.forEach(s => s.items.forEach(([id]) => {
+        total++;
+        const st = (state.tests[id] || {}).status || 'pending';
+        if (st === 'pass') pass++;
+        if (st === 'fail') fail++;
+      }));
+      document.getElementById('s-pass').textContent = `${pass} Pass`;
+      document.getElementById('s-fail').textContent = `${fail} Fail`;
+      document.getElementById('s-pend').textContent = `${total - pass - fail} Pending`;
+      document.getElementById('bar').style.width = `${Math.round((pass / total) * 100)}%`;
+      SECTIONS.forEach((s, i) => {
+        const done = s.items.filter(([id]) => (state.tests[id] || {}).status === 'pass').length;
+        const el = document.getElementById(`sc-${i}`);
+        if (el) el.textContent = `${done}/${s.items.length} passed`;
+      });
+      document.getElementById('bug-count').textContent = `${state.bugs.length} bug${state.bugs.length === 1 ? '' : 's'}`;
+    }
+
+    function render() {
+      const root = document.getElementById('sections');
+      root.innerHTML = SECTIONS.map((s, si) => `
+    <details ${s.open ? 'open' : ''}>
+      <summary><span>${s.title}</span><span class="sec-count" id="sc-${si}"></span></summary>
+      <table>
+        <thead><tr><th style="width:40px"></th><th style="width:60px">ID</th><th>Test Case</th><th style="width:120px">Status</th><th style="width:200px">Notes</th></tr></thead>
+        <tbody>${s.items.map(([id, text]) => {
+        const t = state.tests[id] || { status: 'pending', note: '' };
+        return `<tr>
+            <td><input type="checkbox" ${t.status === 'pass' ? 'checked' : ''} onchange="setTest('${id}', this.checked ? 'pass' : 'pending')" /></td>
+            <td style="color:#71717a;font-family:monospace;font-size:12px">${id}</td>
+            <td class="${t.status === 'pass' ? 'done-text' : ''}">${text}</td>
+            <td><select class="${t.status}" onchange="setTest('${id}', this.value)">
+              <option value="pending" ${t.status === 'pending' ? 'selected' : ''}>Pending</option>
+              <option value="pass" ${t.status === 'pass' ? 'selected' : ''}>Pass</option>
+              <option value="fail" ${t.status === 'fail' ? 'selected' : ''}>Fail</option>
+            </select></td>
+            <td><input type="text" placeholder="Add note..." value="${(t.note || '').replace(/"/g, '&quot;')}" oninput="setNote('${id}', this.value)" /></td>
+          </tr>`;
+      }).join('')}</tbody>
+      </table>
+    </details>
+  `).join('');
+
+      document.getElementById('bugs-body').innerHTML = state.bugs.map((b, i) => `
+    <tr>
+      <td><input type="text" placeholder="Describe the bug..." value="${(b.bug || '').replace(/"/g, '&quot;')}" oninput="state.bugs[${i}].bug=this.value;save()" /></td>
+      <td><input type="text" placeholder="How it was fixed..." value="${(b.fix || '').replace(/"/g, '&quot;')}" oninput="state.bugs[${i}].fix=this.value;save()" /></td>
+      <td><select class="${b.status === 'Fixed' ? 'pass' : b.status === 'Open' ? 'fail' : 'pending'}" onchange="state.bugs[${i}].status=this.value;save();render()">
+        <option ${b.status === 'Open' ? 'selected' : ''}>Open</option>
+        <option ${b.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+        <option ${b.status === 'Fixed' ? 'selected' : ''}>Fixed</option>
+      </select></td>
+      <td><button class="btn del" onclick="state.bugs.splice(${i},1);save();render()">Delete</button></td>
+    </tr>
+  `).join('');
+      renderStats();
+    }
+
+    function setTest(id, status) {
+      state.tests[id] = { ...(state.tests[id] || {}), status };
+      save(); render();
+    }
+    function setNote(id, note) {
+      state.tests[id] = { ...(state.tests[id] || { status: 'pending' }), note };
+      save();
+    }
+    function addBug() { state.bugs.push({ bug: '', fix: '', status: 'Open' }); save(); render(); }
+    function resetAll() { if (confirm('Reset all test results?')) { state = { tests: {}, bugs: [] }; save(); render(); } }
+
+    render();
+  </script>
+</body>
+
+</html>

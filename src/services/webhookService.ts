@@ -205,8 +205,12 @@ export async function triggerMeetingSync(): Promise<WebhookResponse> {
   for (const url of candidateUrls) {
     try {
       const response = await fetch(url, {
-        method: 'GET',
-        headers: authHeader ? { Authorization: authHeader } : {}
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(authHeader ? { Authorization: authHeader } : {})
+        },
+        body: JSON.stringify({ event: 'sync_meetings', timestamp })
       });
 
       if (!response.ok) {

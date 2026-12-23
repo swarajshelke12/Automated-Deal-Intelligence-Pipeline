@@ -457,7 +457,7 @@ export const ConnectionsView: React.FC = () => {
               className="w-full py-2.5 px-3 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-zinc-600 ${isSyncing ? 'animate-spin text-emerald-600' : ''}`} />
-              <span>{isSyncing ? 'Scanning Google Calendar...' : 'Direct Sync Google Calendar'}</span>
+              <span>{isSyncing ? 'Getting Meetings...' : 'Get Meetings'}</span>
             </button>
           </div>
         </div>

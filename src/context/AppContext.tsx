@@ -74,7 +74,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (sessionAuth === 'true') return true;
       const localAuth = localStorage.getItem('meetprep_auth');
       if (localAuth === 'true') return true;
-    } catch {}
+    } catch { }
     return false;
   });
 
@@ -95,7 +95,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       const saved = localStorage.getItem('meetprep_meetings');
       if (saved) return JSON.parse(saved);
-    } catch {}
+    } catch { }
     return initialMeetings;
   });
   const [selectedMeetingId, setSelectedMeetingId] = useState<string>(() => {
@@ -105,7 +105,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed[0].id;
       }
-    } catch {}
+    } catch { }
     return '';
   });
   const [justCompletedSetup, setJustCompletedSetup] = useState<boolean>(false);
@@ -118,7 +118,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } else {
         localStorage.removeItem('meetprep_meetings');
       }
-    } catch {}
+    } catch { }
   }, [meetings]);
 
   // Initialize credentials from localStorage if available, applying auto-purge if >12h
@@ -166,7 +166,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const sanitized = sanitizeCredentialsIfExpired(prev);
           try {
             localStorage.setItem('meetprep_credentials', JSON.stringify(sanitized));
-          } catch {}
+          } catch { }
           return sanitized;
         }
         return prev;
@@ -211,7 +211,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     try {
       localStorage.setItem('meetprep_credentials', JSON.stringify(newCreds));
-    } catch {}
+    } catch { }
 
     if (isComplete) {
       // Asynchronously dispatch to production n8n webhook if endpoint configured
@@ -253,7 +253,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       localStorage.removeItem('meetprep_credentials');
       localStorage.removeItem('meetprep_meetings');
-    } catch {}
+    } catch { }
     showToast('Credentials cleared for re-entry.', 'info');
   };
 
@@ -279,15 +279,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           localStorage.setItem('meetprep_auth', 'true');
           localStorage.setItem('meetprep_client_id', inputId);
         }
-      } catch {}
+      } catch { }
       showToast('✓ Access granted. Welcome to meetprep CRM.', 'success');
       return { success: true, message: 'Access granted.' };
     }
 
-    return {
-      success: false,
-      message: 'Invalid ID or Password. Please check your credentials.'
-    };
+    const idOk = inputId === expectedId;
+    const passOk = inputPass === expectedPass;
+
+    if (!idOk && !passOk) {
+      return { success: false, message: 'Invalid Client ID and Password. Both fields are incorrect.' };
+    }
+    if (!idOk) {
+      return { success: false, message: 'Invalid Client ID. Please check your ID and try again.' };
+    }
+    return { success: false, message: 'Incorrect Password. Please check your password and try again.' };
   };
 
   const logout = () => {
@@ -298,7 +304,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       sessionStorage.removeItem('meetprep_client_id');
       localStorage.removeItem('meetprep_auth');
       localStorage.removeItem('meetprep_client_id');
-    } catch {}
+    } catch { }
     showToast('You have been signed out. CRM locked.', 'info');
   };
 
