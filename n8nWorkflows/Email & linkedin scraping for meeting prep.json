@@ -1,4 +1,5 @@
 {
+  "name": "Email & linkedin scraping for meeting prep",
   "nodes": [
     {
       "parameters": {},
@@ -101,58 +102,10 @@
       "alwaysOutputData": true,
       "credentials": {
         "gmailOAuth2": {
-          "id": "YOUR_GMAIL_CREDENTIALS_ID",
-          "name": "Gmail Account"
+          "id": "UYZ1Un9d3AMyMGb1",
+          "name": "Swaraj Gmail"
         }
       }
-    },
-    {
-      "parameters": {
-        "content": "## 3.2: Fetch Last Email Correspondance\n[Learn more about Gmail node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail)\n\nFetching our attendee's last email will definitely help the user \"pick up\" from when they last last off. To do this, we'll assume a Gmail user and use the Gmail node to filter messages by the attendee's email address.",
-        "height": 238,
-        "width": 519,
-        "color": 7
-      },
-      "id": "aa3170ec-c536-4f0a-8fe7-8356fdd07415",
-      "name": "Sticky Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        2656,
-        -80
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "## 3.4 Scraping LinkedIn With [Apify.com](https://www.apify.com?fpr=414q6)\n[Learn more about Apify.com for Web Scraping](https://www.apify.com?fpr=414q6)\n\nTo get the attendee's recent LinkedIn activity, we'll need a webscraper capable of rendering the user's LinkedIn profile. We'll use [Apify.com](https://www.apify.com?fpr=414q6) which is a commercial web scraping service but has a very generous monthly free tier ($5/mo).\n\nWhile Apify offers a number of dedicated LinkedIn scrapers, we'll build our own which works by impersonating our own LinkedIn account using our login cookie - this can be obtained by inspecting network requests when logged into Linkedin. **Add your LinkedIn Cookie to the node above!**",
-        "height": 340,
-        "width": 668,
-        "color": 7
-      },
-      "id": "3b3fa061-f88c-46fb-931b-fe18680f2614",
-      "name": "Sticky Note10",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        1824,
-        1056
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "## 3.1 Attendee Researcher SubWorkflow\n[Learn more about using Execute Workflow Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflowtrigger/)\n\nThe Attendee Researcher SubWorkflow's aims to collect and summarize both an attendee's last correspondance with the user (if applicable) and the attendee's LinkedIn profile (if available). It uses the router pattern to handle both branches allowing for shorter execution chains. Using the Switch node, this subworkflow is either triggered to fetch emails or scrape LinkedIn but never both simultaneously",
-        "height": 327,
-        "width": 572,
-        "color": 7
-      },
-      "id": "a4343787-c077-492f-bb37-27f075a6dd77",
-      "name": "Sticky Note13",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        2000,
-        -32
-      ],
-      "typeVersion": 1
     },
     {
       "parameters": {
@@ -371,38 +324,6 @@
     },
     {
       "parameters": {
-        "content": "## 3.5: Extract LinkedIn Profile & Recent Activity\n[Learn more about the HTML node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.html)\n\nOnce we have our scraped LinkedIn profile, it's just a simple case of parsing and extracting the relevant sections from the page.\nFor the purpose of our workflow, we'll only need the \"About\" and \"Activity\" sections which we'll pull out of the page using a series of HTML nodes. Feel free to extract other sections to suit your needs! Once extracted, we'll combine the about and activities data in preparation of sending it to our LLM.",
-        "height": 284,
-        "width": 683,
-        "color": 7
-      },
-      "id": "869e8766-0615-4340-a2de-a7d706e72205",
-      "name": "Sticky Note14",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        2944,
-        1088
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "### Be aware of LinkedIn T&Cs!\nFor production, you may want to consider not using your main Linkedin account if you can help it!",
-        "height": 190,
-        "width": 308,
-        "color": 3
-      },
-      "id": "d5e1dae5-b739-41db-a680-2a686b3f6409",
-      "name": "Sticky Note15",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        1568,
-        416
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
         "conditions": {
           "options": {
             "caseSensitive": true,
@@ -471,38 +392,6 @@
     },
     {
       "parameters": {
-        "content": "## 3.6 Summarize LinkedIn For Attendee\n[Read more about the Basic LLM node](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.chainllm)\n\nFinally, we'll use the Basic LLM node to summarize our attendee's LinkedIn profile and recent activity. Our goal here is to identify and send back interesting tidbits of information which may be relevant to the meeting as well as inform the user. Should you require different criteria, simply edit the summarizer to get the response you need.",
-        "height": 292,
-        "width": 508,
-        "color": 7
-      },
-      "id": "d0158c39-9b03-4f1a-925f-2775bc2c885f",
-      "name": "Sticky Note16",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        3808,
-        864
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "## 3.3: Summarize Correspondance For Attendee\n[Read more about the Basic LLM node](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.chainllm)\n\nNext, we'll generate a shorter version of the email(s) using the Basic LLM node - useful if the email was part of a large chain. The goal here is, if applicable, to remind the user of the conversion with this attendee and highlight any expectations which might be set before going into the meeting.",
-        "height": 245,
-        "width": 594,
-        "color": 7
-      },
-      "id": "a96c0fde-60ec-41b5-90ff-5ada41869baa",
-      "name": "Sticky Note17",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        3360,
-        -112
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
         "promptType": "define",
         "text": "=from: {{ $json.from }}\nto: {{ $json.to }}\ndate: {{ $json.date }}\nsubject: {{ $json.subject }}\ntext:\n{{ $json.text }}",
         "messages": {
@@ -551,15 +440,15 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        3768,
-        424
+        3776,
+        432
       ],
       "id": "27eb22cf-5739-4937-9e7d-44814eec6c18",
       "name": "Groq Chat Model1",
       "credentials": {
         "groqApi": {
-          "id": "YOUR_GROQ_CREDENTIALS_ID",
-          "name": "Groq API Account"
+          "id": "zIEhPVGfK1pbN5F3",
+          "name": "Groq api"
         }
       }
     },
@@ -608,8 +497,8 @@
       "typeVersion": 4.2,
       "credentials": {
         "httpQueryAuth": {
-          "id": "YOUR_APIFY_CREDENTIALS_ID",
-          "name": "Apify API Account"
+          "id": "h0BZVb9Osb1PoGY8",
+          "name": "Apify API"
         }
       }
     },
@@ -648,6 +537,7 @@
       "typeVersion": 2.2
     }
   ],
+  "pinData": {},
   "connections": {
     "Execute Workflow Trigger": {
       "main": [
@@ -833,9 +723,21 @@
       ]
     }
   },
-  "pinData": {},
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "421ad7de-28e1-4190-86ce-490ee1e96012",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ede2a1723ff2c9a76eefabde4eb2ad1dd03725eba54d7dc23a2039bda2e2dc3e"
-  }
+  },
+  "nodeGroups": [],
+  "id": "90nr9TEfn5wnaJBk",
+  "tags": []
 }

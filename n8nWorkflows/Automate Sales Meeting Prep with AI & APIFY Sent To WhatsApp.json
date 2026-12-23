@@ -1,11 +1,12 @@
 {
+  "name": "Automate Sales Meeting Prep with AI & APIFY Sent To WhatsApp",
   "nodes": [
     {
       "parameters": {
         "operation": "send",
-        "phoneNumberId": "YOUR_WHATSAPP_PHONE_NUMBER_ID",
-        "recipientPhoneNumber": "YOUR_RECIPIENT_PHONE_NUMBER",
-        "textBody": "={{ ($json.text || $json.output || $json.response.text || '').replace(/\\*\\*/g, '*').trim() }}",
+        "phoneNumberId": "1225558513972542",
+        "recipientPhoneNumber": "=+918668820392",
+        "textBody": "={{ $json.text || $json.output || $json.response.text }}",
         "additionalFields": {}
       },
       "type": "n8n-nodes-base.whatsApp",
@@ -19,8 +20,8 @@
       "webhookId": "23060b58-0b59-483e-9013-bd0768698480",
       "credentials": {
         "whatsAppApi": {
-          "id": "YOUR_WHATSAPP_CREDENTIALS_ID",
-          "name": "WhatsApp Cloud API Account"
+          "id": "1y7htNMvi6yyLabA",
+          "name": "app: swarajshelke12autoupload"
         }
       }
     },
@@ -29,9 +30,9 @@
         "operation": "getAll",
         "calendar": {
           "__rl": true,
-          "value": "primary",
+          "value": "swarajshelke392@gmail.com",
           "mode": "list",
-          "cachedResultName": "primary"
+          "cachedResultName": "swarajshelke392@gmail.com"
         },
         "limit": 1,
         "options": {
@@ -51,8 +52,8 @@
       "typeVersion": 1.2,
       "credentials": {
         "googleCalendarOAuth2Api": {
-          "id": "YOUR_GOOGLE_CALENDAR_CREDENTIALS_ID",
-          "name": "Google Calendar Account"
+          "id": "21DF6vOqqOllaHHm",
+          "name": "calender swaraj"
         }
       }
     },
@@ -71,86 +72,6 @@
       "position": [
         8400,
         3504
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "## 1. Periodically Search For Upcoming Meetings\n[Read about the Scheduled Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger)\n\nLet's use the Scheduled Trigger node to trigger our Assistant to notify about upcoming meetings. Here, we'll set it for 1 hour intervals to check for meetings scheduled in our Google Calendar. You may need to play with the intervals and frequency depending on how many meetings you typically have.",
-        "height": 641,
-        "width": 377,
-        "color": 7
-      },
-      "id": "ea6942e5-fdd0-43cf-80bb-c8f34daec86f",
-      "name": "Sticky Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        7904,
-        2688
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "## 2. Extract Attendee Details From Invite\n[Learn more about the Information Extractor node](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.information-extractor/)\n\nOnce we have our upcoming meeting, it'll be nice to prepare for it by reminding the user what the meeting is about and some context with the attendees. This will be the goal this template and of our assistant! However, first we'll need to extract some contact information of the attendees to do so.\n\nFor this demonstration, we'll assume that attendee's email and LinkedIn profile URLs are included in the meeting invite. We'll extract this information for each attendee using the Information Extractor node. This convenient node uses AI to parse and extract which saves us from writing complex pattern matching code otherwise.\n\nIn your own scenario, feel free to use your CRM to get this information instead.",
-        "height": 638,
-        "width": 576,
-        "color": 7
-      },
-      "id": "8823ab81-12c5-4292-936b-72f543d023fd",
-      "name": "Sticky Note1",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        8304,
-        2688
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "## 3. Fetch Recent Correspondance & LinkedIn Activity\n[Learn more about the Execute Workflow node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow)\n\nAs both email fetching and LinkedIn scraping actions are quite complex, we'll split them out as subworkflow executions. Doing so (in my honest opinion), helps with development and maintainability of the template. Here, we'll make perform the research for all applicable attendees by making 2 calls to the subworkflow and merging them back into a single node at the end.\n\nHead over to the subworkflow (see below - step 3a) to see how we pull the summaries from Gmail and LinkedIn.",
-        "height": 639,
-        "width": 636,
-        "color": 7
-      },
-      "id": "1ad5071f-9e6e-4b0c-a16a-2419937130d7",
-      "name": "Sticky Note2",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        8912,
-        2688
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "## 4. Generate Pre-Meeting Notification\n[Read more about the Basic LLM node](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.chainllm)\n\nNow that we have (1) our upcoming meeting details and (2) recent email and/or Linkedin summaries about our attendee, let's feed them into our LLM node to generate the best pre-meeting notification ever seen! Of course, we'll need to keep it short as we intend to send this notification via WhatsApp message but should you choose to use another channel such as email, feel free to adjust the length of the message which suits.",
-        "height": 630,
-        "width": 450,
-        "color": 7
-      },
-      "id": "5f03b1ad-f268-44f7-b0b4-48233adc16e9",
-      "name": "Sticky Note3",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        9584,
-        2688
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
-        "content": "## 5. Send Notification via WhatsApp\n[Learn more about the WhatsApp node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.whatsapp)\n\nThe WhatsApp node is a super convenient way to send messages to WhatsApp which is one of the many messaging apps supported by n8n out of the box. Not using WhatsApp? Simply swap this our for Twilio, Telegram, Slack and others.",
-        "height": 630,
-        "width": 403,
-        "color": 7
-      },
-      "id": "47f4053c-3905-4f6b-8d04-259f8645a32c",
-      "name": "Sticky Note4",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        10064,
-        2688
       ],
       "typeVersion": 1
     },
@@ -292,27 +213,12 @@
     },
     {
       "parameters": {
-        "content": "## Try It Out!\n\n### This workflow builds an AI meeting assistant who sends information-dense pre-meeting notifications for a user's upcoming meetings. This template is ideal for busy professional who is constantly on the move and wants to save time and make an impression.\n\n### How It Works\n* A scheduled trigger fires hourly and checks for upcoming meetings within the hour.\n* When found, a search for last correspondence and LinkedIn profile + recent activity is performed for each attendee.\n* Using both available correspondance and/or Linkedin profile, an AI/LLM is used to summarize this information and generate a short notification message which should help the user prepare for the meeting.\n* The notification is finally sent to the user's WhatsApp.\n\n### Need Help?\nJoin the [Discord](https://discord.com/invite/XPKeKXeB7d) or ask in the [Forum](https://community.n8n.io/)!\n\nHappy Hacking!",
-        "height": 636,
-        "width": 709
-      },
-      "id": "4735db14-ccaa-4033-b22a-3d89e455c02a",
-      "name": "Sticky Note13",
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        7136,
-        2688
-      ],
-      "typeVersion": 1
-    },
-    {
-      "parameters": {
         "promptType": "define",
         "text": "=meeting date: {{ $('Check For Upcoming Meetings').item.json.start.dateTime }}\nmeeting url: {{ $('Check For Upcoming Meetings').item.json.hangoutLink }}\nmeeting summary: {{ $('Check For Upcoming Meetings').first().json.summary }}\nmeeting description: {{ $('Check For Upcoming Meetings').item.json.description || 'No description provided' }}\nmeeting with: {{ ($json.data || $json.attendees || []).map(item => item.name || item.email).join(', ') }}\n---\n{{\n($json.data || $json.attendees || []).map(item => {\n  const attendee = item.name || item.email || 'Attendee';\n  const emailIntel = (item.email_summary || '').replaceAll('\\n', ' ') || 'No previous correspondence found';\n  const linkedInIntel = (item.linkedin_summary || '').replaceAll('\\n', ' ') || 'No public LinkedIn profile activities found';\n\n  return `attendee: ${attendee}\nlast correspondence: ${emailIntel}\nlinkedin insights: ${linkedInIntel}`;\n}).join('\\n---\\n')\n}}\n",
         "messages": {
           "messageValues": [
             {
-              "message": "=You are a senior executive meeting intelligence briefing system.\nYour objective: Generate a sharp, high-density, professional pre-meeting briefing for a busy executive.\n\nSTRICT FORMAT RULES:\n1. NO conversational filler, greetings (never say \"Hey\", \"Hello\", \"Quick reminder\"), pleasantries, or sign-offs (never say \"See you on the call\", \"That's it\", \"Good luck\").\n2. ABSOLUTELY ZERO EMOJIS (No calendar, person, link, rocket, or hand emojis). Use standard professional WhatsApp markdown (*bold*, bullet points) only.\n3. Keep it dense, crisp, and direct. Every bullet point must provide actionable context.\n\nSTRUCTURE YOUR OUTPUT EXACTLY AS FOLLOWS:\n\n*PRE-MEETING BRIEFING*\n*Meeting:* [Meeting Title/Summary]\n*Schedule:* [Clean formatted Date and Time]\n*Link:* [Direct Google Meet / Video link]\n\n*ATTENDEE INTELLIGENCE*\n\u2022 *Attendee:* [Name] ([Email])\n\u2022 *LinkedIn:* [URL or Profile Summary if provided]\n\u2022 *Prior Correspondence:* [Crisp 1-2 sentence summary of last email/status, or 'No prior email history on record']\n\u2022 *Relevance & Action Items:* [Concrete items to address, questions to ask, or 'Standard introductory agenda']\n\u2022 *Key Talking Points:* [High-value discussion topics based on attendee background/activity]"
+              "message": "=You are a senior executive meeting intelligence briefing system.\nYour objective: Generate a sharp, high-density, professional pre-meeting briefing for a busy executive.\n\nSTRICT FORMAT RULES:\n1. NO conversational filler, greetings (never say \"Hey\", \"Hello\", \"Quick reminder\"), pleasantries, or sign-offs (never say \"See you on the call\", \"That's it\", \"Good luck\").\n2. ABSOLUTELY ZERO EMOJIS (No calendar, person, link, rocket, or hand emojis). Use standard professional WhatsApp markdown (*bold*, bullet points) only.\n3. Keep it dense, crisp, and direct. Every bullet point must provide actionable context.\n\nSTRUCTURE YOUR OUTPUT EXACTLY AS FOLLOWS:\n\n*PRE-MEETING BRIEFING*\n*Meeting:* [Meeting Title/Summary]\n*Schedule:* [Clean formatted Date and Time]\n*Link:* [Direct Google Meet / Video link]\n\n*ATTENDEE INTELLIGENCE*\n• *Attendee:* [Name] ([Email])\n• *LinkedIn:* [URL or Profile Summary if provided]\n• *Prior Correspondence:* [Crisp 1-2 sentence summary of last email/status, or 'No prior email history on record']\n• *Relevance & Action Items:* [Concrete items to address, questions to ask, or 'Standard introductory agenda']\n• *Key Talking Points:* [High-value discussion topics based on attendee background/activity]"
             }
           ]
         }
@@ -334,15 +240,15 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        8480,
-        3744
+        8472,
+        3736
       ],
       "id": "302266f8-4684-4845-bb41-63bb1c339745",
       "name": "Groq Chat Model",
       "credentials": {
         "groqApi": {
-          "id": "YOUR_GROQ_CREDENTIALS_ID",
-          "name": "Groq API Account"
+          "id": "zIEhPVGfK1pbN5F3",
+          "name": "Groq api"
         }
       }
     },
@@ -354,15 +260,15 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        10176,
-        3744
+        10168,
+        3736
       ],
       "id": "eaa48aba-d94c-49a4-a137-f9d971be4346",
       "name": "Groq Chat Model1",
       "credentials": {
         "groqApi": {
-          "id": "YOUR_GROQ_CREDENTIALS_ID",
-          "name": "Groq API Account"
+          "id": "zIEhPVGfK1pbN5F3",
+          "name": "Groq api"
         }
       }
     },
@@ -386,6 +292,7 @@
       "name": "Schedule Trigger"
     }
   ],
+  "pinData": {},
   "connections": {
     "Check For Upcoming Meetings": {
       "main": [
@@ -547,9 +454,21 @@
       ]
     }
   },
-  "pinData": {},
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "edfc2ed8-fbbf-4e7a-a95f-5a765d8101ef",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ede2a1723ff2c9a76eefabde4eb2ad1dd03725eba54d7dc23a2039bda2e2dc3e"
-  }
+  },
+  "nodeGroups": [],
+  "id": "DxPA1OGu39FxU9os",
+  "tags": []
 }
