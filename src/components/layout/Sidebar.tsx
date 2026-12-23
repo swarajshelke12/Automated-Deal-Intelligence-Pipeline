@@ -26,7 +26,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
     { id: 'dashboard', num: '01', label: 'Overview', icon: LayoutDashboard },
     { id: 'meetings', num: '02', label: 'Meetings', icon: Calendar, badge: meetingsBadge },
     { id: 'preparation', num: '03', label: 'Dossiers', icon: FileText },
-    { id: 'connections', num: '04', label: 'Connections', icon: Settings }
+    { id: 'connections', num: '04', label: 'Settings', icon: Settings }
   ];
 
   const handleNavClick = (screen: Screen) => {
@@ -166,7 +166,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
                 </p>
                 <p className="text-[10px] text-emerald-600 font-medium truncate flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                  <span>Authorized Session</span>
+                  <span>Active Session</span>
                 </p>
               </div>
             </div>

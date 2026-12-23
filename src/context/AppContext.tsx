@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { toast as sonnerToast } from 'sonner';
 import type { Screen, Meeting, WorkflowCredentials, WorkflowStatus } from '../types';
 import { initialMeetings, initialCredentials, mockWorkflowStatus } from '../data/mockData';
 import {
@@ -39,12 +40,6 @@ function sanitizeCredentialsIfExpired(creds: WorkflowCredentials): WorkflowCrede
   return creds;
 }
 
-export interface ToastNotification {
-  id: string;
-  message: string;
-  type: 'success' | 'info' | 'error';
-}
-
 interface AppContextType {
   currentScreen: Screen;
   setCurrentScreen: (screen: Screen) => void;
@@ -63,9 +58,7 @@ interface AppContextType {
   dismissCompletedSetupNotice: () => void;
   isSyncing: boolean;
   syncCalendar: () => Promise<void>;
-  toast: ToastNotification | null;
   showToast: (message: string, type?: 'success' | 'info' | 'error') => void;
-  dismissToast: () => void;
   isAuthenticated: boolean;
   authenticatedClient: string | null;
   login: (id: string, pass: string, remember?: boolean) => { success: boolean; message: string };
@@ -117,7 +110,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
   const [justCompletedSetup, setJustCompletedSetup] = useState<boolean>(false);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
-  const [toast, setToast] = useState<ToastNotification | null>(null);
 
   useEffect(() => {
     try {
@@ -157,14 +149,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const dismissCompletedSetupNotice = () => setJustCompletedSetup(false);
 
   const showToast = (message: string, type: 'success' | 'info' | 'error' = 'success') => {
-    const id = Date.now().toString();
-    setToast({ id, message, type });
-    setTimeout(() => {
-      setToast((prev) => (prev?.id === id ? null : prev));
-    }, 4000);
+    if (type === 'error') sonnerToast.error(message);
+    else if (type === 'info') sonnerToast.info(message);
+    else sonnerToast.success(message);
   };
-
-  const dismissToast = () => setToast(null);
 
   // Periodic security check to automatically trigger 12h lock & purge
   useEffect(() => {
@@ -273,22 +261,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const login = (id: string, pass: string, remember: boolean = true) => {
-    const configuredId = ((import.meta as any).env?.VITE_CLIENT_PORTAL_ID || 'client').trim().toLowerCase();
-    const configuredPass = ((import.meta as any).env?.VITE_CLIENT_PORTAL_PASSWORD || '1234').trim();
+    const expectedId = ((import.meta as any).env?.VITE_CLIENT_PORTAL_ID || 'client').trim().toLowerCase();
+    const expectedPass = ((import.meta as any).env?.VITE_CLIENT_PORTAL_PASSWORD || 'client1234').trim();
 
     const inputId = id.trim().toLowerCase();
     const inputPass = pass.trim();
 
-    const isMatch =
-      // 1. Direct simple match (client / 1234) or matches current env
-      (inputId === configuredId && inputPass === configuredPass) ||
-      (inputId === 'client' && (inputPass === '1234' || inputPass === 'Swaraj2026')) ||
-      (inputId === 'swaraj' && (inputPass === '1234' || inputPass === 'Swaraj2026' || inputPass === 'admin')) ||
-      // 2. Admin access
-      ((inputId === 'admin' || inputId === 'root') &&
-        (inputPass === 'admin' || inputPass === '1234' || inputPass === 'Swaraj2026' || inputPass === configuredPass));
-
-    if (isMatch) {
+    if (inputId === expectedId && inputPass === expectedPass) {
       setIsAuthenticated(true);
       setAuthenticatedClient(inputId);
       try {
@@ -299,13 +278,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           localStorage.setItem('meetprep_client_id', inputId);
         }
       } catch {}
-      showToast('✓ Access granted. Welcome to AI Meeting Preparation CRM.', 'success');
+      showToast('✓ Access granted. Welcome to meetprep CRM.', 'success');
       return { success: true, message: 'Access granted.' };
     }
 
     return {
       success: false,
-      message: 'Invalid Client ID or Password. Please contact your system administrator.'
+      message: 'Invalid ID or Password. Please check your credentials.'
     };
   };
 
@@ -341,9 +320,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         dismissCompletedSetupNotice,
         isSyncing,
         syncCalendar,
-        toast,
         showToast,
-        dismissToast,
         isAuthenticated,
         authenticatedClient,
         login,

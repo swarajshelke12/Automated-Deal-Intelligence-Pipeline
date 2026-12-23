@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
+import { getWebhookUrl } from '../../services/webhookService';
 import type { WorkflowCredentials } from '../../types';
 import {
   Mail,
@@ -13,8 +14,6 @@ import {
   Clock,
   ArrowRight,
   RotateCcw,
-  ChevronDown,
-  ChevronUp,
   ExternalLink,
   RefreshCw
 } from 'lucide-react';
@@ -67,8 +66,6 @@ export function validateSingleField(field: FieldKey, rawValue: string | undefine
       if (!val.startsWith('apify_') || val.length < 15) {
         return 'Invalid format: Must start with "apify_api_" or "apify_" (min 15 chars).';
       }
-      return undefined;
-
       return undefined;
 
     default:
@@ -240,15 +237,8 @@ export const ConnectionsView: React.FC = () => {
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
 
   const [remainingMs, setRemainingMs] = useState<number>(0);
-  const [showAdvancedHelp, setShowAdvancedHelp] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [webhookUrl, setWebhookUrlState] = useState<string>(() => {
-    try {
-      return localStorage.getItem('meetprep_webhook_url') || (import.meta as any).env?.VITE_N8N_WEBHOOK_URL || '';
-    } catch {
-      return '';
-    }
-  });
+  const [webhookUrl, setWebhookUrlState] = useState<string>(getWebhookUrl);
 
   const handleUpdateWebhookUrl = (url: string) => {
     setWebhookUrlState(url);
@@ -347,25 +337,25 @@ export const ConnectionsView: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="font-display text-lg font-bold text-[#111111]">Setup &amp; Connections</h1>
+              <h1 className="font-display text-lg font-bold text-[#111111]">Settings &amp; Connections</h1>
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
                   isConfigured
                     ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                    : readyCardsCount === 4
+                    : readyCardsCount === 3
                     ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
                     : 'bg-amber-50 border-amber-200 text-amber-700'
                 }`}
               >
                 {isConfigured
-                  ? 'Production Active'
-                  : readyCardsCount === 4
-                  ? '4 of 4 Ready to Lock'
-                  : `${readyCardsCount} of 4 Ready (Action Required)`}
+                  ? 'Active'
+                  : readyCardsCount === 3
+                  ? '3 of 3 Ready to Save'
+                  : `${readyCardsCount} of 3 Ready`}
               </span>
             </div>
             <p className="text-xs text-zinc-500">
-              Enter your integration keys. All fields are strictly verified before locking into the 12-hour ephemeral vault.
+              Connect your Google, AI, and Apify keys below. Advanced webhook settings are tucked away underneath.
             </p>
           </div>
 
@@ -380,12 +370,12 @@ export const ConnectionsView: React.FC = () => {
           </div>
         </div>
 
-        {/* 12-Hour Ephemeral Privacy Assurance Banner */}
+        {/* 12-Hour Ephemeral Privacy Assurance Banner (Admin sees vault timer, Client sees simple note) */}
         <div className="mt-4 pt-4 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px] text-zinc-500">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>
-              <strong className="text-[#111111]">12-Hour Ephemeral Vault:</strong> Keys are held in temporary browser memory and auto-purged every 12 hours. Zero permanent database storage.
+              <strong className="text-[#111111]">Simple &amp; Secure:</strong> Keys stay in browser memory for 12 hours and auto-purge.
             </span>
           </div>
           {isConfigured && credentials.expiresAtTimestamp && (
@@ -397,7 +387,7 @@ export const ConnectionsView: React.FC = () => {
         </div>
       </div>
 
-      {/* ── 4 Connection Cards ──────────────────────────────────────────────── */}
+      {/* ── 3 Connection Cards ──────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Card 1: Google Calendar & Gmail */}
         <div className="studio-card rounded-3xl p-5 space-y-3.5">
@@ -559,123 +549,33 @@ export const ConnectionsView: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Expandable Step-by-Step Helper ──────────────────────────────────── */}
-      <div className="studio-card rounded-2xl overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setShowAdvancedHelp(!showAdvancedHelp)}
-          className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-medium text-zinc-600 hover:text-[#111111] transition-colors"
-        >
-          <span>Where do I find these credentials in Meta &amp; Google?</span>
-          {showAdvancedHelp ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-        </button>
-
-        {showAdvancedHelp && (
-          <div className="p-5 pt-2 border-t border-black/[0.06] text-xs text-zinc-600 space-y-2.5 leading-relaxed bg-zinc-50/70">
-            <p>• <strong className="text-[#111111]">Google OAuth:</strong> Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID (Enable Calendar &amp; Gmail scopes).</p>
-            <p>• <strong className="text-[#111111]">OpenAI:</strong> From your OpenAI Dashboard (<span className="text-[#111111] font-mono">platform.openai.com</span>) under API Keys (starts with <span className="font-mono text-[#111111]">sk-</span>).</p>
-            <p>• <strong className="text-[#111111]">Apify:</strong> From Apify Console (<span className="text-[#111111] font-mono">console.apify.com</span>) → Settings → Integrations (starts with <span className="font-mono text-[#111111]">apify_api_</span>).</p>
-            <p>• <strong className="text-[#111111]">Meta WhatsApp Cloud API:</strong> Go to <span className="text-[#111111] font-mono">developers.facebook.com</span> → Your App → <strong className="text-[#111111]">WhatsApp → API Setup</strong>:
-              <br /><span className="text-[#111111]">1.</span> Copy the 15-digit <strong>Phone number ID</strong>.
-              <br /><span className="text-[#111111]">2.</span> Copy the <strong>Temporary access token</strong> (or permanent System User token).
-              <br /><span className="text-[#111111]">3.</span> Under Step 2 (&quot;To&quot;), add your personal WhatsApp number to Meta&apos;s authorized test list.
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* ── Client Developer Hand-Off & Automation Status Card ────────────── */}
-      <div className="studio-card rounded-3xl p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="font-display text-xs font-bold text-[#111111] flex items-center gap-2 flex-wrap">
-                <span>AI Meeting Preparation CRM</span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  Managed by Swaraj Shelke
-                </span>
-              </h3>
-              <p className="text-[11px] text-zinc-500 mt-0.5">
-                Zero backend complexity · Only interact with your Google Calendar, WhatsApp, and this CRM
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={syncCalendar}
-            disabled={isSyncing}
-            className="px-4 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-[#111111] text-xs font-medium border border-black/[0.06] transition-colors flex items-center gap-1.5 disabled:opacity-50 self-start sm:self-auto cursor-pointer"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${isSyncing ? 'animate-spin' : ''}`} />
-            <span>{isSyncing ? 'Scanning Calendar...' : 'Check Calendar Now'}</span>
-          </button>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-zinc-50 border border-black/[0.06] space-y-3">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1">
-              <div className="font-semibold text-[#111111] flex items-center gap-2">
-                <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/[0.06]">01</span>
-                <span>Direct Calendar Sync</span>
-              </div>
-              <p className="text-[11px] text-zinc-500 leading-relaxed">
-                Connect your Google Calendar above. Upcoming invites and attendees are automatically polled 24/7.
-              </p>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1">
-              <div className="font-semibold text-[#111111] flex items-center gap-2">
-                <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/[0.06]">02</span>
-                <span>Developer Hand-off</span>
-              </div>
-              <p className="text-[11px] text-zinc-500 leading-relaxed">
-                Swaraj Shelke securely links your keys to your private automation pipeline.
-              </p>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-white border border-black/[0.06] space-y-1">
-              <div className="font-semibold text-[#111111] flex items-center gap-2">
-                <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/[0.06]">03</span>
-                <span>WhatsApp Briefings</span>
-              </div>
-              <p className="text-[11px] text-zinc-500 leading-relaxed">
-                Receive synthesized attendee profiles, email recaps, and strategic talking points on WhatsApp 1 hour before calls.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-2 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-zinc-500">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Full client isolation: Zero backend servers or raw workflow nodes visible</span>
-            </span>
-            <span className="text-emerald-700 font-mono text-[10px]">
-              {workflowStatus.isActive ? '● Live & Ready to Track' : '● Awaiting Activation'}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Optional Developer Webhook Endpoint (Collapsed) ──────────────────── */}
+      {/* ── Collapsible Advanced Configuration (keeps client UI clean) ────── */}
       <details className="studio-card rounded-2xl overflow-hidden text-xs">
-        <summary className="px-5 py-3 text-zinc-500 hover:text-[#111111] cursor-pointer select-none flex items-center justify-between">
-          <span>Developer Settings (Optional Webhook Forwarding)</span>
-          <span className="text-[10px] font-mono text-zinc-400">Advanced</span>
+        <summary className="px-5 py-3.5 text-zinc-600 hover:text-[#111111] cursor-pointer select-none flex items-center justify-between font-medium">
+          <span>Advanced Configuration &amp; Help (Webhook URL, Setup Guide)</span>
+          <span className="text-[10px] font-mono text-zinc-400">Optional</span>
         </summary>
-        <div className="p-5 pt-2 border-t border-black/[0.06] space-y-2 bg-zinc-50/60">
+        <div className="p-5 pt-3 border-t border-black/[0.06] space-y-4 bg-zinc-50/60">
           <SimpleField
-            label="Dedicated n8n Automation Webhook URL"
+            label="n8n Automation Webhook URL"
             value={webhookUrl}
             onChange={handleUpdateWebhookUrl}
-            placeholder="https://n8n.yourcompany.com/webhook/meetprep-production"
-            hint="Set by developers when pairing dedicated cloud or self-hosted n8n instances"
+            placeholder="http://localhost:5678/webhook/meetprep"
+            hint="Connects this CRM to your local or cloud n8n workflow"
             isPassword={false}
             required={false}
           />
+          <div className="space-y-1.5 text-xs text-zinc-600 leading-relaxed pt-2 border-t border-black/[0.06]">
+            <p>• <strong className="text-[#111111]">Google OAuth:</strong> Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID.</p>
+            <p>• <strong className="text-[#111111]">Groq / OpenAI:</strong> <span className="font-mono text-[#111111]">console.groq.com</span> (<span className="font-mono">gsk_</span>) or <span className="font-mono text-[#111111]">platform.openai.com</span> (<span className="font-mono">sk-</span>).</p>
+            <p>• <strong className="text-[#111111]">Apify:</strong> <span className="font-mono text-[#111111]">console.apify.com</span> → Settings → Integrations (<span className="font-mono">apify_api_</span>).</p>
+          </div>
+          <div className="pt-2 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-zinc-500">
+            <span>Workflow status</span>
+            <span className="text-emerald-700 font-mono text-[10px]">
+              {workflowStatus.isActive ? '● Active' : '● Standby'}
+            </span>
+          </div>
         </div>
       </details>
 
@@ -683,7 +583,7 @@ export const ConnectionsView: React.FC = () => {
       <div className="studio-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-zinc-500">
           <Clock className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-          <span>Timeline: <strong className="text-[#111111]">12-Hour Production Ephemeral Vault</strong></span>
+          <span>12-hour ephemeral browser storage</span>
         </div>
 
         <div className="flex items-center gap-2.5 justify-end">
@@ -704,12 +604,12 @@ export const ConnectionsView: React.FC = () => {
             onClick={handleSaveAndContinue}
             disabled={isSaving}
             className={`px-5 py-2.5 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 ${
-              readyCardsCount === 4
+              readyCardsCount === 3
                 ? 'bg-[#111111] hover:bg-zinc-800 text-white'
                 : 'bg-zinc-200 hover:bg-zinc-300 text-[#111111]'
             }`}
           >
-            <span>{isSaving ? 'Securing & Activating...' : 'Save & Continue to Dashboard'}</span>
+            <span>{isSaving ? 'Saving...' : 'Save & Continue to Dashboard'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

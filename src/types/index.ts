@@ -31,7 +31,6 @@ export interface WorkflowCredentials {
   openAiApiKey: string;
   aiProvider?: 'groq' | 'openai';
   apifyApiKey: string;
-  telegramChatId?: string;
   status: 'Not Configured' | 'Submitted' | 'Configured' | 'Locked & Expired';
   lastSubmitted?: string;
   submittedAtTimestamp?: number;

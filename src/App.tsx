@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Toaster, toast as sonnerToast } from 'sonner';
+import React, { useState } from 'react';
+import { Toaster } from 'sonner';
 import { AnimatePresence, motion } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Sidebar } from './components/layout/Sidebar';
@@ -11,33 +11,11 @@ import { MeetingPrepView } from './components/views/MeetingPrepView';
 import { ConnectionsView } from './components/views/ConnectionsView';
 import { HowItWorksModal } from './components/common/HowItWorksModal';
 import { LoginGateView } from './components/auth/LoginGateView';
-import { BreakUiToggle } from './components/common/BreakUiToggle';
-import type { BreakUiMode } from './data/breakUiFixtures';
 import { ExternalLink } from 'lucide-react';
 
 const MainLayout: React.FC = () => {
-  const { currentScreen, toast, dismissToast, isAuthenticated } = useApp();
+  const { currentScreen, isAuthenticated } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [breakMode, setBreakMode] = useState<BreakUiMode>(() => {
-    const param = new URLSearchParams(window.location.search).get('data');
-    if (param === 'worst' || param === 'empty' || param === 'demo') return param;
-    return 'demo';
-  });
-
-  const handleBreakModeChange = (next: BreakUiMode) => {
-    setBreakMode(next);
-    const url = new URL(window.location.href);
-    url.searchParams.set('data', next);
-    window.history.replaceState({}, '', url.toString());
-  };
-
-  useEffect(() => {
-    if (!toast) return;
-    if (toast.type === 'success') sonnerToast.success(toast.message);
-    else if (toast.type === 'error') sonnerToast.error(toast.message);
-    else sonnerToast.info(toast.message);
-    dismissToast();
-  }, [toast, dismissToast]);
 
   if (!isAuthenticated) {
     return (
@@ -97,7 +75,6 @@ const MainLayout: React.FC = () => {
           },
         }}
       />
-      <BreakUiToggle mode={breakMode} onChange={handleBreakModeChange} />
 
       <Sidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 

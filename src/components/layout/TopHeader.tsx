@@ -28,8 +28,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ onOpenMobile }) => {
         };
       case 'connections':
         return {
-          title: 'Connections',
-          subtitle: 'Client credentials and AI pipeline configuration'
+          title: 'Settings',
+          subtitle: 'Account connections & pipeline configuration'
         };
       default:
         return {
@@ -95,7 +95,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({ onOpenMobile }) => {
             onClick={() => setCurrentScreen('connections')}
             className="px-3.5 py-1.5 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium transition-colors flex items-center gap-1.5 shadow-sm"
           >
-            <span>Setup</span>
+            <span>Settings</span>
             <ArrowRight className="w-3 h-3" />
           </button>
 

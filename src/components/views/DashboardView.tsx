@@ -23,7 +23,6 @@ export const DashboardView: React.FC = () => {
     meetings,
     viewMeetingPrep,
     setCurrentScreen,
-    workflowStatus,
     credentials,
     openGuide,
     justCompletedSetup,
@@ -53,9 +52,9 @@ export const DashboardView: React.FC = () => {
               <CheckCircle2 className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="font-semibold text-emerald-950 truncate">Setup Active — 12-Hour Production Vault Armed</p>
+              <p className="font-semibold text-emerald-950 truncate">All Set — Briefings Active</p>
               <p className="text-[11px] text-emerald-700 mt-0.5">
-                Your calendar is linked, briefings are ready, and your WhatsApp dispatch will trigger 60 minutes before calls.
+                Your calendar is linked and executive briefings will be ready in your CRM 60 minutes before calls.
               </p>
             </div>
           </div>
@@ -86,9 +85,6 @@ export const DashboardView: React.FC = () => {
                   }`}
                 />
                 {isConfigured ? 'Automated Intelligence Active' : 'Setup Required'}
-              </span>
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-zinc-100 text-zinc-600 border border-black/[0.06]">
-                12h Ephemeral Vault
               </span>
             </div>
 
@@ -123,7 +119,7 @@ export const DashboardView: React.FC = () => {
               className="px-4 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-xs font-medium transition-colors flex items-center gap-1.5 shadow-sm"
             >
               <Settings className="w-3.5 h-3.5" />
-              <span>Connections</span>
+              <span>Settings</span>
             </button>
           </div>
         </div>
@@ -155,9 +151,9 @@ export const DashboardView: React.FC = () => {
           },
           {
             num: '04',
-            label: 'Security Vault',
-            value: '12h Cycle',
-            sub: 'Zero-knowledge auto purge',
+            label: 'Briefing Window',
+            value: '60 mins',
+            sub: 'Prepared before each call',
             icon: <ShieldCheck className="w-3.5 h-3.5" />,
           }
         ].map((stat, idx) => (
@@ -340,10 +336,6 @@ export const DashboardView: React.FC = () => {
                     : 'No upcoming calls'}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px] pt-2 border-t border-black/[0.05]">
-                <span className="text-zinc-500">Sync Engine</span>
-                <span className="text-zinc-600 font-mono text-[10px]">{workflowStatus.nextRunAt}</span>
-              </div>
             </div>
 
             <div className="p-3 rounded-2xl bg-zinc-50 border border-black/[0.05] text-[11px] text-zinc-500 leading-relaxed">
@@ -351,21 +343,15 @@ export const DashboardView: React.FC = () => {
             </div>
           </div>
 
-          {/* Security & 12h Timeline Badge */}
+          {/* Security Note */}
           <div className="studio-card rounded-3xl p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#111111]">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>12-Hour Security Guarantee</span>
+              <span>Private &amp; Secure</span>
             </div>
             <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Your credentials are saved exclusively in browser memory for 12 hours before being completely purged. Zero persistent database tracking.
+              Integration keys stay in temporary browser memory for 12 hours and auto-purge. Open your meetings and dossiers anytime.
             </p>
-            <div className="flex items-center justify-between text-[11px] pt-1">
-              <span className="text-zinc-500">Storage Type</span>
-              <span className="font-mono text-[#111111] text-[10px] bg-zinc-100 px-2.5 py-0.5 rounded-full border border-black/[0.06]">
-                Ephemeral 12h
-              </span>
-            </div>
           </div>
         </div>
       </div>

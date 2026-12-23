@@ -18,7 +18,7 @@ export const LoginGateView: React.FC = () => {
     setError(null);
 
     if (!clientId.trim()) {
-      setError('Please enter your Client ID or authorized email.');
+      setError('Please enter your Client ID.');
       return;
     }
     if (!password) {
@@ -74,7 +74,7 @@ export const LoginGateView: React.FC = () => {
         <div className="text-center space-y-2.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.08] shadow-xs text-[11px] font-medium text-zinc-600">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>01 · Authorized Client Portal</span>
+            <span>01 · MeetPrep Portal</span>
           </span>
 
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] leading-[1.04]">
@@ -94,10 +94,10 @@ export const LoginGateView: React.FC = () => {
           <div className="flex items-center justify-between pb-3.5 border-b border-black/[0.06]">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-semibold text-[#111111]">Client Credentials</span>
+              <span className="text-xs font-semibold text-[#111111]">Sign In</span>
             </div>
             <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-black/[0.06]">
-              12h Vault
+              Private CRM
             </span>
           </div>
 
@@ -116,13 +116,13 @@ export const LoginGateView: React.FC = () => {
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-700 flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Client ID or Email</span>
+                <span>Client ID</span>
               </label>
               <input
                 type="text"
                 value={clientId}
                 onChange={(e) => setClientId(e.target.value)}
-                placeholder="e.g. client"
+                placeholder="client"
                 autoComplete="username"
                 className="w-full bg-zinc-50 border border-black/[0.09] focus:border-[#111111] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#111111]/10 transition-all font-mono"
               />
