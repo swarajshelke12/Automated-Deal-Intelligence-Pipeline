@@ -212,8 +212,8 @@
     {
       "parameters": {
         "operation": "send",
-        "phoneNumberId": "1501756853024334",
-        "recipientPhoneNumber": "=+918668820392",
+        "phoneNumberId": "YOUR_WHATSAPP_PHONE_NUMBER_ID",
+        "recipientPhoneNumber": "=YOUR_RECIPIENT_PHONE",
         "textBody": "={{ $json.text || $json.output || $json.response.text }}",
         "additionalFields": {}
       },
