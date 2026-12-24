@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast as sonnerToast } from 'sonner';
 import type { Screen, Meeting, WorkflowCredentials, WorkflowStatus } from '../types';
-import { fetchMeetingsFromDb, isSupabaseConfigured } from '../services/meetingService';
+import { triggerMeetingSync } from '../services/webhookService';
 
 const initialMeetings: Meeting[] = [];
 const initialCredentials: WorkflowCredentials = {
@@ -229,38 +229,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch { }
   };
 
-  // Load saved briefings from Supabase on mount when configured
-  useEffect(() => {
-    if (!isAuthenticated || !isSupabaseConfigured()) return;
-    fetchMeetingsFromDb()
-      .then((rows) => {
-        if (rows) {
-          setMeetings(rows);
-          if (rows.length > 0) setSelectedMeetingId((prev) => prev || rows[0].id);
-        }
-      })
-      .catch((err) => showToast(`Database load failed: ${err?.message || 'Check Supabase keys'}`, 'error'));
-  }, [isAuthenticated]);
-
+  // Supabase paused during Phase 1 accuracy testing; sync pulls directly from n8n webhook.
   const syncCalendar = async () => {
-    if (!isSupabaseConfigured()) {
-      showToast('Database not configured yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env.', 'info');
-      return;
-    }
     setIsSyncing(true);
     try {
-      const rows = await fetchMeetingsFromDb();
-      if (rows) {
-        setMeetings(rows);
-        if (rows.length > 0) setSelectedMeetingId((prev) => prev || rows[0].id);
-        setWorkflowStatus((prev) => ({ ...prev, lastRunAt: 'Just now' }));
-        showToast(
-          rows.length > 0 ? `Loaded ${rows.length} meeting(s) from database.` : 'No meetings in database yet.',
-          'success'
-        );
+      const result = await triggerMeetingSync();
+      if (result.meetings && result.meetings.length > 0) {
+        setMeetings(result.meetings);
+        setSelectedMeetingId((prev) => prev || result.meetings![0].id);
       }
-    } catch (err: any) {
-      showToast(`Database refresh failed: ${err?.message || 'Check Supabase keys'}`, 'error');
+      if (result.success) {
+        setWorkflowStatus((prev) => ({ ...prev, lastRunAt: 'Just now' }));
+      }
+      showToast(result.message, result.success ? 'success' : 'error');
     } finally {
       setIsSyncing(false);
     }
