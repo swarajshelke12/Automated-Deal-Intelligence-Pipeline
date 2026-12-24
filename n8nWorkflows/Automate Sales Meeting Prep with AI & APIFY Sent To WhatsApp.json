@@ -97,7 +97,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "={{ Object.assign({}, $('Attendees to List').item.json, $json) }}",
+        "jsonOutput": "={{ Object.assign({}, $('Attendees to List').all()[index], $json) }}",
         "options": {}
       },
       "id": "1f38fa86-f483-42cb-9225-130dc57e0703",
@@ -215,8 +215,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        8264,
-        3464
+        8272,
+        3472
       ],
       "id": "302266f8-4684-4845-bb41-63bb1c339745",
       "name": "Groq Chat Model",
@@ -278,8 +278,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        9960,
-        3464
+        9968,
+        3472
       ],
       "id": "329bece4-e057-4a39-8022-4d3f61359f82",
       "name": "Google Gemini Chat Model",
@@ -452,7 +452,23 @@
       ]
     }
   },
-  "pinData": {},
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "timestamp": "2026-12-24T18:00:56.000+05:30",
+        "Readable date": "December 24th 2026, 6:00:56 pm",
+        "Readable time": "6:00:56 pm",
+        "Day of week": "Thursday",
+        "Year": "2026",
+        "Month": "December",
+        "Day of month": "24",
+        "Hour": "18",
+        "Minute": "00",
+        "Second": "56",
+        "Timezone": "Asia/Kolkata (UTC+05:30)"
+      }
+    ]
+  },
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ede2a1723ff2c9a76eefabde4eb2ad1dd03725eba54d7dc23a2039bda2e2dc3e"

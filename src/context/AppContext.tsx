@@ -130,17 +130,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch { }
   }, [meetings]);
 
-  // Initialize credentials from localStorage if available, applying auto-purge if >12h
+  // Never persist raw API keys in localStorage; purge any legacy stored keys on load.
   const [credentials, setCredentials] = useState<WorkflowCredentials>(() => {
     try {
-      const saved = localStorage.getItem('meetprep_credentials');
-      if (saved) {
-        const parsed = JSON.parse(saved) as WorkflowCredentials;
-        return sanitizeCredentialsIfExpired(parsed);
-      }
-    } catch {
-      // Fallback to initial blank credentials
-    }
+      localStorage.removeItem('meetprep_credentials');
+    } catch { }
     return initialCredentials;
   });
 
@@ -172,11 +166,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           Date.now() >= prev.expiresAtTimestamp &&
           prev.status !== 'Locked & Secured'
         ) {
-          const sanitized = sanitizeCredentialsIfExpired(prev);
-          try {
-            localStorage.setItem('meetprep_credentials', JSON.stringify(sanitized));
-          } catch { }
-          return sanitized;
+          return sanitizeCredentialsIfExpired(prev);
         }
         return prev;
       });
@@ -217,10 +207,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }));
       setJustCompletedSetup(true);
     }
-
-    try {
-      localStorage.setItem('meetprep_credentials', JSON.stringify(newCreds));
-    } catch { }
   };
 
   // Supabase paused during Phase 1 accuracy testing; sync pulls directly from n8n webhook.
