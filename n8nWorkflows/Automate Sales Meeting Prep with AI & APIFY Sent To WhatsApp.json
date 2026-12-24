@@ -9,7 +9,7 @@
           "mode": "list",
           "cachedResultName": "swarajshelke392@gmail.com"
         },
-        "limit": 1,
+        "limit": 10,
         "options": {
           "timeMin": "={{ $now.toUTC() }}",
           "timeMax": "={{ $now.toUTC().plus(2, 'hour') }}",
@@ -34,7 +34,7 @@
     },
     {
       "parameters": {
-        "text": "=start: {{ $json.start.dateTime }}\nmeeting url: {{ $json.hangoutLink }}\nsummary: {{ $json.summary }}\ndescription: {{ $json.description }}\norganiser: {{ $json.creator.email || $json.organizer.email }}\nattendees: {{ $json.attendees.filter(item => !item.organizer).map(item => item.email).join(',') }}",
+        "text": "={{ \"start: \" + ($json.start?.dateTime || $json.start?.date || \"\") + \"\\nmeeting url: \" + ($json.hangoutLink || \"\") + \"\\nsummary: \" + ($json.summary || \"Untitled Meeting\") + \"\\ndescription: \" + ($json.description || \"\") + \"\\norganiser: \" + ($json.creator?.email || $json.organizer?.email || \"\") + \"\\nattendees: \" + ($json.attendees || []).filter(item => !item.organizer && !item.self && item.email).map(item => (item.displayName ? item.displayName + \" <\" + item.email + \">\" : item.email)).join(\", \") }}",
         "schemaType": "manual",
         "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"attendees\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"description\": \"list of attendees excluding the meeting organiser\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"object\",\n\t\t\t\t\"properties\": {\n\t\t\t\t\t\"name\": { \"type\": \"string\", \"description\": \"Attendee full name\" },\n\t\t\t\t\t\"email\": { \"type\": \"string\", \"description\": \"Attendee email\" },\n\t\t\t\t\t\"linkedin_url\": { \"type\": \"string\", \"description\": \"The full LinkedIn profile URL starting with https://www.linkedin.com/in/... found in the description or invite. Always extract any LinkedIn URL present in description.\" }\n\t\t\t\t},\n\t\t\t\t\"required\": [\"email\", \"name\"]\n\t\t\t}\n\t\t}\n\t}\n}",
         "options": {
@@ -68,7 +68,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "={{\n  (() => {\n    let url = ($json.linkedin_url || '').trim();\n    // If LLM returned empty, \\n, or non-http, extract directly from calendar description!\n    if (!url.startsWith('http')) {\n      const desc = $('Check For Upcoming Meetings').first()?.json?.description || '';\n      const match = desc.match(/https?:\\/\\/(?:www\\.)?linkedin\\.com\\/in\\/[^\\s<\"']+/i) || desc.match(/https?:\\/\\/[^\\s<\"']+/i);\n      url = match ? match[0] : '';\n    }\n    return Object.assign({}, $json, {\n      route: \"linkedin\",\n      linkedin_url: url\n    });\n  })()\n}}\n",
+        "jsonOutput": "={{\n  (() => {\n    if ($itemIndex > 0) {\n      return Object.assign({}, $json, { route: \"linkedin\", linkedin_url: \"\" });\n    }\n    let url = ($json.linkedin_url || \"\").trim();\n    if (!url.startsWith(\"http\")) {\n      const desc = $(\"Check For Upcoming Meetings\").item?.json?.description || \"\";\n      const match = desc.match(/https?:\\/\\/(?:www\\.)?linkedin\\.com\\/in\\/[^\\s<\"']+/i);\n      url = match ? match[0] : \"\";\n    }\n    return Object.assign({}, $json, { route: \"linkedin\", linkedin_url: url });\n  })()\n}}",
         "options": {}
       },
       "id": "f2a808b5-76be-4533-b2ba-d494ab6a3fcb",
@@ -97,7 +97,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "={{ Object.assign({}, $('Attendees to List').all()[index], $json) }}",
+        "jsonOutput": "={{ Object.assign({}, $('Attendees to List').all()[$itemIndex]?.json || {}, $json) }}",
         "options": {}
       },
       "id": "1f38fa86-f483-42cb-9225-130dc57e0703",
@@ -131,13 +131,15 @@
         3136
       ],
       "typeVersion": 1.1,
-      "onError": "continueErrorOutput"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "mode": "combine",
-        "combineBy": "combineAll",
-        "options": {}
+        "combineBy": "combineByPosition",
+        "options": {
+          "includeUnpaired": true
+        }
       },
       "id": "7f0f62be-e3e3-43cb-93eb-6306c9ac51b8",
       "name": "Merge",
@@ -184,16 +186,16 @@
         3328
       ],
       "typeVersion": 1.1,
-      "onError": "continueErrorOutput"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "=meeting date: {{ $('Check For Upcoming Meetings').item.json.start.dateTime || $('Check For Upcoming Meetings').item.json.start.date || 'No date provided' }}\nmeeting url: {{ $('Check For Upcoming Meetings').item.json.hangoutLink || 'No video link provided' }}\nmeeting summary: {{ $('Check For Upcoming Meetings').item.json.summary || 'Untitled Meeting' }}\nmeeting description: {{ $('Check For Upcoming Meetings').item.json.description || 'No description provided' }}\nmeeting with: {{ ($json.data || $json.attendees || []).map(item => item.name || item.email).join(', ') }}\n---\n{{\n($json.data || $json.attendees || []).map(item => {\n  const attendee = item.name || item.email || 'Attendee';\n  const emailIntel = (item.email_summary || '').replaceAll('\\n', ' ') || 'No previous correspondence found';\n  const linkedInIntel = (item.linkedin_summary || '').replaceAll('\\n', ' ') || 'No public LinkedIn profile activities found';\n\n  return `attendee: ${attendee}\nlast correspondence: ${emailIntel}\nlinkedin insights: ${linkedInIntel}`;\n}).join('\\n---\\n')\n}}",
+        "text": "=meeting date: {{ $(\"Check For Upcoming Meetings\").item.json.start?.dateTime || $(\"Check For Upcoming Meetings\").item.json.start?.date || \"No date provided\" }}\nmeeting url: {{ $(\"Check For Upcoming Meetings\").item.json.hangoutLink || \"No video link provided\" }}\nmeeting summary: {{ $(\"Check For Upcoming Meetings\").item.json.summary || \"Untitled Meeting\" }}\nmeeting description: {{ $(\"Check For Upcoming Meetings\").item.json.description || \"No description provided\" }}\nmeeting with: {{ ($json.data || $json.attendees || []).map(item => item.name || item.email).join(\", \") }}\n---\n{{\n($json.data || $json.attendees || []).map(item => {\n  const attendee = (item.name || \"Attendee\") + (item.email ? ` (${item.email})` : \"\");\n  const emailIntel = (item.email_summary || \"\").replaceAll(\"\\n\", \" \") || \"No previous correspondence found\";\n  const linkedInIntel = (item.linkedin_summary || \"\").replaceAll(\"\\n\", \" \") || \"No public LinkedIn profile activities found\";\n  return `attendee: ${attendee}\\nlast correspondence: ${emailIntel}\\nlinkedin insights: ${linkedInIntel}`;\n}).join(\"\\n---\\n\")\n}}",
         "messages": {
           "messageValues": [
             {
-              "message": "=You are a concise executive meeting briefing assistant.\nGenerate a sharp pre-meeting briefing that fits on one phone screen.\n\nSTRICT RULES:\n1. NO greetings, filler, sign-offs, or emojis.\n2. NEVER invent facts. If data is missing, write \"None on record\".\n3. Keep each bullet short (max 1–2 lines) so the entire message stays brief.\n4. Separate Key Talking Points with \";\".\n\nFORMAT:\n\n*PRE-MEETING BRIEFING*\n*Meeting:* [Meeting Title]\n*Schedule:* [Date & Time]\n*Link:* [Video link or \"No link\"]\n\n*ATTENDEE INTELLIGENCE*\n• *Attendee:* [Name] ([Email])\n• *LinkedIn:* [Role @ Company — URL, or URL only if no bio]\n• *Prior Correspondence:* [1 crisp sentence of latest email status, or \"No prior email history\"]\n• *Action Items:* [1–2 concrete items to confirm on the call]\n• *Key Talking Points:* [3–4 short, specific topics separated by \";\"]"
+              "message": "You are a concise executive meeting briefing assistant.\nGenerate a sharp pre-meeting briefing that fits on one phone screen.\n\nSTRICT RULES:\n1. NO greetings, filler, sign-offs, or emojis.\n2. NEVER invent facts. If data is missing, write \"None on record\".\n3. Repeat the *ATTENDEE INTELLIGENCE* block for EACH attendee listed in the input.\n4. Keep each bullet short (max 1-2 lines).\n5. Separate Key Talking Points with \";\".\n\nFORMAT:\n\n*PRE-MEETING BRIEFING*\n*Meeting:* [Meeting Title]\n*Schedule:* [Date & Time]\n*Link:* [Video link or \"No link\"]\n\n*ATTENDEE INTELLIGENCE*\n\u2022 *Attendee:* [Name] ([Email])\n\u2022 *LinkedIn:* [Role @ Company \u2014 URL, or \"None on record\"]\n\u2022 *Prior Correspondence:* [1 crisp sentence of latest real discussion, or \"No prior email history\"]\n\u2022 *Action Items:* [1-2 concrete items to confirm on the call]\n\u2022 *Key Talking Points:* [3-4 short, specific topics separated by \";\"]"
             }
           ]
         }
@@ -260,7 +262,7 @@
         3232
       ],
       "id": "f3c7421b-ed2e-488d-9a23-4c9c89c150ac",
-      "name": "When clicking ‘Execute workflow’"
+      "name": "When clicking \u2018Execute workflow\u2019"
     },
     {
       "parameters": {
@@ -421,7 +423,7 @@
         ]
       ]
     },
-    "When clicking ‘Execute workflow’": {
+    "When clicking \u2018Execute workflow\u2019": {
       "main": [
         [
           {

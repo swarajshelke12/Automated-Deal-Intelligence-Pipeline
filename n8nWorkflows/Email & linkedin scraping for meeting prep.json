@@ -14,11 +14,11 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=from: {{ $json.from }}\nto: {{ $json.to }}\ndate: {{ $json.date }}\nsubject: {{ $json.subject }}\ntext:{{ $json.text }}",
+        "text": "={{ ($json.data || [$json]).map((e, i) => `Email ${i+1} (${e.date})\\nFrom: ${e.from} -> To: ${e.to}\\nSubject: ${e.subject}\\nBody: ${e.text}`).join(\"\\n---\\n\") }}",
         "messages": {
           "messageValues": [
             {
-              "message": "=You are helping the \"to\" user recap the last correspondance they had in this email thread. Summarize succiently what was discussed, changed or agreed to help the user prepare for their upcoming meeting."
+              "message": "You are an executive assistant summarizing prior email history with a meeting attendee. Ignore automated notifications, calendar invites/RSVPs, promotions, and one-line confirmations. Summarize in 1-2 crisp sentences what was actually discussed, decided, priced, or still pending. If none of the emails contain real business discussion, reply exactly: \"No substantive prior email discussion on record.\""
             }
           ]
         }
@@ -286,11 +286,11 @@
             {
               "id": "ff11640a-33e4-4695-a62c-7dcab57f0ae5",
               "operator": {
-                "type": "object",
-                "operation": "notEmpty",
+                "type": "string",
+                "operation": "exists",
                 "singleValue": true
               },
-              "leftValue": "={{ $json}}",
+              "leftValue": "={{ $json.id }}",
               "rightValue": ""
             }
           ],
@@ -309,7 +309,13 @@
     },
     {
       "parameters": {
-        "operation": "get"
+        "operation": "getAll",
+        "limit": 5,
+        "simple": true,
+        "filters": {
+          "q": "=(from:{{ $json.email }} OR to:{{ $json.email }}) -category:promotions -category:social -category:updates -subject:\"Accepted:\" -subject:\"Declined:\" -subject:\"Invitation:\" -subject:\"Updated invitation:\" -unsubscribe"
+        },
+        "options": {}
       },
       "id": "844902a0-7229-4a08-9566-8cdc4279565e",
       "name": "Get Last Correspondence",
@@ -396,7 +402,8 @@
           "name": "Swaraj Gmail"
         }
       },
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "continueOnFail": true
     },
     {
       "parameters": {
@@ -429,31 +436,31 @@
               "id": "2006c806-42db-4457-84c2-35f59ed39018",
               "name": "date",
               "type": "string",
-              "value": "={{ $json.date }}"
+              "value": "={{ $json.date || \"\" }}"
             },
             {
               "id": "872278d2-b97c-45ba-a9d3-162f154fe7dc",
               "name": "subject",
               "type": "string",
-              "value": "={{ $json.subject }}"
+              "value": "={{ $json.subject || \"(No subject)\" }}"
             },
             {
               "id": "282f03e9-1d0f-4a17-b9ed-75b44171d4ee",
               "name": "text",
               "type": "string",
-              "value": "={{ $json.text }}"
+              "value": "={{ ($json.text || $json.snippet || \"\").slice(0, 1200) }}"
             },
             {
               "id": "9421776c-ff53-4490-b0e1-1e610534ba25",
               "name": "from",
               "type": "string",
-              "value": "={{ $json.from.value[0].name }} ({{ $json.from.value[0].address }})"
+              "value": "={{ $json.from?.value?.[0]?.address || $json.from?.text || \"\" }}"
             },
             {
               "id": "3b6716e8-5582-4da3-ae9d-e8dd1afad530",
               "name": "to",
               "type": "string",
-              "value": "={{ $json.to.value[0].name }} ({{ $json.to.value[0].address }})"
+              "value": "={{ $json.to?.value?.[0]?.address || $json.to?.text || \"\" }}"
             }
           ]
         },
@@ -535,6 +542,20 @@
           "name": "performx gemini"
         }
       }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "agg-emails-0001-4000-8000-000000000001",
+      "name": "Aggregate Emails",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3584,
+        192
+      ],
+      "typeVersion": 1
     }
   ],
   "connections": {
@@ -629,7 +650,7 @@
         ],
         [
           {
-            "node": "Return Email Error",
+            "node": "Return Email Error2",
             "type": "main",
             "index": 0
           }
@@ -698,7 +719,7 @@
       "main": [
         [
           {
-            "node": "Correspondance Recap Agent1",
+            "node": "Aggregate Emails",
             "type": "main",
             "index": 0
           }
@@ -716,6 +737,17 @@
           {
             "node": "Correspondance Recap Agent1",
             "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Emails": {
+      "main": [
+        [
+          {
+            "node": "Correspondance Recap Agent1",
+            "type": "main",
             "index": 0
           }
         ]
