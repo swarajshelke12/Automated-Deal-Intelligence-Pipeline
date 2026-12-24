@@ -32,7 +32,7 @@ export interface WorkflowCredentials {
   openAiApiKey: string;
   aiProvider?: 'groq' | 'openai';
   apifyApiKey: string;
-  status: 'Not Configured' | 'Submitted' | 'Configured' | 'Locked & Expired';
+  status: 'Not Configured' | 'Submitted' | 'Configured' | 'Locked & Secured';
   lastSubmitted?: string;
   submittedAtTimestamp?: number;
   expiresAtTimestamp?: number;

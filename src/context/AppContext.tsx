@@ -35,14 +35,8 @@ export function isCredentialComplete(creds: Partial<WorkflowCredentials>): boole
 function sanitizeCredentialsIfExpired(creds: WorkflowCredentials): WorkflowCredentials {
   if (creds.expiresAtTimestamp && Date.now() >= creds.expiresAtTimestamp) {
     return {
-      googleClientId: '',
-      googleClientSecret: '',
-      openAiApiKey: '',
-      apifyApiKey: '',
-      status: 'Locked & Expired',
-      lastSubmitted: creds.lastSubmitted,
-      submittedAtTimestamp: creds.submittedAtTimestamp,
-      expiresAtTimestamp: creds.expiresAtTimestamp,
+      ...creds,
+      status: 'Locked & Secured',
     };
   }
 
@@ -176,7 +170,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (
           prev.expiresAtTimestamp &&
           Date.now() >= prev.expiresAtTimestamp &&
-          prev.status !== 'Locked & Expired'
+          prev.status !== 'Locked & Secured'
         ) {
           const sanitized = sanitizeCredentialsIfExpired(prev);
           try {

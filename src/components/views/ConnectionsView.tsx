@@ -271,7 +271,7 @@ export const ConnectionsView: React.FC = () => {
     setErrors((prev) => ({ ...prev, [field]: err }));
   };
 
-  const isLocked = credentials.status === 'Locked & Expired';
+  const isLocked = credentials.status === 'Locked & Secured';
 
   const isConfigured =
     (credentials.status === 'Submitted' || credentials.status === 'Configured') && !isLocked;

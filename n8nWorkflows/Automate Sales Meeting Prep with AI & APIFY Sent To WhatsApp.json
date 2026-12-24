@@ -12,7 +12,7 @@
         "limit": 1,
         "options": {
           "timeMin": "={{ $now.toUTC() }}",
-          "timeMax": "={{ $now.toUTC().plus(1, 'hour') }}",
+          "timeMax": "={{ $now.toUTC().plus(2, 'hour') }}",
           "singleEvents": true,
           "orderBy": "startTime"
         }

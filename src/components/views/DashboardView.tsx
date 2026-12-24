@@ -33,7 +33,7 @@ export const DashboardView: React.FC = () => {
 
   const preparedCount = meetings.filter((m) => m.status === 'Prepared').length;
   const inProgressCount = meetings.filter((m) => m.status === 'In Progress').length;
-  const isLocked = credentials.status === 'Locked & Expired';
+  const isLocked = credentials.status === 'Locked & Secured';
   const isConfigured =
     (credentials.status === 'Configured' || credentials.status === 'Submitted') && !isLocked;
 
