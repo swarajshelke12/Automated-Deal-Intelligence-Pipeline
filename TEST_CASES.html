@@ -262,80 +262,85 @@
   <script>
     const SECTIONS = [
       {
-        title: '0. Before You Start (Setup)', open: true, items: [
+        title: '0. Phase 1 Setup', open: true, items: [
           ['S-1', 'n8n running at https://overtensely-polygynous-emilee.ngrok-free.dev'],
-          ['S-2', 'Workflow toggled Active in n8n'],
-          ['S-3', 'CRM Webhook node: POST, Respond = Using Respond to Webhook Node'],
-          ['S-4', 'CRM dev server running (npm run dev → localhost:5173)'],
-          ['S-5', 'CRM Settings Webhook URL = /webhook/automated_call_report'],
+          ['S-2', 'Main workflow toggled Active (Schedule Trigger enabled, WhatsApp Send node removed or optional)'],
+          ['S-3', 'Supabase project created & meeting_preps table SQL executed (with read policy)'],
+          ['S-4', '.env has VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (no webhook vars needed)'],
+          ['S-5', 'CRM dev server running (npm run dev → localhost:5173)'],
         ]
       },
       {
         title: '1. Login & Session', items: [
-          ['T-01', 'Wrong password shows red error, stays on login'],
-          ['T-02', 'Correct login (client / client1234) opens Overview'],
-          ['T-03', 'Refresh (F5) keeps you logged in'],
-          ['T-04', 'Sign out returns to login page'],
+          ['T-01', 'Placeholder shows "Enter your Client ID" (does not leak real username)'],
+          ['T-02', 'Both ID & password wrong → says both are incorrect'],
+          ['T-03', 'Only ID wrong → says Invalid Client ID'],
+          ['T-04', 'Only password wrong → says Incorrect Password'],
+          ['T-05', 'Valid login (client / client1234) opens Overview'],
+          ['T-06', 'Refresh (F5) keeps session; Sign out returns to login'],
         ]
       },
       {
-        title: '2. Settings', items: [
-          ['T-05', 'Only 3 cards shown: Google, AI, Apify (no WhatsApp/LinkedIn cookie)'],
-          ['T-06', 'Empty/short fields show inline validation errors'],
-          ['T-07', 'Saving valid keys redirects to Overview'],
-          ['T-08', 'Webhook URL persists after page refresh'],
+        title: '2. Settings & 8-Hour Vault', items: [
+          ['T-07', 'Only 3 cards shown: Google, AI (Groq/OpenAI), Apify (no WhatsApp, no LinkedIn cookie, no Webhook URL)'],
+          ['T-08', 'Empty/short fields show inline validation errors'],
+          ['T-09', 'Vault/storage labels consistently say 8 hours (not 12 hours)'],
+          ['T-10', 'No personal branding ("Swaraj Shelke" / GitHub / LinkedIn promo links) in UI'],
         ]
       },
       {
-        title: '3. Google Calendar & Event Parsing (What to put in each test meeting)', items: [
-          ['C-01', 'Standard meeting: Title "Q1 Discovery Call", 1 external attendee email, short description, Google Meet link → parses title, time, email & Meet link accurately'],
-          ['C-02', 'Multiple attendees: Add 2–3 attendee emails in 1 event → all attendees are extracted & researched (not just the first)'],
-          ['C-03', 'No description: Leave event description blank → runs cleanly without error or undefined text'],
-          ['C-04', 'No video link: Turn off Google Meet (phone/in-person) → runs cleanly without crashing'],
-          ['C-05', 'All-day event: Create an all-day event (no start.dateTime) → handled safely without crashing'],
-          ['C-06', '2+ back-to-back meetings: Different titles & attendees → each meeting keeps its OWN title & attendee (verifies .item.json.summary)'],
-          ['C-07', '0 upcoming meetings: Empty window → returns clean "0 meetings" toast, no error'],
+        title: '3. n8n Google Calendar & Event Parsing', items: [
+          ['C-01', 'Warm prospect event: Title "Proposal Review - Dental Clinic AI Automation", 1 external attendee, description, Google Meet link → parses all fields'],
+          ['C-02', 'Multiple attendees: 2–3 emails in 1 event → all attendees extracted & researched'],
+          ['C-03', 'No description → runs cleanly without error or undefined'],
+          ['C-04', 'No video link (phone/in-person) → runs cleanly without crashing'],
+          ['C-05', 'All-day event (no start.dateTime) → uses start.date safely without crashing'],
+          ['C-06', '2+ back-to-back meetings → each keeps its OWN title & attendee (.item.json.summary)'],
+          ['C-07', '0 upcoming meetings → workflow exits cleanly with no errors'],
         ]
       },
       {
-        title: '4. Gmail & Prior Correspondence Sub-Workflow', items: [
-          ['E-01', 'Attendee WITH recent email thread → Email Context accurately summarizes the latest thread'],
-          ['E-02', 'Attendee WITH long/multiple email threads → concise, accurate recap (no timeout/cut-off)'],
-          ['E-03', 'Attendee with NO email history → says "No prior email history" cleanly (no hallucination, no crash)'],
-          ['E-04', 'Invalid / missing email address → handled by Return Email Error without failing the run'],
+        title: '4. n8n Gmail Sub-Workflow', items: [
+          ['E-01', 'Get Last Correspondence uses q: "from:{{ $json.email }} OR to:{{ $json.email }}", simple: true, limit: 1–2'],
+          ['E-02', 'Attendee WITH recent email thread → Email Context summarizes latest thread accurately'],
+          ['E-03', 'Attendee with NO email history → says "No prior email history" (no hallucination, no crash)'],
+          ['E-04', 'Invalid / missing email → Return Email Error catches it without failing the run'],
+          ['E-05', 'Self/internal email check → does not waste API calls researching your own mailbox'],
         ]
       },
       {
-        title: '5. LinkedIn & Apify Sub-Workflow', items: [
-          ['L-01', 'Include 1 valid public LinkedIn URL in event description → real profile/activity insights appear'],
-          ['L-02', 'Multi-attendee event where ONLY 1 has a LinkedIn URL → that attendee gets LinkedIn insights, others stay clean'],
-          ['L-03', 'No LinkedIn URL in event → skips Apify cleanly without crashing or faking bio'],
-          ['L-04', 'Broken / invalid / private LinkedIn URL → Return LinkedIn Error catches failure, rest of briefing still finishes'],
+        title: '5. n8n LinkedIn & Apify Sub-Workflow', items: [
+          ['L-01', 'Valid public LinkedIn URL → real profile/role insights returned'],
+          ['L-02', 'Multi-attendee event where only 1 has LinkedIn URL → that attendee gets insights, others stay clean'],
+          ['L-03', 'No LinkedIn URL → skips Apify cleanly without crashing or faking bio'],
+          ['L-04', 'Broken / private LinkedIn URL → Return LinkedIn Error handles it, rest of brief completes'],
         ]
       },
       {
-        title: '6. AI Research Agent (Groq / Gemini) Accuracy', items: [
-          ['A-01', 'No hallucinations: Verify every fact (company, role, emails, LinkedIn) matches real source data'],
-          ['A-02', 'Exact output labels: Contains *Meeting:*, *Schedule:*, *Attendee:*, *LinkedIn:*, *Prior Correspondence:*, *Relevance & Action Items:*, *Key Talking Points:*'],
-          ['A-03', 'No filler/emojis: No greetings ("Hey/Hello"), no sign-offs, no emojis'],
-          ['A-04', 'Talking points quality: Specific & actionable based on the meeting description + attendee data'],
+        title: '6. AI Research Agent Accuracy', items: [
+          ['A-01', 'No hallucinations: Every company, role, email & LinkedIn fact matches source data'],
+          ['A-02', 'Exact labels present (*Meeting:*, *Schedule:*, *Attendee:*, *LinkedIn:*, *Prior Correspondence:*, *Action Items:*, *Key Talking Points:*)'],
+          ['A-03', 'No greetings, filler, sign-offs, or emojis'],
+          ['A-04', 'Key Talking Points: 3–4 short, specific items separated by ";"'],
         ]
       },
       {
-        title: '7. CRM Display & Actions', items: [
-          ['T-15', 'Overview counts match synced meetings'],
-          ['T-16', 'Meetings search & filter pills work'],
-          ['T-17', 'Dossier displays full meeting brief accurately'],
-          ['T-18', 'Copy Brief copies to clipboard'],
+        title: '7. Supabase → CRM Connection (Phase 1 Integration)', items: [
+          ['D-01', 'n8n upserts finished briefing row into Supabase meeting_preps table'],
+          ['D-02', 'Re-running workflow for same event_id updates row instead of creating duplicate'],
+          ['D-03', 'Logging into CRM auto-loads saved briefings from Supabase in < 1s'],
+          ['D-04', 'Clicking Sync refreshes latest rows from Supabase cleanly'],
+          ['D-05', 'Missing/invalid Supabase keys in .env show clear toast error (no silent fake success)'],
         ]
       },
       {
-        title: '8. Webhook, Schedule & Error Handling', items: [
-          ['W-01', 'Manual Sync button triggers POST /webhook/automated_call_report and returns full briefing'],
-          ['W-02', 'Hourly Schedule Trigger runs cleanly in n8n execution log'],
-          ['T-19', 'Respond: Immediately shows helpful red toast'],
-          ['T-20', 'Bad URL (/webhook/wrong) shows HTTP 404 error toast'],
-          ['T-21', 'n8n stopped shows red error (does not fake success)'],
+        title: '8. CRM Pages & Actions', items: [
+          ['U-01', 'Overview counts match real meetings loaded from Supabase'],
+          ['U-02', 'Meetings page search, filter pills & Clear button all work'],
+          ['U-03', 'Sidebar & header show "Briefs" (not "Dossiers")'],
+          ['U-04', 'Brief shows clickable "Join Google Meet" button when meeting_url exists'],
+          ['U-05', 'Date/time is not duplicated; Key Drivers count matches actual bullet count'],
+          ['U-06', 'Copy button copies the full brief to clipboard'],
         ]
       },
     ];
