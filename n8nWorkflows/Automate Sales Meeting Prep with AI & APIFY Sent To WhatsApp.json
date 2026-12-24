@@ -21,7 +21,7 @@
       "name": "Check For Upcoming Meetings",
       "type": "n8n-nodes-base.googleCalendar",
       "position": [
-        7968,
+        7936,
         3232
       ],
       "typeVersion": 1.2,
@@ -45,7 +45,7 @@
       "name": "Extract Attendee Information",
       "type": "@n8n/n8n-nodes-langchain.informationExtractor",
       "position": [
-        8192,
+        8160,
         3232
       ],
       "typeVersion": 1
@@ -60,7 +60,7 @@
       "name": "Set Route Email",
       "type": "n8n-nodes-base.set",
       "position": [
-        8768,
+        8736,
         3136
       ],
       "typeVersion": 3.4
@@ -75,7 +75,7 @@
       "name": "Set Route Linkedin",
       "type": "n8n-nodes-base.set",
       "position": [
-        8768,
+        8736,
         3328
       ],
       "typeVersion": 3.4
@@ -89,7 +89,7 @@
       "name": "Attendees to List",
       "type": "n8n-nodes-base.splitOut",
       "position": [
-        8544,
+        8512,
         3232
       ],
       "typeVersion": 1
@@ -104,7 +104,7 @@
       "name": "Merge Attendee with Summaries",
       "type": "n8n-nodes-base.set",
       "position": [
-        9440,
+        9408,
         3232
       ],
       "typeVersion": 3.4
@@ -127,7 +127,7 @@
       "name": "Get Correspondance",
       "type": "n8n-nodes-base.executeWorkflow",
       "position": [
-        8992,
+        8960,
         3136
       ],
       "typeVersion": 1.1,
@@ -136,14 +136,14 @@
     {
       "parameters": {
         "mode": "combine",
-        "combineBy": "combineByPosition",
+        "combineBy": "combineAll",
         "options": {}
       },
       "id": "7f0f62be-e3e3-43cb-93eb-6306c9ac51b8",
       "name": "Merge",
       "type": "n8n-nodes-base.merge",
       "position": [
-        9216,
+        9184,
         3232
       ],
       "typeVersion": 3
@@ -157,7 +157,7 @@
       "name": "Aggregate Attendees",
       "type": "n8n-nodes-base.aggregate",
       "position": [
-        9664,
+        9632,
         3232
       ],
       "typeVersion": 1
@@ -180,7 +180,7 @@
       "name": "Get LinkedIn Profile & Activity",
       "type": "n8n-nodes-base.executeWorkflow",
       "position": [
-        8992,
+        8960,
         3328
       ],
       "typeVersion": 1.1,
@@ -202,49 +202,10 @@
       "name": "Attendee Research Agent",
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "position": [
-        9888,
+        9856,
         3232
       ],
       "typeVersion": 1.4
-    },
-    {
-      "parameters": {
-        "model": "openai/gpt-oss-120b",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
-      "typeVersion": 1,
-      "position": [
-        8272,
-        3472
-      ],
-      "id": "302266f8-4684-4845-bb41-63bb1c339745",
-      "name": "Groq Chat Model",
-      "credentials": {
-        "groqApi": {
-          "id": "zIEhPVGfK1pbN5F3",
-          "name": "Groq api"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "hours"
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.4,
-      "position": [
-        7744,
-        3232
-      ],
-      "id": "f972adc9-7f5a-4da0-a84f-13f6b8794225",
-      "name": "Schedule Trigger"
     },
     {
       "parameters": {
@@ -257,7 +218,7 @@
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1.1,
       "position": [
-        10240,
+        10208,
         3232
       ],
       "id": "408ecdf0-52ed-4f5c-bedf-20c1b2833ee0",
@@ -272,21 +233,52 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-3.5-flash",
+        "modelName": "models/gemini-4-hydrogen",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        9968,
+        9936,
         3472
       ],
       "id": "329bece4-e057-4a39-8022-4d3f61359f82",
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "HzdJJAfGKQCy4icw",
-          "name": "Google Gemini(PaLM) Api"
+          "id": "9w7oD0wlrYM9f0Jo",
+          "name": "performx gemini"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        7712,
+        3232
+      ],
+      "id": "f3c7421b-ed2e-488d-9a23-4c9c89c150ac",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        8240,
+        3472
+      ],
+      "id": "d54bd676-1b5b-42aa-8af6-8ada052e10e8",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9w7oD0wlrYM9f0Jo",
+          "name": "performx gemini"
         }
       }
     }
@@ -418,28 +410,6 @@
         ]
       ]
     },
-    "Groq Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Extract Attendee Information",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Schedule Trigger": {
-      "main": [
-        [
-          {
-            "node": "Check For Upcoming Meetings",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Google Gemini Chat Model": {
       "ai_languageModel": [
         [
@@ -450,25 +420,31 @@
           }
         ]
       ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Check For Upcoming Meetings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract Attendee Information",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "pinData": {
-    "Schedule Trigger": [
-      {
-        "timestamp": "2026-12-24T18:00:56.000+05:30",
-        "Readable date": "December 24th 2026, 6:00:56 pm",
-        "Readable time": "6:00:56 pm",
-        "Day of week": "Thursday",
-        "Year": "2026",
-        "Month": "December",
-        "Day of month": "24",
-        "Hour": "18",
-        "Minute": "00",
-        "Second": "56",
-        "Timezone": "Asia/Kolkata (UTC+05:30)"
-      }
-    ]
-  },
+  "pinData": {},
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ede2a1723ff2c9a76eefabde4eb2ad1dd03725eba54d7dc23a2039bda2e2dc3e"

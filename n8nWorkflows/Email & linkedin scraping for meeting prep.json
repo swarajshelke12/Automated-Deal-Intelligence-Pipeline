@@ -30,7 +30,8 @@
         3696,
         192
       ],
-      "typeVersion": 1.4
+      "typeVersion": 1.4,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -51,7 +52,8 @@
         3120,
         576
       ],
-      "typeVersion": 1.4
+      "typeVersion": 1.4,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -307,11 +309,7 @@
     },
     {
       "parameters": {
-        "operation": "getAll",
-        "limit": 5,
-        "filters": {
-          "q": "=from:{{ $json.email }} OR to:{{ $json.email }}"
-        }
+        "operation": "get"
       },
       "id": "844902a0-7229-4a08-9566-8cdc4279565e",
       "name": "Get Last Correspondence",
@@ -520,21 +518,21 @@
     },
     {
       "parameters": {
-        "model": "openai/gpt-oss-120b",
+        "modelName": "models/gemini-3.5-flash",
         "options": {}
       },
-      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
       "position": [
-        3768,
-        424
+        3776,
+        432
       ],
-      "id": "27eb22cf-5739-4937-9e7d-44814eec6c18",
-      "name": "GROQ",
+      "id": "768ce289-3c4a-4dbb-abbc-98da0de9ac33",
+      "name": "Google Gemini Chat Model",
       "credentials": {
-        "groqApi": {
-          "id": "zIEhPVGfK1pbN5F3",
-          "name": "Groq api"
+        "googlePalmApi": {
+          "id": "9w7oD0wlrYM9f0Jo",
+          "name": "performx gemini"
         }
       }
     }
@@ -707,16 +705,16 @@
         ]
       ]
     },
-    "GROQ": {
+    "Google Gemini Chat Model": {
       "ai_languageModel": [
         [
           {
-            "node": "Correspondance Recap Agent1",
+            "node": "LinkedIn Summarizer Agent1",
             "type": "ai_languageModel",
             "index": 0
           },
           {
-            "node": "LinkedIn Summarizer Agent1",
+            "node": "Correspondance Recap Agent1",
             "type": "ai_languageModel",
             "index": 0
           }
@@ -727,10 +725,10 @@
   "pinData": {
     "Execute Workflow Trigger": [
       {
+        "route": "email",
         "name": "Swaraj Shelke",
         "email": "swarajshelke392@gmail.com",
-        "linkedin_url": "https://www.linkedin.com/in/swaraj-shelke-0a3a752b8/",
-        "route": "linkedin"
+        "linkedin_url": "https://www.linkedin.com/in/swaraj-shelke-0a3a752b8/"
       }
     ]
   },
