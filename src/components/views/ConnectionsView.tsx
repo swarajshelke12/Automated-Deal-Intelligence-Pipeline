@@ -237,6 +237,7 @@ export const ConnectionsView: React.FC = () => {
 
   const [remainingMs, setRemainingMs] = useState<number>(0);
   const [isSaving, setIsSaving] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
 
   useEffect(() => {
     setForm(credentials);
@@ -272,9 +273,12 @@ export const ConnectionsView: React.FC = () => {
   };
 
   const isLocked = credentials.status === 'Locked & Secured';
+  const hasSavedBefore = (() => {
+    try { return localStorage.getItem('meetprep_configured') === 'true'; } catch { return false; }
+  })();
 
   const isConfigured =
-    (credentials.status === 'Submitted' || credentials.status === 'Configured') && !isLocked;
+    (credentials.status === 'Submitted' || credentials.status === 'Configured' || hasSavedBefore) && !isLocked;
 
   // Individual card readiness checks
   const isGoogleValid =
@@ -291,6 +295,7 @@ export const ConnectionsView: React.FC = () => {
     !validateSingleField('apifyApiKey', form.apifyApiKey);
 
   const readyCardsCount = [isGoogleValid, isOpenAiValid, isApifyValid].filter(Boolean).length;
+  const showLockedBanner = (isLocked || hasSavedBefore) && !isUpdating && readyCardsCount === 0;
 
   const handleSaveAndContinue = async () => {
     setHasAttemptedSubmit(true);
@@ -334,7 +339,9 @@ export const ConnectionsView: React.FC = () => {
                     : 'bg-amber-50 border-amber-200 text-amber-700'
                 }`}
               >
-                {isConfigured
+                {showLockedBanner
+                  ? 'Locked & Secured'
+                  : isConfigured
                   ? 'Active'
                   : readyCardsCount === 3
                   ? '3 of 3 Ready to Save'
@@ -342,7 +349,9 @@ export const ConnectionsView: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-zinc-500">
-              Connect your Google, AI, and Apify keys below. Advanced webhook settings are tucked away underneath.
+              {showLockedBanner
+                ? 'Your credentials are locked and active on the backend. Only update below if you need to change a key.'
+                : 'Connect your Google, AI, and Apify keys below. Advanced webhook settings are tucked away underneath.'}
             </p>
           </div>
 
@@ -374,6 +383,30 @@ export const ConnectionsView: React.FC = () => {
         </div>
       </div>
 
+      {/* ── Locked & Secured State (only shows Update button, no wipe) ──────── */}
+      {showLockedBanner ? (
+        <div className="studio-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-emerald-200 bg-emerald-50/40">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
+              <ShieldCheck className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="font-display text-sm font-bold text-[#111111]">Credentials Locked &amp; Secured</h3>
+              <p className="text-xs text-zinc-600 mt-0.5 leading-relaxed">
+                Your integration keys have been handed off and locked for security. Your automation keeps running—you only need to update if a key changes.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsUpdating(true)}
+            className="px-4 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+          >
+            Update Credentials
+          </button>
+        </div>
+      ) : (
+      <>
       {/* ── 3 Connection Cards ──────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Card 1: Google Calendar & Gmail */}
@@ -565,15 +598,15 @@ export const ConnectionsView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2.5 justify-end">
-          {isConfigured && (
+          {isConfigured && !showLockedBanner && (
             <button
               type="button"
               onClick={handleReset}
-              className="px-4 py-2 rounded-full bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium border border-red-200 transition-colors flex items-center gap-1.5"
-              title="Purge all credentials immediately from temporary memory"
+              className="px-4 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#111111] text-xs font-medium border border-black/[0.08] transition-colors flex items-center gap-1.5"
+              title="Clear form to enter updated credentials"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Purge &amp; Reset</span>
+              <span>Clear Form</span>
             </button>
           )}
 
@@ -592,6 +625,8 @@ export const ConnectionsView: React.FC = () => {
           </button>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 };
