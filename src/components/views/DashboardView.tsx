@@ -35,7 +35,11 @@ export const DashboardView: React.FC = () => {
   const inProgressCount = meetings.filter((m) => m.status === 'In Progress').length;
   const isLocked = credentials.status === 'Locked & Secured';
   const isConfigured =
-    (credentials.status === 'Configured' || credentials.status === 'Submitted') && !isLocked;
+    !isLocked &&
+    (credentials.status === 'Configured' ||
+      credentials.status === 'Submitted' ||
+      meetings.length > 0 ||
+      localStorage.getItem('meetprep_configured') === 'true');
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">

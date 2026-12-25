@@ -15,7 +15,7 @@ const initialCredentials: WorkflowCredentials = {
 };
 const mockWorkflowStatus: WorkflowStatus = {
   name: 'AI Meeting Preparation automation',
-  isActive: false,
+  isActive: true,
   triggerSchedule: 'Every 1 hour',
   lastRunAt: 'Awaiting first sync',
   nextRunAt: 'Scheduled upon activation',
@@ -199,6 +199,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCredentials(newCreds);
 
     if (isComplete) {
+      try { localStorage.setItem('meetprep_configured', 'true'); } catch {}
       setWorkflowStatus((prev) => ({
         ...prev,
         isActive: true,
